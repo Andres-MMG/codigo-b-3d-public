@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+
+// Disposable loopback instance only. Never point this at a deployment.
+const root = 'http://127.0.0.1:18766/'
+const browser = await chromium.launch({ headless: true, channel: process.env.QA_CHANNEL || undefined })
+const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, locale: 'es-CL' })
+const failures = []
+page.on('pageerror', error => failures.push(error.message))
+page.on('response', response => { if (response.status() >= 400) failures.push(response.status()) })
+const button = name => page.getByRole('button', { name, exact: true })
+const example = () => page.getByRole('region', { name: 'Búsquedas de ejemplo' }).getByRole('button', { name: /COVID19/ })
+try {
+  await page.goto(root)
+  const dialog=page.locator('.account-dialog')
+  const pass='private test disposable local'
+  const stamp=Date.now()
+  const user='local'+stamp
+  const account=async(p,alias)=>{
+  await p.getByRole('button',{name:'Mi cuenta',exact:true}).click()
+  const d=p.locator('.account-dialog')
+  await d.getByRole('button',{name:'Crear cuenta',exact:true}).click()
+  await d.locator('[name=alias]').fill(alias)
+  await d.locator('[name=password]').fill(pass)
+  await d.getByRole('button',{name:'Términos y privacidad'}).click()
+  await d.locator('.terms-dialog[open] strong').first().waitFor()
+  await d.locator('.terms-dialog[open]').getByRole('button',{name:'Cerrar',exact:true}).click()
+  await d.getByRole('button',{name:'Registrarme',exact:true}).click()
+  assert.equal(await d.locator('[name=accept]:invalid').count(),1)
+  await d.getByRole('checkbox').check()
+  await d.getByRole('button',{name:'Registrarme',exact:true}).click()
+  await d.getByText('@'+alias,{exact:true}).waitFor()
+  }
+
+  const guestPage=async(mobile=false)=>{
+  const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1240,height:820},locale:'es-CL'})
+  p.setDefaultTimeout(12000)
+  p.on('pageerror',e=>failures.push(e.message))
+  return p
+  }
+  const removeAccount=async p=>{
+  const d=p.locator('.account-dialog')
+  await d.getByRole('button',{name:'Eliminar mi cuenta'}).click()
+  await d.locator('[name=password]').fill(pass)
+  await d.getByRole('button',{name:'Confirmar eliminación'}).click()
+  await d.getByText('Cuenta y enlaces eliminados.').waitFor()
+  }
+  await button('Solo necesarias').click()
+  assert.equal((await page.context().cookies()).length,0)
+  await example().click()
+  await page.locator('#matrix-entry').waitFor()
+  assert.equal((await page.evaluate(()=>indexedDB.databases())).length,0)
+  console.log('necessary only, no persistent journal; real COVID19 search OK')
+  await account(page,user)
+  const session=(await page.context().cookies()).find(c=>c.name==='cb-local-session')
+  assert.ok(session?.httpOnly && session.sameSite==='Lax')
+  await button('Guardar en mi cuenta').click()
+  await dialog.getByText('Privada',{exact:true}).waitFor()
+  assert.equal(await dialog.getByLabel('Enlace público').count(),0)
+  await button('Publicar').click()
+  assert.equal(await dialog.getByLabel('Enlace público').count(),0)
+  await button('Confirmar publicación').click()
+  const link=await dialog.getByLabel('Enlace público').inputValue()
+  assert.ok(link.includes('#compartir/'))
+  console.log('terms validation, HttpOnly, private save, publish confirmation OK')
+  const other=await guestPage(true)
+  await other.goto(root)
+  await other.getByRole('button',{name:'Aceptar opcionales'}).click()
+  await account(other,'reader'+stamp)
+  await other.getByText('Mis búsquedas · 0/50').waitFor()
+  assert.equal(await other.locator('.saved-query').count(),0)
+  assert.ok(await other.locator('.account-dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1))
+  await removeAccount(other)
+  await other.locator('.account-dialog').getByRole('button',{name:'Cerrar',exact:true}).click()
+  await other.getByRole('region',{name:'Búsquedas de ejemplo'}).getByRole('button',{name:/COVID19/}).click()
+  await other.locator('#matrix-entry').waitFor()
+  assert.ok((await other.evaluate(()=>indexedDB.databases())).some(db=>db.name==='codigo-b-history'))
+  await other.getByRole('button',{name:'Cambiar preferencias'}).click()
+  await other.getByRole('button',{name:'Solo necesarias'}).click()
+  console.log('mobile account isolation and deletion, optional IndexedDB and change preferences OK')
+  const reader=await guestPage(true)
+  let runs=0
+  reader.on('request',r=>{if(r.url().includes('/search/els'))runs++})
+  await reader.goto(link)
+  await reader.locator('.account-dialog').getByText('COVID19',{exact:true}).waitFor()
+  assert.equal(runs,0)
+  assert.ok(!(await reader.locator('.account-dialog').innerText()).includes(user))
+  await reader.getByRole('button',{name:'Repetir búsqueda'}).click()
+  await reader.locator('#matrix-entry').waitFor()
+  assert.equal(runs,1)
+  await button('Cerrar sesión').click()
+  await dialog.getByText('Sesión cerrada.').waitFor()
+  await dialog.locator('[name=alias]').fill(user)
+  await dialog.locator('[name=password]').fill(pass)
+  await button('Iniciar sesión').click()
+  assert.equal(await dialog.getByLabel('Enlace público').inputValue(),link)
+  await button('Retirar enlace').click()
+  await dialog.getByText('Enlace retirado.').waitFor()
+  const revoked=await guestPage()
+  const response=revoked.waitForResponse(r=>r.url().includes('/api/v1/shared/'))
+  await revoked.goto(link)
+  await revoked.getByText('Búsqueda no disponible.').waitFor()
+  assert.equal((await response).status(),404)
+  await removeAccount(page)
+  console.log('guest reads without alias or execution, repeat opt-in, sign-in persists, withdrawal HTTP 404, account cleanup OK')
+  assert.deepEqual(failures,[])
+
+} finally {
+  await browser.close()
+}

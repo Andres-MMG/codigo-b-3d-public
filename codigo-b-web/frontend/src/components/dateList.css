@@ -1,0 +1,44 @@
+.stack-navigation { display: flex; align-items: center; gap: 14px; }
+.stack-navigation .stack-pages { flex: 1; min-width: 0; }
+.stack .browse-dates {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  flex: none; padding: 7px 14px; color: var(--ice); border-color: #398097; font-weight: 600;
+}
+.browse-dates svg { width: 17px; height: 17px; }
+.date-toolbar {
+  display: flex; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+  margin-top: 8px; padding-block: 10px; border-block: 1px solid var(--rule);
+}
+.stack .date-toolbar button, .stack .date-scope button { padding: 8px; font-size: 13px; }
+.stack .date-toolbar .date-open { color: var(--ice); border-color: #398097; }
+.date-list {
+  min-height: 0; display: flex; flex-direction: column; flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stack .date-list h3 { font: 600 17px/1.35 'Segoe UI', sans-serif; margin: 12px 0 4px; color: #eff9ff; }
+.stack .date-list p { margin: 2px 0; padding: 0; line-height: 1.45; }
+.stack .date-list input[type=search] { cursor: text; margin: 10px 0 3px; font-size: 14px; }
+.date-list input::placeholder { color: #a5bfd6; }
+.date-list .v-results { padding: 0 5px 12px 0; }
+.date-list section { margin-bottom: 14px; }
+.stack .date-list h4 {
+  color: var(--ice); font: 600 14px/1.4 'Segoe UI', sans-serif;
+  display: flex; justify-content: space-between; margin: 12px 0 4px;
+}
+.date-scope { display: grid; gap: 6px; margin-block: 5px; }
+.stack .date-list .date-hit {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center; gap: 9px; text-align: left; width: 100%;
+  background: #0a1f34; margin: 4px 0; padding: 9px; border-color: transparent;
+}
+.stack .date-list .date-hit:is([aria-pressed=true], :hover) { border-color: var(--ice); background: #103353; }
+.date-hit small { display: block; margin-top: 3px; }
+.date-hit bdi { color: var(--ice); font-size: 17px; }
+.date-check { border: 1px solid #7195ae; border-radius: 4px; height: 16px; }
+.date-hit[aria-pressed=true] .date-check { background: var(--ice); color: #030d1c; }
+.date-check svg { display: block; width: 100%; }
+@media (max-width: 740px) {
+  .stack-navigation { gap: 6px; }
+  .stack .browse-dates { padding: 9px; }
+  .stack .date-list input[type=search] { font-size: 16px; }
+}

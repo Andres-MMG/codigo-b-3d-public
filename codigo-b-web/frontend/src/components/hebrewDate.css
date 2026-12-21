@@ -1,0 +1,20 @@
+.archive .date-open { border: 1px solid var(--rule, var(--line)); color: var(--ice, var(--accent)); cursor: pointer; }
+.archive .hebrew-date {
+  margin: auto; padding: 22px; width: min(410px, 94vw); max-height: 92dvh; overflow: auto;
+  border: 1px solid var(--rule, var(--line)); border-radius: 12px; text-align: left;
+  color: inherit; background: white; font: 15px/1.5 "Segoe UI", sans-serif;
+}
+.v-mode .hebrew-date { background: #071526; }
+.hebrew-date::backdrop { background: #06182699; }
+.archive .hebrew-date label { display: block; margin-block: 14px; font-size: 14px; color: inherit; }
+.archive .hebrew-date input[type=checkbox] { width: auto; padding: 0; accent-color: var(--ice, var(--accent)); }
+.archive .hebrew-date input[type=date] {
+  display: block; margin-top: 5px; width: 100%; padding: 8px; font-size: 16px;
+  border: 1px solid var(--rule, var(--line)); border-radius: 6px;
+}
+.archive .hebrew-date p { margin: 6px 0; font-size: 14px; color: inherit; }
+.hebrew-date [role=status] { border-block: 1px solid var(--rule, var(--line)); padding-block: 12px; }
+.archive .hebrew-date bdi { font-size: 19px; color: var(--ice, var(--accent)); }
+.date-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.archive .hebrew-date button { padding: 10px; font-size: 14px; cursor: pointer; }
+.archive .hebrew-date .btn-primary { color: white; background: var(--accent); }

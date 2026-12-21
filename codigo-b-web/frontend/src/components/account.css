@@ -1,0 +1,38 @@
+.account-dialog {
+  margin: auto; width: min(94vw, 32rem); max-height: 90dvh; overflow: auto;
+  padding: clamp(18px, 4vw, 28px); border: 1px solid #b4cec5; border-radius: 14px;
+  color: #123532; background: #fff; box-shadow: 0 20px 55px #03282429;
+  font: 15px/1.48 'Segoe UI', sans-serif;
+}
+.account-dialog::backdrop { background: #031f2a94; }
+.account-dialog h2, .account-dialog h3 { font: 700 25px/1.2 Georgia, serif; color: #062c30; }
+.account-dialog h3 { font-size: 19px; margin-top: 20px; }
+.account-dialog p, .account-dialog form, .account-dialog .query-summary { margin: 12px 0; }
+.account-dialog label { display: block; margin: 14px 0 4px; font-weight: 600; }
+.account-dialog small { display: block; font-size: 13px; color: #486261; }
+.account-dialog button {
+  border-radius: 7px; padding: 9px 12px; font-size: 14px; border: 1px solid #b4c9c5;
+  cursor: pointer; font-weight: 600; color: #164747;
+}
+.account-dialog button:hover { background: #edf6f1; }
+.account-dialog button:disabled { opacity: .55; cursor: wait; }
+.account-dialog :focus-visible { outline: 3px solid #ab6108; outline-offset: 2px; }
+.account-dialog input:not([type=checkbox]) {
+  width: 100%; min-width: 0; padding: 9px 10px; font-size: 16px; font-weight: 400;
+  border: 1px solid #a7bfbb; border-radius: 6px; margin-top: 4px;
+}
+.account-dialog .accept-terms { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.account-dialog button.account-main { background: #106460; color: white; border-color: #106460; }
+.account-dialog button.account-main:hover { background: #0e514e; }
+.account-dialog .account-danger, .account-dialog [role=alert] { color: #a23c27; }
+.account-dialog > .account-danger { margin-top: 16px; }
+.account-dialog [role=status] { color: #12645c; }
+.account-actions, .account-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.account-actions { margin-top: 14px; }
+.account-row { justify-content: space-between; margin: 0 0 12px; }
+.account-row input { flex: 1; }
+.account-row .query-summary { flex: 1; min-width: 0; }
+.query-summary strong { display: block; font-size: 18px; overflow-wrap: anywhere; }
+.saved-query { margin: 12px 0; padding: 6px 0 14px; border-top: 1px solid #d0deda; }
+.save-current { background: #eef6f2; border-radius: 8px; padding: 4px 16px 16px; margin: 10px 0; }
+.save-current p { font-size: 14px; }

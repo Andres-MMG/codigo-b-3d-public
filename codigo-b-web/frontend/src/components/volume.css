@@ -1,0 +1,144 @@
+.archive.v-mode {
+  --ice: #87dcff;
+  --rule: #23445e;
+  --quiet: #a4bdd3;
+  color: #e7f4ff;
+  background: #030d1c;
+  color-scheme: dark;
+}
+.v-mode .shell { max-width: 1900px; padding-inline: clamp(10px, 2.3vw, 44px); }
+.v-mode .masthead { border-color: var(--rule); padding-block: 12px; margin-bottom: 0; }
+.v-mode .masthead h1 { font: 600 26px 'Segoe UI', sans-serif; letter-spacing: -.8px; }
+.v-mode .seal {
+  width: 35px; height: 35px; border: 1px solid #ffbd45; color: #ffbd45;
+  font-size: 26px; text-shadow: 0 0 11px #ff961c; background: #151614;
+}
+.v-mode .masthead button, .v-lab button, .v-lab :is(input:not([type=range]), select) {
+  padding: 8px 13px; background: #081828; border: 1px solid #31546e;
+  color: #e2f1ff; border-radius: 7px; cursor: pointer; font-weight: 500;
+  line-height: 1.25; font-size: 14px; min-width: 0;
+}
+.v-mode button[aria-pressed=true], .v-lab .v-run, .v-mode button:not(:disabled):hover {
+  border-color: #57ceff; background: linear-gradient(#0b4369, #0c2d4c);
+  color: #fff; box-shadow: inset 0 0 11px #25bafa38, 0 0 9px #4bc6ff20;
+}
+.v-mode :focus-visible { outline-color: var(--ice); }
+.v-mode footer { color: var(--quiet); border-color: var(--rule); margin-top: 14px; }
+.v-lab { font-size: 14px; font-variant-numeric: tabular-nums; }
+.v-lab :is(.v-query, .v-options, .v-bar, .v-presets, .v-legend, .v-legend div) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.v-lab .v-query { padding-top: 16px; }
+.v-query h2 { font: 600 20px 'Segoe UI', sans-serif; letter-spacing: 1px; margin: 0 10px 0 0; }
+.v-lab .v-query input { flex: 1; font-size: 17px; letter-spacing: .3px; cursor: text; }
+.v-lab .v-run { min-width: 112px; font-size: 16px; font-weight: 600; }
+.v-lab summary { padding-block: 8px; color: var(--ice); width: fit-content; }
+.v-lab details p, .v-details p, .v-notes { font-size: 13px; color: var(--quiet); line-height: 1.7; }
+.v-options { padding-block: 6px 12px; }
+.v-options input { width: 110px; }
+.v-lab label { display: grid; gap: 6px; font-size: 13px; color: #cae6f8; }
+.v-lab .v-legend { border-block: 1px solid var(--rule); padding-block: 9px; gap: 8px 24px; }
+.v-legend i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px currentColor; }
+.v-legend bdi { font-weight: 600; }
+.v-legend span[dir] { border-left: 1px solid var(--rule); padding-left: 9px; font-size: 16px; }
+.v-legend strong { font-size: 12px; background: #102036; padding: 1px 7px; border-radius: 5px; }
+.v-total { margin-left: auto; color: #cbe9fc; }
+.v-board {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 390px);
+  height: clamp(450px, calc(100svh - 207px), 1080px); border: 1px solid var(--rule);
+  border-radius: 12px; overflow: hidden;
+}
+.v-stage {
+  position: relative; overflow: hidden; min-width: 0;
+  background: radial-gradient(ellipse at 35% 70%, #0f2c46, #020b19);
+}
+.v-words {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  border-left: 1px solid var(--rule); background: #071526; padding: 15px 14px 9px;
+}
+.v-words header { min-width: 0; overflow: hidden; flex: none; }
+.v-words label, .v-words p, .v-words small { color: var(--quiet); font-size: 12px; }
+.v-words label { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.v-words label select { padding: 5px 6px; font-size: 12px; cursor: pointer; }
+.v-words .v-primary {
+  display: flex; width: 100%; align-items: baseline; gap: 9px; padding: 6px 0;
+  justify-content: space-between; color: var(--word); border: 0; background: none; font-size: 22px;
+}
+.v-primary bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.v-letters { display: flex; gap: 4px; padding: 9px 0; overflow-x: auto; scrollbar-width: thin; }
+.v-letters button { display: grid; flex: 1; justify-items: center; min-width: 31px; padding: 3px 5px; gap: 1px; }
+.v-letters bdi { color: var(--word); font: 600 19px Georgia, serif; }
+.v-letters small { font-size: 11px; }
+.v-list-title { display: flex; align-items: center; justify-content: space-between; padding-block: 9px; border-top: 1px solid var(--rule); }
+.v-list-title button { padding: 3px 6px; font-size: 12px; color: var(--ice); }
+.v-results { min-height: 0; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: #375676 transparent; }
+.v-results p { padding: 12px 0; }
+.v-words .v-word {
+  width: 100%; display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 10px;
+  align-items: center; text-align: left; padding: 7px 10px; margin-bottom: 3px;
+  background: #0a1c30; border-color: transparent; color: var(--word);
+}
+.v-word i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.v-word bdi { display: block; width: fit-content; font-size: 17px; font-weight: 600; }
+.v-word small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-word span { min-width: 0; }
+.v-word span:last-child { text-align: right; font-size: 12px; }
+.v-words .v-word:is([data-focus=true], [aria-pressed=true], :hover) {
+  border-color: var(--word); color: var(--word); background: color-mix(in srgb, var(--word) 12%, #051328);
+  box-shadow: inset 3px 0 var(--word);
+}
+.v-word:focus-visible { outline-offset: -3px; }
+.v-words .v-guide { text-align: center; padding-top: 8px; }
+.v-tools > summary { margin: 3px 0; }
+.v-overlay {
+  pointer-events: none; position: absolute; inset: 12px 16px auto; color: #c0e8ff;
+  display: flex; justify-content: space-between; gap: 10px; font-size: 13px;
+}
+.v-overlay span { padding: 3px 9px; border-radius: 5px; background: #020e1ebd; }
+.v-bottom { top: auto; bottom: 12px; }
+.v-bottom span:first-child { color: white; border-left: 2px solid var(--ice); }
+.v-lab .v-bar { gap: 12px 19px; padding-block: 15px; border-block: 1px solid var(--rule); }
+.v-bar label { flex: 1 1 108px; }
+.v-lab input[type=range] { width: 100%; min-width: 0; cursor: pointer; accent-color: #32bbf5; }
+.v-lab .v-presets { gap: 5px; }
+.v-lab .v-presets button { padding: 9px 12px; }
+.v-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding-block: 20px; }
+.v-details label { margin-bottom: 8px; }
+.v-details p { margin-top: 6px; overflow-wrap: anywhere; }
+.v-pairs { max-height: 190px; overflow-y: auto; margin-top: 8px; }
+.v-lab .v-pairs button { text-align: left; width: 100%; border-color: transparent; margin-bottom: 3px; }
+.v-pairs strong { float: right; font-weight: 500; color: var(--ice); }
+.v-notes { padding-top: 12px; border-top: 1px solid var(--rule); }
+.v-notes strong { color: #fff; }
+.v-empty { display: grid; place-items: center; min-height: 320px; color: var(--ice); }
+.v-warning { padding: 12px 0; color: #ffca66; }
+@media (max-width: 740px) {
+  .v-mode .masthead nav { gap: 5px; }
+  .v-mode .masthead button { font-size: 13px; padding: 8px; }
+  .v-query h2 { display: none; }
+  .v-lab .v-run { min-width: 0; font-size: 14px; }
+  .v-lab .v-query input { flex-basis: 100%; }
+  .v-lab .v-legend { gap: 6px 13px; }
+  .v-legend span[dir] { display: none; }
+  .v-legend .v-total { width: 100%; font-size: 13px; }
+  .v-details { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .v-board { display: flex; flex-direction: column; height: auto; }
+  .v-stage { height: clamp(240px, 39svh, 440px); flex: none; }
+  .v-words { height: clamp(350px, 52svh, 480px); border-left: none; border-top: 1px solid var(--rule); padding: 9px; }
+  .v-words .v-primary { font-size: 18px; }
+  .v-mode .masthead { gap: 6px; padding: 8px 0; }
+  .v-mode .masthead h1 { font-size: 19px; }
+  .v-mode .seal { width: 26px; height: 26px; font-size: 21px; }
+  .v-lab .v-query { padding-top: 9px; gap: 6px; }
+  .v-lab .v-query input { flex: 1; padding: 7px; font-size: 15px; }
+  .v-lab .v-query button { padding: 8px; }
+  .v-overlay { flex-wrap: wrap; inset-inline: 6px; gap: 3px; font-size: 12px; }
+  .v-bottom span:last-child { display: none; }
+  .v-presets { width: 100%; }
+}
+@media (min-width: 741px) and (max-height: 760px) {
+  .v-words { padding-block: 8px; }
+  .v-words .v-primary { padding-block: 4px; font-size: 19px; }
+  .v-letters { padding: 5px 0; }
+  .v-list-title { padding-block: 6px; }
+}

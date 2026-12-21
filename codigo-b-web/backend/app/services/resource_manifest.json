@@ -1,0 +1,332 @@
+[
+  {
+    "id": "help-00",
+    "kind": "help",
+    "title": "Bienvenido a “Código B”",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_00.rtf",
+    "filename": "AYUDA_00.rtf",
+    "sha256": "07647c22694eb46d1ef9284fc96313d02e9d7d39bd5c75344e3aaf66f581c673",
+    "bytes": 17147,
+    "noEntries": false
+  },
+  {
+    "id": "help-01",
+    "kind": "help",
+    "title": "Búsqueda principal",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_01.rtf",
+    "filename": "AYUDA_01.rtf",
+    "sha256": "ed8b285387883d10b8a4580a12f8a5ddfdf42c22981f402c5e09b597fdaf301a",
+    "bytes": 20881,
+    "noEntries": false
+  },
+  {
+    "id": "help-02",
+    "kind": "help",
+    "title": "Búsqueda secundaria",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_02.rtf",
+    "filename": "AYUDA_02.rtf",
+    "sha256": "37b109d1e3ac24737c89cb3d330ff03566fc3f3551d8fc9cd34314434cf949b2",
+    "bytes": 15533,
+    "noEntries": false
+  },
+  {
+    "id": "help-03",
+    "kind": "help",
+    "title": "Conversión de fechas",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_03.rtf",
+    "filename": "AYUDA_03.rtf",
+    "sha256": "206a51566168f4662c0c5968e2eeebbaa5d1bc67f3a2ecaa5312ad26e0378897",
+    "bytes": 7100,
+    "noEntries": false
+  },
+  {
+    "id": "help-04",
+    "kind": "help",
+    "title": "Imprimir y guardar",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_04.rtf",
+    "filename": "AYUDA_04.rtf",
+    "sha256": "71d41d27faced0ef4779648fcdb4fc2b1a4bd0bb40cb45ca7a8bea0b12184e41",
+    "bytes": 10609,
+    "noEntries": false
+  },
+  {
+    "id": "help-05",
+    "kind": "help",
+    "title": "Léxico español/hebreo",
+    "relativePath": "install/DATOS/AYUDA/AYUDA_05.rtf",
+    "filename": "AYUDA_05.rtf",
+    "sha256": "162e6e95fb6741fc8f1a5cdbefaab8f744a623383d7f93e7e0f794762456217d",
+    "bytes": 11068,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-a",
+    "kind": "lexicon",
+    "title": "A",
+    "relativePath": "install/DATOS/INFO/LEXICO_A.rtf",
+    "filename": "LEXICO_A.rtf",
+    "sha256": "849fd5b2e90a66bbaddc152e6707cbd21f1916c45e406cf7a6b283a52a76097d",
+    "bytes": 91312,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-b",
+    "kind": "lexicon",
+    "title": "B",
+    "relativePath": "install/DATOS/INFO/LEXICO_B.rtf",
+    "filename": "LEXICO_B.rtf",
+    "sha256": "cc314ce05d6809b6cc635395be8e72cf5bf0719a646c7d233f6f1d7f8e621974",
+    "bytes": 31743,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-c",
+    "kind": "lexicon",
+    "title": "C",
+    "relativePath": "install/DATOS/INFO/LEXICO_C.rtf",
+    "filename": "LEXICO_C.rtf",
+    "sha256": "04cbada2f51605112ab5e7e814bc86c97e6c1fe1c8c31263228925f2708a352e",
+    "bytes": 104220,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-d",
+    "kind": "lexicon",
+    "title": "D",
+    "relativePath": "install/DATOS/INFO/LEXICO_D.rtf",
+    "filename": "LEXICO_D.rtf",
+    "sha256": "d85b50b118d75942b77fbb839b57e572e25f8cac432917d3df8efcddf9d85c08",
+    "bytes": 63057,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-e",
+    "kind": "lexicon",
+    "title": "E",
+    "relativePath": "install/DATOS/INFO/LEXICO_E.rtf",
+    "filename": "LEXICO_E.rtf",
+    "sha256": "b32e32d24f4cf1c19eeb591a529a1078c96a62b6cdedfa8d175557feae46cc42",
+    "bytes": 70923,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-f",
+    "kind": "lexicon",
+    "title": "F",
+    "relativePath": "install/DATOS/INFO/LEXICO_F.rtf",
+    "filename": "LEXICO_F.rtf",
+    "sha256": "0307c2a09c9f74717312d4c2d5982ea4c4a172bca1a5c20821026a987185bad9",
+    "bytes": 31060,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-g",
+    "kind": "lexicon",
+    "title": "G",
+    "relativePath": "install/DATOS/INFO/LEXICO_G.rtf",
+    "filename": "LEXICO_G.rtf",
+    "sha256": "b6314eb9961f99c86a404df164f53a8178fe624074bc69442f9cf3f00566d671",
+    "bytes": 26593,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-h",
+    "kind": "lexicon",
+    "title": "H",
+    "relativePath": "install/DATOS/INFO/LEXICO_H.rtf",
+    "filename": "LEXICO_H.rtf",
+    "sha256": "4d8c7738e3d829cf12a8df610fcafb59fd5b88e1a065c38fe826f4fd563a17ca",
+    "bytes": 30991,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-i",
+    "kind": "lexicon",
+    "title": "I",
+    "relativePath": "install/DATOS/INFO/LEXICO_I.rtf",
+    "filename": "LEXICO_I.rtf",
+    "sha256": "c89b74ced1ccfa8143d40693ec7fc675fbddc9629c20b141d64dc288f5706d80",
+    "bytes": 27105,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-j",
+    "kind": "lexicon",
+    "title": "J",
+    "relativePath": "install/DATOS/INFO/LEXICO_J.rtf",
+    "filename": "LEXICO_J.rtf",
+    "sha256": "839fc9d522a69fcd36a63c10b60be39bb4b4da66cc173fa3b1a1a9e747cab9cd",
+    "bytes": 12181,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-k",
+    "kind": "lexicon",
+    "title": "K",
+    "relativePath": "install/DATOS/INFO/LEXICO_K.rtf",
+    "filename": "LEXICO_K.rtf",
+    "sha256": "bd9db17c34a9aa5b5385fe306936b21b365d3c0f32024f2b90d0cf6f5091791c",
+    "bytes": 4204,
+    "noEntries": true
+  },
+  {
+    "id": "lexicon-l",
+    "kind": "lexicon",
+    "title": "L",
+    "relativePath": "install/DATOS/INFO/LEXICO_L.rtf",
+    "filename": "LEXICO_L.rtf",
+    "sha256": "aa088b1448a6dc0592b2dbbe6a1a91ff5902257e445b1c7666724e13152c5558",
+    "bytes": 38719,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-m",
+    "kind": "lexicon",
+    "title": "M",
+    "relativePath": "install/DATOS/INFO/LEXICO_M.rtf",
+    "filename": "LEXICO_M.rtf",
+    "sha256": "3bcbdd25d5e4fe934191c76049d481c94bb139fc28d1d4e91cf2dec38d741706",
+    "bytes": 54500,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-n",
+    "kind": "lexicon",
+    "title": "N",
+    "relativePath": "install/DATOS/INFO/LEXICO_N.rtf",
+    "filename": "LEXICO_N.rtf",
+    "sha256": "361f21587209f35eaf41630f4b6a2e112b43410e01398db5a793cc3d6494344d",
+    "bytes": 18330,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-o",
+    "kind": "lexicon",
+    "title": "O",
+    "relativePath": "install/DATOS/INFO/LEXICO_O.rtf",
+    "filename": "LEXICO_O.rtf",
+    "sha256": "01f1f0dbb52515d6f190b5f5129c00db0049828f2ca78ff7afbe57efd576515e",
+    "bytes": 26079,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-p",
+    "kind": "lexicon",
+    "title": "P",
+    "relativePath": "install/DATOS/INFO/LEXICO_P.rtf",
+    "filename": "LEXICO_P.rtf",
+    "sha256": "324fd3c59eca30709abd3a61fe79623365c8c20ae18788a4d1c350a04ab67b7d",
+    "bytes": 90862,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-q",
+    "kind": "lexicon",
+    "title": "Q",
+    "relativePath": "install/DATOS/INFO/LEXICO_Q.rtf",
+    "filename": "LEXICO_Q.rtf",
+    "sha256": "ddade4829f80d244ba8f49f8d0a34388a21683cef149563c68c1e96eda95da42",
+    "bytes": 10426,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-r",
+    "kind": "lexicon",
+    "title": "R",
+    "relativePath": "install/DATOS/INFO/LEXICO_R.rtf",
+    "filename": "LEXICO_R.rtf",
+    "sha256": "444185daaf683bb7404ab98534fdf3f60d2801567b5aa9a2d12d31980333c197",
+    "bytes": 49663,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-s",
+    "kind": "lexicon",
+    "title": "S",
+    "relativePath": "install/DATOS/INFO/LEXICO_S.rtf",
+    "filename": "LEXICO_S.rtf",
+    "sha256": "cd8dee23f13e13c7c537fe88850ad193b2289e4a2f7a223a6873ec47dbf8b2d5",
+    "bytes": 69421,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-t",
+    "kind": "lexicon",
+    "title": "T",
+    "relativePath": "install/DATOS/INFO/LEXICO_T.rtf",
+    "filename": "LEXICO_T.rtf",
+    "sha256": "0f674a6a4a3bb2361463c9e8eccbcf3dab47d983daba85943f4b2f1ce3f56065",
+    "bytes": 54376,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-u",
+    "kind": "lexicon",
+    "title": "U",
+    "relativePath": "install/DATOS/INFO/LEXICO_U.rtf",
+    "filename": "LEXICO_U.rtf",
+    "sha256": "92094da6d0cd58c65fcf09990d740b8b91f1dc7c6a4ca9bbfdbf7a0bf7cbed6e",
+    "bytes": 8489,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-v",
+    "kind": "lexicon",
+    "title": "V",
+    "relativePath": "install/DATOS/INFO/LEXICO_V.rtf",
+    "filename": "LEXICO_V.rtf",
+    "sha256": "8de0222ababc17964fa6c4136196cbb37ffd0d1cf4439d7099abaa4c1d674c5e",
+    "bytes": 29829,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-w",
+    "kind": "lexicon",
+    "title": "W",
+    "relativePath": "install/DATOS/INFO/LEXICO_W.rtf",
+    "filename": "LEXICO_W.rtf",
+    "sha256": "c2cc8f70937e935e2ebf264b8d40b3d8f705e3d2a7d91121f2a493495c49aea0",
+    "bytes": 4406,
+    "noEntries": true
+  },
+  {
+    "id": "lexicon-x",
+    "kind": "lexicon",
+    "title": "X",
+    "relativePath": "install/DATOS/INFO/LEXICO_X.rtf",
+    "filename": "LEXICO_X.rtf",
+    "sha256": "993021591cfef8a13ee3571ddfe58dedcb6ffa330f525a79b69ad2388e3c3602",
+    "bytes": 4406,
+    "noEntries": true
+  },
+  {
+    "id": "lexicon-y",
+    "kind": "lexicon",
+    "title": "Y",
+    "relativePath": "install/DATOS/INFO/LEXICO_Y.rtf",
+    "filename": "LEXICO_Y.rtf",
+    "sha256": "23ed910c7de75a5f9720a09237bcd6734a491eae961eb17df3684e0a33702e7a",
+    "bytes": 5588,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-z",
+    "kind": "lexicon",
+    "title": "Z",
+    "relativePath": "install/DATOS/INFO/LEXICO_Z.rtf",
+    "filename": "LEXICO_Z.rtf",
+    "sha256": "9e7c6427a51ca4fc2528cc35dd52af71e7cbf75bbd12b536072564e204b1d084",
+    "bytes": 6632,
+    "noEntries": false
+  },
+  {
+    "id": "lexicon-enye",
+    "kind": "lexicon",
+    "title": "Ñ",
+    "relativePath": "install/DATOS/INFO/LEXICO_Ñ.rtf",
+    "filename": "LEXICO_Ñ.rtf",
+    "sha256": "82e9044a65fb0517cfbed62533ce039b6ae3b56c7c1ed33951042240b541289f",
+    "bytes": 4267,
+    "noEntries": true
+  }
+]

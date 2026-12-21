@@ -1,0 +1,65 @@
+.search-examples {
+  --muted: #4d6562;
+  --tint: #eef6f3;
+  container-type: inline-size;
+  max-width: 980px;
+  margin-inline: auto;
+}
+.v-mode .search-examples {
+  --line: var(--rule);
+  --accent: var(--ice);
+  --muted: var(--quiet);
+  --tint: #0b2137;
+  margin-block: 30px;
+}
+.v-mode .search-examples .eyebrow { color: #ffbd45; }
+.example-intro, .example-quick { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.example-intro { justify-content: space-between; }
+.example-intro h2 { font-size: clamp(24px, 4cqi, 34px); margin: 3px 0 0; }
+.search-examples p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.example-quick button {
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  min-height: 42px;
+  cursor: pointer;
+}
+.example-columns, .search-examples .example-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 6ch minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+}
+.example-columns { color: var(--muted); margin-top: 10px; font-size: 13px; font-weight: 600; }
+.search-examples .example-row {
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+.search-examples .example-row:last-of-type { border-bottom: 1px solid var(--line); }
+.example-row:is(:hover, :focus-visible) { background-color: var(--tint); }
+.example-quick button:hover { border-color: var(--accent); }
+.example-name, .example-term { display: grid; justify-items: start; gap: 2px; }
+.example-name strong { font-size: 15px; }
+.search-examples bdi { font: 600 18px/1.2 Arial, sans-serif; color: var(--accent); }
+.example-term { color: var(--muted); }
+.example-skip { font-variant-numeric: tabular-nums; font-weight: 600; }
+.example-skip span, .example-label { position: absolute; clip-path: inset(50%); }
+.example-arrow { color: var(--accent); font-size: 20px; }
+@container (max-width: 540px) {
+  .example-columns { display: none; }
+  .search-examples .example-row { grid-template-columns: 1fr auto; gap: 8px; padding: 14px 2px; }
+  .example-row:first-of-type { margin-top: 16px; }
+  .example-arrow { display: none; }
+  .example-skip { align-self: start; font-size: 13px; }
+  .example-skip span, .example-label { position: static; clip-path: none; }
+  .example-term { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .example-label { font-size: 13px; }
+  .example-quick button { padding-inline: 9px; }
+}
