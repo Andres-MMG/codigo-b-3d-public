@@ -1,0 +1,499 @@
+{
+  "scenes": [
+    {
+      "title": "La letra 4.155",
+      "time": "00:00 – 00:35",
+      "meta": "Thriller de investigación / 10 min 38 s estimados",
+      "frame": "Fotogramas/02-Alien-angulo.png",
+      "lines": [
+        {
+          "text": "Voy a pedirte que recuerdes un número. Cuatro mil ciento cincuenta y cinco.",
+          "style": "body"
+        },
+        {
+          "text": "Es la dirección de una letra. Llegué hasta ella buscando dos palabras que no deberían tener nada que hacer juntas en el Génesis: «alien» y «Marte».",
+          "style": "body"
+        },
+        {
+          "text": "Cuando leí el texto que había debajo, pensé en algo peor que una visita de otro planeta.",
+          "style": "body"
+        },
+        {
+          "text": "Entonces hice algo que casi me arruina el video.",
+          "style": "body"
+        },
+        {
+          "text": "Cambié una vocal.",
+          "style": "quote"
+        }
+      ],
+      "notes": [
+        "Apertura.mp4 · 00-35 s / 04-Eden · 15-21 s",
+        "Usar la apertura con música y grabar la voz encima. Si se monta desde cero, entrar con el giro y cortar al cruce. Reservar el nombre de control.",
+        "Sonido y dirección. Dejar una respiración antes del número y otra tras la última frase."
+      ]
+    },
+    {
+      "title": "La advertencia",
+      "time": "00:35 – 01:36",
+      "meta": "Tel Aviv · 4 de noviembre de 1995",
+      "frame": "Fotogramas/00-Rabin-plano.png",
+      "lines": [
+        {
+          "text": "Todo empezó con otra cruz. Un periodista creyó ver en ella un asesinato que todavía no había ocurrido.",
+          "style": "body"
+        },
+        {
+          "text": "En 1994, según su propio relato, Michael Drosnin viajó a Israel para hacerle llegar una advertencia al primer ministro Yitzhak Rabin. El nombre de Rabin aparecía atravesado por una frase que Drosnin interpretó como una amenaza de asesinato.",
+          "style": "body"
+        },
+        {
+          "text": "El 4 de noviembre de 1995, al salir de un acto por la paz en Tel Aviv, Rabin fue asesinado por Yigal Amir.",
+          "style": "body"
+        },
+        {
+          "text": "Aquí está la búsqueda en nuestro sistema. Salto fijo: cuatro mil setecientas setenta y dos letras. Una coincidencia. La línea rosa pasa justo por el nombre.",
+          "style": "body"
+        },
+        {
+          "text": "Da miedo.",
+          "style": "quote"
+        },
+        {
+          "text": "Ahora hagamos algo que casi nunca se hace cuando muestran este dibujo. Sigamos leyendo hacia el costado.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "00-Rabin · 00-12 s",
+        "Abrir con el nombre y la fecha sobre negro. Pasar al ejemplo real. Aislar la cruz rosa y amarilla en la casilla 12:20. Mantener el plano limpio.",
+        "Sonido y dirección. Nada de disparos. Un reloj de fondo. Silencio al leer el versículo. Fuentes 01-04."
+      ]
+    },
+    {
+      "title": "Lo que quedó fuera del cuadro",
+      "time": "01:36 – 02:41",
+      "meta": "La regla de la noche",
+      "frame": "Fotogramas/02-Alien-giro.png",
+      "lines": [
+        {
+          "text": "La frase está en Deuteronomio, capítulo cuatro, versículo cuarenta y dos. Habla de una persona que mata a otra sin intención y puede huir a una ciudad de refugio.",
+          "style": "body"
+        },
+        {
+          "text": "Sin intención.",
+          "style": "quote"
+        },
+        {
+          "text": "Dos palabras que cambian toda la escena.",
+          "style": "body"
+        },
+        {
+          "text": "En 1994, Doron Witztum, Eliyahu Rips y Yoav Rosenberg publicaron un experimento en la revista Statistical Science. Buscaban nombres de rabinos y fechas en el Génesis hebreo. El procedimiento se entiende enseguida: elige una letra, avanza siempre la misma distancia y anota dónde caes.",
+          "style": "body"
+        },
+        {
+          "text": "Cinco años después, cambiando la lista de nombres, otros investigadores obtuvieron un resultado llamativo en la versión hebrea de Guerra y paz.",
+          "style": "body"
+        },
+        {
+          "text": "Para verlo construimos Código B. Cada resultado ocupa una hoja. Al apilarlas puedo girar el conjunto y distinguir lo que se toca de lo que solo parece alineado.",
+          "style": "body"
+        },
+        {
+          "text": "Esta noche me impuse una regla. Si encuentro otra cruz, voy a leer lo que hay debajo.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "00-Rabin · 08-12 s / 02-Alien · 17-21 s",
+        "Sostener la imagen de Rabin y ampliar la línea horizontal más allá del color. Rotular «Deuteronomio 4:42». Después, cambiar al primer plano general de las capas.",
+        "Sonido y dirección. El reloj continúa dos segundos después del corte. Explicar el salto con los dedos sobre la mesa. Fuentes 03-06."
+      ]
+    },
+    {
+      "title": "El sobre de Fátima",
+      "time": "02:41 – 03:41",
+      "meta": "Expediente 01 / Roma",
+      "frame": "Fotogramas/01-Vaticano-papa2.png",
+      "lines": [
+        {
+          "text": "Empecé por un secreto que sí estuvo décadas sin publicarse.",
+          "style": "body"
+        },
+        {
+          "text": "El tres de enero de 1944, sor Lucía escribió la tercera parte del secreto de Fátima. En 1957, el sobre llegó al archivo del Santo Oficio. En el exterior había una indicación: abrirlo después de 1960.",
+          "style": "body"
+        },
+        {
+          "text": "¿Qué iba a pasar en 1960?",
+          "style": "quote"
+        },
+        {
+          "text": "Cuando le preguntaron si esa fecha se la había dado la Virgen, Lucía respondió que la había puesto ella. Pensaba que antes no se entendería lo que había visto.",
+          "style": "body"
+        },
+        {
+          "text": "El Vaticano publicó el texto en el año dos mil. Hay una ciudad en ruinas. Un obispo vestido de blanco. Una montaña.",
+          "style": "body"
+        },
+        {
+          "text": "En el reverso de mi sobre escribí seis palabras. Quería saber si alguna de ellas tocaba Roma.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "01-Vaticano · 00-09 s",
+        "Filmar un sobre corriente bajo una lámpara. Escribir 1960, sin imitar una firma ni un sello oficial. Rotular «Recreación». Mostrar la fecha del documento real.",
+        "Sonido y dirección. Papel contra madera. Dejar caer el ambiente antes de revelar quién eligió el año. Fuente 07."
+      ]
+    },
+    {
+      "title": "El destinatario",
+      "time": "03:41 – 04:39",
+      "meta": "Expediente 01 / Dos hojas",
+      "frame": "Fotogramas/01-Vaticano-giro.png",
+      "lines": [
+        {
+          "text": "Para buscar en Roma, escribí «Vaticano». Modo latino. El programa convierte lo que escribo en una secuencia de letras hebreas. No traduce el significado de la palabra.",
+          "style": "body"
+        },
+        {
+          "text": "Aparecen dos hojas. Una con un salto de siete mil seiscientos catorce letras. La otra, de ochenta y una.",
+          "style": "body"
+        },
+        {
+          "text": "Secreto. Oculto. Iglesia. Archivo. Fátima. Nada en esas dos hojas.",
+          "style": "body"
+        },
+        {
+          "text": "«Papa» sí aparece, una vez. ¿Ves esa línea rosa? Está en la segunda hoja. Ni siquiera toca «Vaticano».",
+          "style": "body"
+        },
+        {
+          "text": "Estaba a punto de cerrar la búsqueda cuando, en el diccionario de la primera hoja, vi una expresión que sí cruzaba la palabra principal.",
+          "style": "body"
+        },
+        {
+          "text": "«A nosotros».",
+          "style": "quote"
+        },
+        {
+          "text": "La anoté en el sobre. En el lugar donde normalmente escribiría el nombre del destinatario.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "01-Vaticano · 10-34 s / 37-56 s",
+        "Dejar visibles el cero de FATIMA y el recorrido rosa de PAPA en la hoja 2. Cambiar a la hoja 1. Acercarse al renglón violeta, no a la otra capa.",
+        "Sonido y dirección. Seis pulsaciones de teclado, muy bajas. Susurrar la glosa una sola vez. Prueba: VATICANO."
+      ]
+    },
+    {
+      "title": "Los visitantes",
+      "time": "04:39 – 05:44",
+      "meta": "Expediente 02 / Génesis 6:4",
+      "frame": "Fotogramas/06-Nefilim-plano.png",
+      "lines": [
+        {
+          "text": "Segunda carpeta. Los que bajaron del cielo.",
+          "style": "body"
+        },
+        {
+          "text": "Escribí «alien» y llegué al límite de diez mil resultados. Imposible apilar todo eso en el visor. Reduje el salto máximo a veinticinco. Quedaron treinta hojas.",
+          "style": "body"
+        },
+        {
+          "text": "«Luz» aparece en veintinueve. No cruza «alien» ni una vez. «Nave» también aparece en veintinueve, pero sí lo cruza en cuatro. En la hoja dieciocho, dos rutas pasan por la misma letra.",
+          "style": "body"
+        },
+        {
+          "text": "Probé «Dios». Cuatro recorridos, ningún cruce. «Vigilantes» y «nefilim», cero.",
+          "style": "body"
+        },
+        {
+          "text": "Un momento. Si los nefilim están en el Génesis, ¿cómo puede dar cero?",
+          "style": "body"
+        },
+        {
+          "text": "Cambié de prueba. Busqué el comienzo del versículo en hebreo, de corrido, en todo el texto. Ahí estaba. Génesis seis, cuatro.",
+          "style": "body"
+        },
+        {
+          "text": "Una cosa es lo que dice el libro. Otra, lo que le acabo de pedir a la máquina.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "02-Alien · 00-39 s / 07-Nave · 06-23 s / 06-Nefilim · 04-15 s",
+        "Mostrar el límite de 25 y el listado. Cortar del cero en NEFILIM a la búsqueda hebrea sin saltos intermedios. Volver a las treinta hojas.",
+        "Sonido y dirección. Entrar con un tono agudo apenas audible. En el cero, sacar la música. Fuente 08."
+      ]
+    },
+    {
+      "title": "La puerta del jardín",
+      "time": "05:44 – 06:50",
+      "meta": "Expediente 02 / Hoja 1",
+      "frame": "Fotogramas/04-Eden-frente.png",
+      "lines": [
+        {
+          "text": "En la hoja doce, la que tenía más cruces del diccionario, marqué una palabra que el sistema traduce como «enviaré».",
+          "style": "body"
+        },
+        {
+          "text": "Pero fue en la primera donde encontré esto.",
+          "style": "body"
+        },
+        {
+          "text": "Marte. Tres recorridos. Solo uno toca «alien».",
+          "style": "body"
+        },
+        {
+          "text": "La línea amarilla va hacia atrás, de siete en siete. La otra, de treinta y cuatro en treinta y cuatro. Y las dos pisan la misma letra.",
+          "style": "body"
+        },
+        {
+          "text": "Cuatro mil ciento cincuenta y cinco.",
+          "style": "quote"
+        },
+        {
+          "text": "Verifiqué las posiciones en el archivo original. Luego volví al lector.",
+          "style": "body"
+        },
+        {
+          "text": "Génesis tres, veinticuatro. El ser humano acaba de ser expulsado del jardín. Unos querubines vigilan el camino al árbol de la vida.",
+          "style": "body"
+        },
+        {
+          "text": "La letra que comparten «alien» y «Marte» es una álef. La primera de la palabra hebrea adam.",
+          "style": "body"
+        },
+        {
+          "text": "Ser humano.",
+          "style": "quote"
+        }
+      ],
+      "notes": [
+        "02-Alien · 38-58 s / 04-Eden · 00-34 s",
+        "Primero la hoja 12 y su glosa. En la 1, seguir MARTE desde 14:34 hasta 18:6. Congelar en 15:27. Mostrar el hebreo contiguo y después la referencia 4155.",
+        "Sonido y dirección. Bajar la voz al deletrear. Silencio de dos segundos tras «ser humano». Fuente 09."
+      ]
+    },
+    {
+      "title": "Una carta al pasado",
+      "time": "06:50 – 07:50",
+      "meta": "Hipótesis de ficción / Las Voyager",
+      "frame": "Fotogramas/03-Futuro-angulo.png",
+      "lines": [
+        {
+          "text": "En 1977 lanzamos dos sondas Voyager. Cada una lleva un disco con imágenes y sonidos de la Tierra. En la cubierta grabamos instrucciones para que alguien que jamás ha visto un tocadiscos pueda escucharlo.",
+          "style": "body"
+        },
+        {
+          "text": "Nosotros ya hicimos eso. Ya enviamos un mensaje sin saber quién iba a recibirlo.",
+          "style": "body"
+        },
+        {
+          "text": "¿Y si esos visitantes fuéramos nosotros, dentro de miles de años? En lugar de enviarlo lejos, imagina que pudiéramos enviarlo hacia atrás.",
+          "style": "body"
+        },
+        {
+          "text": "Tienes una sola oportunidad. Quieres que tu mensaje dure tres mil años. Necesitas que generaciones enteras enseñen a sus hijos a copiarlo, letra por letra, incluso cuando hayan olvidado para qué servía.",
+          "style": "body"
+        },
+        {
+          "text": "¿Dónde lo esconderías?",
+          "style": "quote"
+        },
+        {
+          "text": "Yo lo pondría en una historia que nadie quisiera perder.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "03-Futuro · 16-24 s / 04-Eden · 22-31 s",
+        "Primer plano a cámara. Dibujar un círculo y una aguja en el reverso del sobre. Mantener el rótulo «Hipótesis de ficción» al plantear el viaje temporal.",
+        "Sonido y dirección. Un zumbido de tocadiscos toma el lugar del reloj. Reservar una pausa para la pregunta. Fuente 10."
+      ]
+    },
+    {
+      "title": "El remitente",
+      "time": "07:50 – 08:52",
+      "meta": "Expediente 03 / Hoja 54",
+      "frame": "Fotogramas/03-Futuro-giro.png",
+      "lines": [
+        {
+          "text": "Busqué «futuro». Doscientos ochenta y dos resultados. Acoté el salto a dos mil y me quedé con sesenta hojas.",
+          "style": "body"
+        },
+        {
+          "text": "«Regreso», «máquina», «historia»: nada. «IA» ni siquiera entró. El buscador necesita tres letras.",
+          "style": "body"
+        },
+        {
+          "text": "«Humano» apareció una vez, en la hoja treinta y cinco. «Viaje», nueve veces. Nunca en la misma hoja que «humano».",
+          "style": "body"
+        },
+        {
+          "text": "Y en la cincuenta y cuatro, la de más cruces del diccionario, elegí otra expresión: «nuestro Dios».",
+          "style": "body"
+        },
+        {
+          "text": "Miré el sobre.",
+          "style": "quote"
+        },
+        {
+          "text": "«A nosotros». «Enviaré». «Nuestro Dios».",
+          "style": "body"
+        },
+        {
+          "text": "Las había elegido yo, en tres búsquedas distintas. Y aun sabiendo eso, empecé a imaginar una historia.",
+          "style": "body"
+        },
+        {
+          "text": "¿Y si los guardianes del jardín éramos nosotros, tratando de impedir que nuestros antepasados entraran antes de tiempo?",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "03-Futuro · 01-15 s / 24-47 s / 48-65 s",
+        "Mostrar HUMANO y VIAJE por separado. Mantener a cuadro el rechazo de IA. La interfaz enseña 10 destacados de los 35 cruces de diccionario de la hoja 54.",
+        "Sonido y dirección. Escribir tres notas separadas. No unirlas como si fueran una frase hebrea. Prueba: FUTURO."
+      ]
+    },
+    {
+      "title": "La última vocal",
+      "time": "08:52 – 09:54",
+      "meta": "Control / La misma celda",
+      "frame": "Fotogramas/05-Control-frente.png",
+      "lines": [
+        {
+          "text": "Antes de seguir, tenía una deuda con esa primera letra.",
+          "style": "body"
+        },
+        {
+          "text": "Repetí la búsqueda en las treinta hojas. Primero escribí «Marte».",
+          "style": "body"
+        },
+        {
+          "text": "Después cambié la e final por una a.",
+          "style": "quote"
+        },
+        {
+          "text": "Marta.",
+          "style": "quote"
+        },
+        {
+          "text": "Mira la hoja uno. La línea no se movió.",
+          "style": "body"
+        },
+        {
+          "text": "Revisé el resto. Los mismos tres recorridos. Las mismas cinco casillas en cada recorrido. La misma álef en la puerta del Edén.",
+          "style": "body"
+        },
+        {
+          "text": "En esta transcripción, la e final de Marte y la a final de Marta se escriben igual. El programa recibió dos veces la misma secuencia.",
+          "style": "body"
+        },
+        {
+          "text": "¿Por qué pensé en una nave y no en una mujer llamada Marta?",
+          "style": "body"
+        },
+        {
+          "text": "Porque cuando encendí la cámara, yo ya había decidido mirar hacia el cielo.",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "05-Control · 00-21 s",
+        "Dejar que se vea el segundo nombre. Detener el plano frontal: dos etiquetas, una sola línea. Repetir el detalle de las rutas en las hojas 1, 24 y 29 desde el registro.",
+        "Sonido y dirección. Cortar todo sonido al cambiar la E. Leer «Marta» sin efecto y sin ironía. Prueba: ALIEN."
+      ]
+    },
+    {
+      "title": "El sobre se cierra",
+      "time": "09:54 – 10:38",
+      "meta": "Epílogo / Corte a negro",
+      "frame": "Fotogramas/01-Vaticano-angulo.png",
+      "lines": [
+        {
+          "text": "Quiero intentar algo contigo. Antes de entrar en Código B, deja en los comentarios dos palabras, un salto máximo y qué tendría que pasar para que admitieras que no encontraste nada.",
+          "style": "body"
+        },
+        {
+          "text": "Dejo el enlace a Código B en la descripción. Después haz la prueba. Y si falla, deja el comentario igual.",
+          "style": "body"
+        },
+        {
+          "text": "Esta noche salí a buscar un mensaje del futuro y terminé con un sobre dirigido a nosotros.",
+          "style": "body"
+        },
+        {
+          "text": "Me queda una duda.",
+          "style": "quote"
+        },
+        {
+          "text": "Si un día conseguimos enviar una advertencia al pasado, ¿cómo vamos a demostrarle a quien la reciba que no fue él mismo quien la escribió?",
+          "style": "body"
+        }
+      ],
+      "notes": [
+        "01-Vaticano · 40-50 s / 04-Eden · 29-34 s",
+        "A cámara, sobre en mano. Mostrar codigob3d.mylai.cl. Guardar las tres notas dentro. Cerrar sobre la álef y dejar tres segundos de negro.",
+        "Sonido y dirección. Vuelve el primer pulso. La última línea, a cámara y sin música. Fin previsto: 10:38."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_43_43-4_43-4-pp619-636_JETS.pdf",
+      "title": "La advertencia según Drosnin",
+      "note": "Richard A. Taylor, JETS 43/4 (2000), pp. 619-620. Relato del viaje y del intermediario. No acredita una reunión personal ni que Rabin lo ignorara."
+    },
+    {
+      "url": "https://www.gov.il/en/pages/excerpts-from-a-speech-by-prime-minister-rabin-at-a-peace-rally-4-nov-1995",
+      "title": "El asesinato de Yitzhak Rabin",
+      "note": "Ministerio de Asuntos Exteriores de Israel. Discurso del 4 de noviembre de 1995, lugar, contexto y autor del asesinato."
+    },
+    {
+      "url": "https://users.cecs.anu.edu.au/~bdm/dilugim/Chance.pdf",
+      "title": "La matriz publicada por Drosnin",
+      "note": "Chance, primavera de 1998. Diferencia entre la interpretación sensacionalista y el pasaje escrito de corrido."
+    },
+    {
+      "url": "https://www.sefaria.org/Deuteronomy.4.42?lang=bi",
+      "title": "El contexto omitido",
+      "note": "Deuteronomio 4:41-43. Ciudades de refugio para quien causa una muerte involuntaria. No hay una predicción de Rabin en la lectura ordinaria."
+    },
+    {
+      "url": "https://users.cecs.anu.edu.au/~bdm/dilugim/WRR94.pdf",
+      "title": "El experimento de 1994",
+      "note": "Witztum, Rips y Rosenberg. Equidistant Letter Sequences in the Book of Genesis. Statistical Science 9(3), pp. 429-438."
+    },
+    {
+      "url": "https://users.cecs.anu.edu.au/~bdm/codes/statsci/StatSci.pdf",
+      "title": "El contraexperimento de 1999",
+      "note": "McKay, Bar-Natan, Bar-Hillel y Kalai. Solving the Bible Code Puzzle, sección 6. Nombres alternativos ensayados en Guerra y paz en hebreo."
+    },
+    {
+      "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_sp.html",
+      "title": "El mensaje de Fátima",
+      "note": "Santa Sede, 26 de junio de 2000. Manuscrito, custodia y conversación con sor Lucía sobre 1960. El sobre no demuestra que la Iglesia conociera un código."
+    },
+    {
+      "url": "https://www.sefaria.org/Genesis.6.4?lang=bi",
+      "title": "Nefilim en la lectura ordinaria",
+      "note": "Génesis 6:4. El pasaje menciona a los nefilim. La identificación con visitantes extraterrestres es una licencia de ficción."
+    },
+    {
+      "url": "https://www.sefaria.org/Genesis.3.24?lang2=en&with=all",
+      "title": "El texto de la intersección",
+      "note": "Génesis 3:24, hebreo y traducción JPS. Ha-adam designa aquí al ser humano. La álef inicia adam, no el artículo ha-."
+    },
+    {
+      "url": "https://www.nasa.gov/image-article/voyagers-special-cargo-golden-record/",
+      "title": "El disco y sus instrucciones",
+      "note": "NASA. Voyager’s Special Cargo: The Golden Record. Dos sondas lanzadas en 1977, contenido terrestre y guía de reproducción en la cubierta."
+    }
+  ]
+}

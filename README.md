@@ -7,6 +7,38 @@ por letra.
 
 **[Abrir Código B 3D](https://codigob3d.mylai.cl/) · [Licencia MIT](LICENSE) · © 2026 MyL AI**
 
+### La letra 4.155
+
+La portada abre en `/`. **Entrar a la app** lleva a `/#app` y `/#els-3d` sigue
+abriendo directamente las matrices. El nombre Código B en la aplicación vuelve
+a la portada. Los enlaces de búsqueda compartida no requieren pasar por ella.
+
+Las tres escenas ilustran una ficción. La portada, la carta y los Vigilantes
+usan los mismos WebP y un ciclo local de 64 tonos. El control de movimiento
+pausa la luz y el acercamiento a la montaña. Al abrir la página se respeta
+la preferencia de movimiento reducido. El audio y los videos son optativos.
+
+En `/#origen` están los dos videos de Nacho Rojo (Verdad Oculta) y la
+presentación de *El Código B, seis años después*. El archivo abre lecturas
+HTML en lugar de descargar el PDF o los textos de producción:
+
+- `/#archivo/dossier`: las 11 escenas originales, sus fotogramas y las
+  tres secciones de pruebas y referencias.
+- `/#archivo/vigilantes`: el segundo guion, las notas de montaje y las
+  comprobaciones del episodio.
+- `/#archivo/locucion`: los mismos párrafos sin indicaciones de rodaje.
+
+Los textos y las capturas están en `src/film/media` dentro del frontend.
+Los apéndices se presentan en `Evidence.tsx`. Al actualizar el guion,
+compruebe la correspondencia con la locución en `tests/filmReader.test.mjs`.
+Los datos del cruce y las posiciones se leen del registro de ocho consultas
+sin consultar el servidor ni distribuir el Pentateuco.
+
+Los recursos de portada están en `codigo-b-web/frontend/src/film/media`.
+La tipografía Cinzel se distribuye con su licencia SIL OFL. Para una publicación
+se debe prever la distribución de los medios: los archivos binarios no forman
+parte del flujo de promoción limitado a código fuente.
+
 Esta edición pública contiene el código fuente, no el texto bíblico de la
 instalación original ni las bases de datos de usuarios. Para probar una búsqueda
 sin instalar esos recursos, use la aplicación web.
