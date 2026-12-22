@@ -25,7 +25,7 @@ function App() {
     <main className={page === 'volume' ? 'archive v-mode' : 'archive'}>
       <div className="shell">
         <header className="masthead">
-          <div><span aria-hidden="true" className="seal">ב</span><h1>Código B</h1></div>
+          <div><span aria-hidden="true" className="seal">ב</span><h1><a href="#inicio" aria-label="Código B · Volver a la portada">Código B</a></h1></div>
           <nav aria-label="Secciones de Código B">
             {([['search', 'Explorar'], ['volume', 'Vista 3D'], ['lexicon', 'Léxico'], ['help', 'Ayuda']] as const).map(([id, label]) => (
               <button key={id} type="button" aria-pressed={page === id} aria-controls={`panel-${id}`}
@@ -33,13 +33,13 @@ function App() {
                   if (id === 'volume') setLab(false)
                   setPage(id)
                   if (id === 'volume' || location.hash === '#els-3d')
-                    history.replaceState(null, '', location.pathname + location.search + (id === 'volume' ? '#els-3d' : ''))
+                    history.replaceState(null, '', location.pathname + location.search + (id === 'volume' ? '#els-3d' : '#app'))
                 }}>{label}</button>
             ))}
             <LocalSuggestions />
             <Account repeat={form => {
               setPage('search')
-              history.replaceState(null, '', location.pathname + location.search)
+              history.replaceState(null, '', location.pathname + location.search + '#app')
               repeat.current?.(form)
             }} />
           </nav>

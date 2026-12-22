@@ -1,0 +1,93 @@
+.edition-mast {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(3rem, 6vw, 6.5rem);
+}
+.edition-mast img, .edition-mast::after {
+  position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 43%;
+}
+.edition-mast::after {
+  content: ''; z-index: -1;
+  background: linear-gradient(90deg, #030b12f5 5%, #030b12bd 38%, transparent 76%),
+              linear-gradient(var(--night), transparent 34%, transparent 68%, var(--night));
+}
+.edition-bar, .edition-index > div, .edition-index button, .edition-bar a, .edition-index a, .edition-chapter figure span {
+  display: flex; align-items: center; gap: .7rem;
+}
+.edition-bar, .edition-index > div { justify-content: space-between; }
+.edition-bar { padding-block: 2rem clamp(3.5rem, 8vw, 8rem); font-size: .96rem; }
+.edition-bar a:first-child svg, .edition-index svg { transform: rotate(180deg); }
+.edition-mast small, .edition-chapter > small:first-child {
+  font-size: .85rem; color: var(--gold); letter-spacing: .09em; margin: 0 0 .8rem;
+}
+.edition-mast h1 { font: 400 clamp(3.5rem, 6.4vw, 6.7rem)/1.08 var(--engraved); letter-spacing: -.035em; }
+.edition-mast p { margin: .7em 0 0; color: var(--paper); font: italic clamp(1.2rem, 1.9vw, 1.7rem)/1.45 Georgia, serif; }
+.edition-layout { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 8%; align-items: start; margin-top: 3.7rem; }
+.edition-index {
+  position: sticky; top: 1.5rem; z-index: 1; align-self: start;
+  color: var(--mist); font-size: .92rem; font-variant-numeric: tabular-nums;
+}
+.edition-index > div { border-bottom: 1px solid var(--rule); padding: .6rem 0 1rem; color: var(--gold); }
+.edition-index ol { padding-top: .7rem; max-height: calc(100svh - 8rem); overflow: auto; scrollbar-width: thin; }
+.edition-index button { align-items: baseline; width: 100%; text-align: left; padding: .55rem .35rem; line-height: 1.35; }
+.edition-index button:focus-visible { outline-offset: -2px; }
+.edition-index span { color: #92a8b8; font-size: .8rem; }
+.edition-index [aria-current], .edition-index [aria-current] span { color: var(--gold); }
+.edition-index select { display: none; }
+.edition-layout article { min-width: 0; padding-right: min(3vw, 3rem); }
+.edition-chapter { margin-bottom: clamp(4rem, 7.5vw, 8rem); scroll-margin-top: 3rem; }
+.edition-chapter + .edition-chapter { padding-top: clamp(2.7rem, 4vw, 4rem); border-top: 1px solid var(--rule); }
+.edition .edition-chapter:focus, .edition #edition-title:focus { outline: none; }
+.edition-chapter h2 { font-size: clamp(2.05rem, 3vw, 3rem); }
+.edition-chapter h3 { font: 400 1.8rem/1.25 var(--engraved); margin-block: 2em .9em; }
+.edition-voice p { font: 400 clamp(1.2rem, 1.6vw, 1.5rem)/1.68 Georgia, serif; color: #efe8da; }
+.edition-chapter:first-of-type .edition-body:first-child::first-letter {
+  float: left; font: 400 3.3em/.95 var(--engraved); color: var(--gold); margin: .04em .1em 0 0;
+}
+.edition-voice .edition-quote { font-size: clamp(1.6rem, 2.3vw, 2rem); color: var(--gold); font-style: italic; }
+.edition-voice .edition-cue, .edition-layout .edition-intro {
+  color: #adc1cc; font: italic 1rem/1.65 'Segoe UI', system-ui, sans-serif;
+  border-left: 1px solid var(--gold); padding-left: 1.35rem;
+}
+.edition-layout .edition-intro { margin: 0 0 3rem; }
+.edition-chapter figure { margin-block: 2rem 1rem; }
+.edition-chapter figure img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.edition-chapter figure span { font-size: .9rem; justify-content: flex-end; padding-block: .8rem; }
+.edition-chapter details p { font-size: 1rem; }
+.edition-notes :is(ul,ol) { list-style: revert; padding-left: 1.4rem; margin-block: 1.8rem; }
+.edition-notes li { color: var(--mist); line-height: 1.75; margin-bottom: 1.25rem; padding-left: .55rem; }
+.edition-notes li::marker { color: var(--gold); }
+.edition-notes .edition-sources p { font-size: 1rem; margin: .3rem 0 0; }
+.edition-notes a, .edition-notes li a { color: var(--gold); text-decoration: underline; text-underline-offset: .2em; display: inline; }
+.edition-notes a:hover { color: var(--paper); }
+.edition-notes bdi, .edition-notes [lang=he] { font-family: Georgia, serif; font-size: 1.35em; overflow-wrap: anywhere; }
+.edition-notes mark { font-weight: bold; text-decoration: underline; }
+.edition-proof { border-block: 1px solid var(--rule); padding: 1.4rem 0; line-height: 2; font-variant-numeric: tabular-nums; }
+.edition-proof b { color: var(--gold); }
+.edition-table { overflow-x: auto; margin: 1.8rem 0; }
+.edition-table table { width: 100%; min-width: 35rem; color: var(--mist); font-size: .95rem; line-height: 1.6; }
+.edition-table :is(th,td) { border-bottom: 1px solid var(--rule); padding: .9em .85em .9em 0; text-align: left; vertical-align: top; }
+.edition-table th { color: var(--gold); }
+.edition .film-footer { gap: 2rem; }
+.edition .film-footer svg { transform: none; }
+@media (max-width: 900px) {
+  .edition-layout { display: block; margin-top: 0; }
+  .edition-layout article { padding-right: 0; }
+  .edition-mast h1 { font-size: clamp(2.7rem, 9vw, 4.7rem); text-wrap: balance; }
+  .edition-index {
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center; top: 0;
+    background: var(--night); padding-block: .85rem; margin-bottom: 2rem; border-bottom: 1px solid var(--rule);
+  }
+  .edition-index > div { padding: 0; border: 0; }
+  .edition-index ol, .edition-index span { display: none; }
+  .edition-index select { display: block; min-width: 0; padding: .7rem; color: var(--paper); background: #0d1e2b; }
+  .edition-chapter { scroll-margin-top: 6rem; }
+}
+@media (max-width: 580px) {
+  .edition-mast { padding-bottom: 1.5rem; }
+  .edition-mast img { object-position: 79% center; }
+  .edition-mast::after { background: linear-gradient(var(--night), transparent 26%, #050d1444 38%, #050d14ec 68%, var(--night)); }
+  .edition-bar { padding-block: 1.25rem 13rem; }
+  .edition-bar a, .edition-bar .film-link { font-size: .83rem; letter-spacing: normal; text-transform: none; gap: .4rem; }
+  .edition-chapter h2 { font-size: 1.8rem; overflow-wrap: anywhere; }
+}
