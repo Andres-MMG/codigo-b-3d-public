@@ -23,9 +23,10 @@ checks two sheets in two requests. Its matches are not evidence of causation.
 ## Optional local suggestions
 
 “Sugerir con IA” loads [Gemma 3 270M](https://huggingface.co/onnx-community/gemma-3-270m-it-ONNX) only on request, under the [Gemma terms](https://ai.google.dev/gemma/terms).
-The browser may cache the 323 MB Q4 weights and runtime. Prompts stay in a worker; closing or cancelling terminates it.
-Loading is limited to four minutes, generation to two minutes and 15 suggestions. No automatic retry or remote inference.
-Suggestions are not matches. Manually pasting a term into the regular search sends it to the application server.
+The browser may cache the 323 MB Q4 weights and runtime. Loading is limited to four minutes and inference to two minutes.
+Gemma scores a finite Spanish vocabulary using whole-token aliases in a single prediction step. Up to 20 distinct labels are shown; they are not proof of a match.
+With a primary search open, “Generar y comprobar en todas las hojas” compares those terms locally against every returned sheet. It reuses native rows from the current 2D/3D session and requests only matrix coordinates for missing sheets, never the topic or candidate words. Unavailable sheets are reported separately.
+Check individual suggestions or “Marcar encontradas” to highlight matching paths in both views. Selections are temporary; a new primary search resets the panel. Closing or cancelling stops unfinished work. There is no remote inference or automatic retry.
 
 ## Public resources
 

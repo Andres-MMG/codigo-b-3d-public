@@ -17,6 +17,7 @@ import type { PrimarySearch } from '../lib/searchExamples'
 import './stack.css'
 import WordMatches from './WordMatches'
 import { mergePins, stackTerms, type WordSource } from '../lib/wordPins'
+import { rememberLayers } from '../lib/suggestionBatch'
 import { locateWord } from '../lib/useReferenceWords'
 import { dateMatches } from '../lib/dateMatches'
 import { convertDate, yearLetters } from '../lib/hebrewDate'
@@ -78,7 +79,9 @@ function StackLoader({ response }: { response: SearchResponse }) {
     // Defer one turn so a discarded mount never starts a second matrix scan.
     const timer = window.setTimeout(() => {
       requestStack(response, signal).then(result => {
-        if (current()) setData(result)
+        if (!current()) return
+        rememberLayers(response.results, result.layers)
+        setData(result)
       }).catch(reason => { if (current()) setError(message(reason)) })
     }, 0)
     return () => { window.clearTimeout(timer); controller.abort() }
