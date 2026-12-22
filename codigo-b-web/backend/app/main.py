@@ -27,6 +27,7 @@ from .services.verse_context import lookup_verses
 from .services.data_loader import load_canonical_corpus
 from .services.els import MAX_SECONDS, MAX_WORK_UNITS, SearchCancelled, search_els
 from .services.matrix_view import build_matrix_view
+from .services.sheet_passages import sheet_passages
 from .services.transliteration import prepare_primary_input, latin_fragments, ACCENTS, PreparedInput
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -128,6 +129,15 @@ def matrix_endpoint(payload: MatrixRequest) -> MatrixResponse:
         return MatrixResponse(status="available", matrix=matrix)
     except ValueError as error:
         return MatrixResponse(status="unavailable", reason=str(error))
+
+
+@app.post("/api/v1/search/verses/sheet")
+def sheet_verse_endpoint(payload: MatrixRequest) -> dict:
+    corpus = verified_corpus()
+    try:
+        return sheet_passages(ROOT, corpus.raw_text, payload)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail="Ventana de lectura no disponible.") from error
 
 
 @app.post("/api/v1/search/discover")

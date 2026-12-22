@@ -1,23 +1,25 @@
-def read_native_row(text: str, start: int) -> str:
+def native_row_spans(size: int, start: int) -> tuple[range, ...]:
     """Recovered one-boundary seek/read plans; no arbitrary modulo fallback."""
-    size = len(text)
-
-    def read(at: int, count: int) -> str:
+    def read(at: int, count: int) -> range:
         if not 1 <= at <= size or count < 0 or at + count - 1 > size:
             raise ValueError("La ventana excede los planes de lectura originales verificados.")
-        return text[at - 1:at - 1 + count]
+        return range(at, at + count)
 
     if start <= -40:
-        return read(size + start, 41)
+        return (read(size + start, 41),)
     if start < 1:
         tail = 1 - start
-        return read(size + start, tail) + read(1, 41 - tail)
+        return read(size + start, tail), read(1, 41 - tail)
     if start > size:
-        return read(start - size, 41)
+        return (read(start - size, 41),)
     if start + 40 > size:
         tail = size - start + 1
-        return read(start, tail) + read(1, 41 - tail)
-    return read(start, 41)
+        return read(start, tail), read(1, 41 - tail)
+    return (read(start, 41),)
+
+
+def read_native_row(text: str, start: int) -> str:
+    return "".join(text[span.start - 1:span.stop - 1] for span in native_row_spans(len(text), start))
 
 
 def build_matrix_view(text: str, position: int, skip: int, length: int) -> dict:
