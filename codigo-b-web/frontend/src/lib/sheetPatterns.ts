@@ -23,7 +23,7 @@ export interface SheetPatternResult {
   }
 }
 
-type Candidate = Pick<SheetPattern, 'axis' | 'top' | 'left' | 'height' | 'width'>
+export type SheetPatternCandidate = Pick<SheetPattern, 'axis' | 'top' | 'left' | 'height' | 'width'>
 
 const CONTROL_RUNS = 99
 const MAX_CANDIDATES = 480
@@ -39,8 +39,8 @@ function stepFor(size: number, edge: number): number {
   return edge <= 16 ? 1 : Math.max(1, Math.floor(size / 2))
 }
 
-function candidatesFor(rows: string[]): Candidate[] {
-  const candidates: Candidate[] = []
+export function candidatesFor(rows: string[]): SheetPatternCandidate[] {
+  const candidates: SheetPatternCandidate[] = []
   const widest = Math.max(0, ...rows.map(row => row.length))
   for (const height of WINDOW_SIZES) for (const width of WINDOW_SIZES) {
     if (height > rows.length || width > widest) continue
@@ -60,7 +60,7 @@ function candidatesFor(rows: string[]): Candidate[] {
 
 function key(row: number, column: number): string { return `${row}:${column}` }
 
-function score(rows: string[], primary: Set<string>, candidate: Candidate): SheetPattern {
+function score(rows: string[], primary: Set<string>, candidate: SheetPatternCandidate): SheetPattern {
   const cells: string[] = []
   let matchedPairs = 0
   let eligiblePairs = 0
@@ -89,7 +89,7 @@ function score(rows: string[], primary: Set<string>, candidate: Candidate): Shee
   return { ...candidate, matchedPairs, eligiblePairs, cells }
 }
 
-function bestScore(rows: string[], primary: Set<string>, candidates: Candidate[]): SheetPattern | null {
+function bestScore(rows: string[], primary: Set<string>, candidates: SheetPatternCandidate[]): SheetPattern | null {
   let best: SheetPattern | null = null
   for (const candidate of candidates) {
     const current = score(rows, primary, candidate)
@@ -98,6 +98,10 @@ function bestScore(rows: string[], primary: Set<string>, candidates: Candidate[]
       (current.matchedPairs === best.matchedPairs && current.eligiblePairs < best.eligiblePairs)) best = current
   }
   return best
+}
+
+export function sheetPatternSeed(rows: string[], primary: readonly string[]): number {
+  return hash(rows.join('\u0001') + '\u0002' + [...new Set(primary)].sort().join(','))
 }
 
 function hash(value: string): number {
@@ -109,7 +113,7 @@ function hash(value: string): number {
   return valueHash >>> 0
 }
 
-function random(seed: number): () => number {
+export function sheetRandom(seed: number): () => number {
   let state = seed || 1
   return () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
@@ -117,11 +121,11 @@ function random(seed: number): () => number {
   }
 }
 
-function shuffledRows(rows: string[], primary: Set<string>, seed: number): string[] {
+export function shuffleSheetRows(rows: string[], primary: ReadonlySet<string>, seed: number): string[] {
   const mutable = rows.flatMap((row, rowIndex) => row.split('').flatMap((letter, columnIndex) =>
     primary.has(key(rowIndex, columnIndex)) ? [] : [{ rowIndex, columnIndex, letter }]))
   const letters = mutable.map(item => item.letter)
-  const next = random(seed)
+  const next = sheetRandom(seed)
   for (let index = letters.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(next() * (index + 1))
     ;[letters[index], letters[swap]] = [letters[swap], letters[index]]
@@ -150,9 +154,9 @@ export function findSheetPattern(rows: string[], primary: string[], flipped = fa
   const primaryCells = new Set(primary)
   const candidates = candidatesFor(rows)
   const best = bestScore(rows, primaryCells, candidates)
-  const seed = hash(rows.join('\u0001') + '\u0002' + [...primaryCells].sort().join(','))
+  const seed = sheetPatternSeed(rows, primary)
   const controlScores = Array.from({ length: CONTROL_RUNS }, (_, index) =>
-    bestScore(shuffledRows(rows, primaryCells, seed + index + 1), primaryCells, candidates)?.matchedPairs ?? 0)
+    bestScore(shuffleSheetRows(rows, primaryCells, seed + index + 1), primaryCells, candidates)?.matchedPairs ?? 0)
   const observed = best?.matchedPairs ?? 0
   return {
     best,
