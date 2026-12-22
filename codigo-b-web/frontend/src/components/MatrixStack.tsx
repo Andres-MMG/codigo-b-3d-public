@@ -24,6 +24,7 @@ import { convertDate, yearLetters } from '../lib/hebrewDate'
 import { normalizeLabel } from '../lib/discovery'
 import { stackReading } from '../lib/passageReading'
 import { StackPassage } from './PassagePanel'
+import GeometryLab from './GeometryLab'
 import { useSheetBook } from '../lib/useSheetBook'
 
 const frontView: Camera = { ...STACK_CAMERA, yaw: 0, pitch: 0, orthographic: true }
@@ -239,6 +240,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
   const [flat, setFlat] = useState(frontView)
   const [between, setBetween] = useState(false)
   const [browsing, setBrowsing] = useState(false)
+  const [geometry, setGeometry] = useState(false)
   const [crosses, setCrosses] = useState(true)
   const [translated, setTranslated] = useState(false)
   const [hover, setHover] = useState<StackFinding>()
@@ -296,6 +298,8 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
         {active && <button aria-pressed={detail} onClick={toggleDetail}>{detail ? 'Volver a 3D' : 'Vista en plano'}</button>}
         <span>{response.meta.partial || response.meta.truncated ? 'Búsqueda parcial · ' : ''}31 filas × 41 columnas</span>
       </div>
+      <button className="geo-launch" type="button" aria-expanded={geometry} aria-controls="geometry-lab"
+        onClick={() => setGeometry(!geometry)}>Laboratorio 3D</button>
       <button className="browse-dates" type="button" aria-pressed={browsing} aria-controls="stack-sidebar"
         onClick={() => { resetFocus(); setBetween(false); setBrowsing(!browsing) }}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -304,6 +308,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
         Ver fechas
       </button>
     </div>
+    {geometry && <GeometryLab layers={layers} terms={overlays} marks={marks} primary={main.pattern} />}
     <StackPassage catalogue={catalogue} key={passage.sheet} result={response.results[passage.sheet]}
       grid={layers[passage.sheet]} sheet={passage.sheet} marks={passage.marks} />
     <div className="v-board" onKeyDown={e => { if (e.key === 'Escape') resetFocus() }}>
