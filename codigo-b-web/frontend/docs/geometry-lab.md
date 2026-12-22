@@ -36,4 +36,3 @@ Only a bundled worker and local calculations are used after loading the stack.
   partial results. A truncated alternative's edge set can still verify reference
   cycles without enumerating every alternative cycle. Cancelling the control
   worker stops the simulation without discarding an already observed graph.
-

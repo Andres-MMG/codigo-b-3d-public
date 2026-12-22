@@ -63,4 +63,3 @@ export function study(cloud: Cloud) {
   const graphs = presets.map(({ name, options }) => ({ name, options, ...analyse(cloud, options) }))
   return graphs.map(graph => ({ ...graph, shared: surviving(graphs[0].shapes, graph.edges) }))
 }
-
