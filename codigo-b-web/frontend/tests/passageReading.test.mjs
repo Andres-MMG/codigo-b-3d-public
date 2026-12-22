@@ -42,3 +42,11 @@ test('3D overview picks a real crossing; isolated sheets use only their own visi
   ] })
   assert.deepEqual(stackReading(layers, [], [], null), { sheet: 0, marks: [] })
 })
+
+test('a marked 3D word stays a single playable path in displayed order on each layer', () => {
+  const layers = [{ highlightPrimaryCells: ['1:2'] }]
+  const marked = [{ word: 'אדם', cells: [[0, 3, 4], [0, 2, 3], [0, 1, 2]] }]
+  assert.deepEqual(stackReading(layers, [], marked, 0).marks, [
+    { term: 'אדם', cells: ['3:4', '2:3', '1:2'] },
+  ])
+})

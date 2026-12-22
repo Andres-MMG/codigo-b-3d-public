@@ -20,7 +20,7 @@ export interface PassageLetter {
   verse: Verse
 }
 
-function readCell(rows: string[], cell: string): string | null {
+export function readCell(rows: string[], cell: string): string | null {
   const match = /^(\d+):(\d+)$/.exec(cell)
   if (!match) return null
   const row = Number(match[1])
@@ -30,7 +30,7 @@ function readCell(rows: string[], cell: string): string | null {
   return character ?? null
 }
 
-function isVerse(value: unknown): value is Exclude<Verse, null> {
+export function isVerse(value: unknown): value is Exclude<Verse, null> {
   if (!value || typeof value !== 'object') return false
   const verse = value as Record<string, unknown>
   return typeof verse.book === 'string' && verse.book.length > 0
