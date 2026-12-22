@@ -34,6 +34,14 @@ test('prepareMirrors applies deterministic per-sheet shuffled controls while kee
 
   assert.deepEqual(sample(1), sample(1))
   assert.notDeepEqual(sample(1), sample(0))
+  assert.throws(() => sample(1000), RangeError)
+})
+
+test('strict links cannot jump across a missing sheet or a changed letter', () => {
+  const a = { cells:[0, 1], letters:'אא' }
+  assert.equal(strictCoreSize([a, a]), 4)
+  assert.equal(strictCoreSize([a, { cells:[], letters:'' }, a]), 0)
+  assert.equal(strictCoreSize([a, { ...a, letters:'בב' }]), 0)
 })
 
 test('strictCoreSize repeatedly removes mirror nodes without two surviving edges', () => {
