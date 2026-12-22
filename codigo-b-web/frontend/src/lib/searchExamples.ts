@@ -1,4 +1,5 @@
 import type { SearchFormData } from '../store'
+import { yearLetters } from './hebrewDate.ts'
 
 export const INITIAL_FORM: SearchFormData = {
   pattern: '',
@@ -38,9 +39,28 @@ export const historicalExamples: HistoricalExample[] = [
   { title: 'Abraham Lincoln', pattern: 'לינקולן', skip: 131 },
 ]
 
+export const videoGroups = [
+  { label: 'Inicial', terms: ['CRIMEN', '5780'] },
+  { label: 'Países', terms: ['EEUU', 'IRAN', 'CHINA', 'ESPAÑA', 'ITALIA', 'RUSIA'] },
+  { label: 'Personajes y organismos', terms: ['OMS', 'PUTIN'] },
+  { label: 'Economía', terms: ['YUAN', 'EURO', 'DOLAR'] },
+  { label: 'Otras asociaciones', terms: ['ELITE', 'PLAN', 'HAMBRE', 'ARMA', 'NUEVO'] },
+  { label: 'Inglés y español', terms: ['WAR', 'DIE', 'GUERRA', 'MUERTE'] },
+  { label: 'Final', terms: ['CURA', 'ALIEN', 'ALIENIGENA'] },
+]
+
+export const videoTerms = videoGroups.flatMap(group => group.terms)
 export const videoExample = {
-  pattern: 'COVID19', association: { term: 'CRIMEN' },
+  pattern: 'COVID19', association: { term: videoTerms[0] },
   url: 'https://www.youtube.com/watch?v=hmOXbWIXh0M&t=403s',
+}
+
+export function probeFor(term: string) {
+  return term === '5780' ? { pattern: yearLetters(5780), language: 'hebrew' } : { pattern: term, language: 'latin' }
+}
+
+export function isVideoExample(primary: string) {
+  return primary.trim().toUpperCase() === videoExample.pattern
 }
 
 export type SearchShortcut = string | HistoricalExample | typeof videoExample

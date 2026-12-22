@@ -1,7 +1,7 @@
 import type { StackTerm } from './matrixStack'
 import type { Secondary } from './study'
 import { normalizeLabel } from './discovery.ts'
-import { historicalExamples, videoExample } from './searchExamples.ts'
+import { historicalExamples, isVideoExample, probeFor, videoExample, videoTerms } from './searchExamples.ts'
 
 export type WordSource = {
   term: string
@@ -24,7 +24,10 @@ export const bitcoinTerms = ['EEUU', 'COIN', 'MARKET']
 // the local comparison report, not the video or a dictionary translation.
 export function references(primary: string): WordSource[] {
   const name = normalizeLabel(primary)
-  if (name === normalizeLabel(videoExample.pattern)) return [{ ...videoExample.association, origin: 'Video' }]
+  if (isVideoExample(primary)) return videoTerms.map(term => {
+    if (term === '5780') return { term, origin: 'Año', meaning: 'Año hebreo · ' + probeFor(term).pattern }
+    return { term, origin: term === videoExample.association.term ? 'Video' : 'Ejemplo' }
+  })
   if (name === 'bitcoin') return bitcoinTerms.map(term => ({ term, origin: 'Ejemplo' }))
   const example = historicalExamples.find(item => normalizeLabel(item.pattern) === name)
   if (!example) return []

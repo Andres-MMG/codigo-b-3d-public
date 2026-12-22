@@ -1,4 +1,4 @@
-import { historicalExamples, videoExample, type PrimarySearch } from '../lib/searchExamples'
+import { historicalExamples, videoExample, videoTerms, type PrimarySearch } from '../lib/searchExamples'
 import './searchExamples.css'
 import HebrewDate from './HebrewDate'
 
@@ -21,8 +21,8 @@ export default function SearchExamples({ search, volume = false }: { search: Pri
     </div>
     <button className="example-row" type="button" onClick={() => search(videoExample)}>
       <span className="example-name"><strong>{videoExample.pattern}</strong><span>Video · Latino · 1–10.000</span></span>
-      <span className="example-skip"><span>Salto </span>5058</span>
-      <span className="example-term"><strong>{videoExample.association.term}</strong><span>Primera matriz · Sin cruce</span></span>
+      <span className="example-skip"><span>Salto </span>5058<br />5173</span>
+      <span className="example-term"><strong>{videoTerms.length} referencias</strong><span>CRIMEN, 5780, EEUU y más</span></span>
       <span className="example-arrow" aria-hidden="true">→</span>
     </button>
     {historicalExamples.map(example => {

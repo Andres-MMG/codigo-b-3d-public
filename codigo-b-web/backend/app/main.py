@@ -15,7 +15,7 @@ from .accounts import configured_accounts
 from .volume_api import LayerRequest, VolumeRequest, experiment, layer_windows
 from .services.volume_words import SheetRequest, sheet_words
 from .services.result_stack import StackRequest, analyze_stack
-from .schemas import AssociationRequest, SecondaryRequest, StudyTerm, VerseRequest
+from .schemas import AssociationRequest, MatrixView, SecondaryRequest, SheetReferences, StudyTerm, VerseRequest
 from .services.study import find_lines, first_association
 from .schemas import DiscoveryRequest
 from .services.word_discovery import discover_words
@@ -186,27 +186,34 @@ def study_result(pattern: str, paths: list[list[str]], primary: list[str]) -> di
             "intersections": [cell for cell in primary if cell in cells]}
 
 
+def match_association(matrix: MatrixView | None, pattern: str, adjacent: bool) -> dict | None:
+    if matrix is None:
+        return None
+    path = first_association(matrix.rows, pattern)
+    paths = [path] if path else []
+    if adjacent:
+        # Localizar can read the same cells in reverse. Keep desktop order.
+        seen = {frozenset(path)}
+        for line in find_lines(matrix.rows, pattern):
+            key = frozenset(line)
+            if key not in seen:
+                paths.append(line)
+                seen.add(key)
+    return study_result(pattern, paths, matrix.highlightPrimaryCells)
+
+
 @app.post("/api/v1/search/associations")
 def association_endpoint(payload: AssociationRequest) -> list[dict | None]:
     pattern = study_pattern(payload)
-    results = []
-    for request in payload.windows:
-        matrix = matrix_endpoint(request).matrix
-        if matrix is None:
-            results.append(None)
-            continue
-        path = first_association(matrix.rows, pattern)
-        paths = [path] if path else []
-        if payload.includeAdjacent:
-            # Localizar can read the same cells in reverse. Keep desktop order.
-            seen = {frozenset(path)}
-            for line in find_lines(matrix.rows, pattern):
-                key = frozenset(line)
-                if key not in seen:
-                    paths.append(line)
-                    seen.add(key)
-        results.append(study_result(pattern, paths, matrix.highlightPrimaryCells))
-    return results
+    return [match_association(matrix_endpoint(window).matrix, pattern, payload.includeAdjacent)
+            for window in payload.windows]
+
+
+@app.post("/api/v1/search/associations/sheet")
+def sheet_references(payload: SheetReferences) -> list[dict | None]:
+    patterns = [study_pattern(term) for term in payload.terms]
+    matrix = matrix_endpoint(payload.window).matrix
+    return [match_association(matrix, pattern, True) for pattern in patterns]
 
 
 @app.post("/api/v1/search/secondary")
