@@ -1,0 +1,26 @@
+.account-dialog.local-suggestions { width: min(95vw, 44rem); }
+.local-suggestions[open] { display: flex; flex-direction: column; }
+.local-suggestions > :not(.suggestion-list) { flex: none; }
+.local-suggestions .account-row { margin-bottom: 0; }
+.local-suggestions [role=status] { margin-bottom: 4px; }
+.local-suggestions .account-actions { margin-top: 10px; }
+.local-suggestions .suggestion-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 6px; margin-top: 10px; min-height: 9rem; max-height: min(45dvh, 26rem); overflow: auto;
+  padding: 3px; overscroll-behavior: contain;
+}
+.local-suggestions .suggestion-list label {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px;
+  border: 1px solid #d4e2de; border-radius: 7px; cursor: pointer; font-size: 14px;
+}
+.local-suggestions .suggestion-list label:has(:checked) { background: #e5f5ee; border-color: #167965; }
+.suggestion-list input { width: 17px; height: 17px; accent-color: #106460; }
+.suggestion-list small { font-weight: 400; }
+.suggestion-list b {
+  margin-left: auto; text-align: center; min-width: 24px; padding: 2px 5px;
+  color: #075745; background: #ccece3; border-radius: 6px;
+}
+@media (max-width: 560px), (max-height: 660px) {
+  .local-suggestions .suggestion-list { overflow: visible; max-height: none; flex: none; }
+  .local-suggestions .account-actions:last-child { position: sticky; bottom: 0; background: white; padding: 8px 0; }
+}

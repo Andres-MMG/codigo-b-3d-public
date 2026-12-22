@@ -5,7 +5,7 @@ import { historicalExamples, isVideoExample, probeFor, videoExample, videoTerms 
 
 export type WordSource = {
   term: string
-  origin: 'Video' | 'Caso' | 'Ejemplo' | 'Comparación' | 'Tu búsqueda' | 'Fecha' | 'Año' | 'Diccionario'
+  origin: 'Video' | 'Caso' | 'Ejemplo' | 'Comparación' | 'Tu búsqueda' | 'Fecha' | 'Año' | 'Diccionario' | 'IA'
   meaning?: string
 }
 
@@ -69,7 +69,7 @@ export function visiblePins(pins: WordPin[], filter: string, sheet: number | nul
     (!query || [pin.term, pin.pattern, pin.meaning ?? ''].some(label => normalizeLabel(label).includes(query))))
   const newest = new Map<string, number>()
   visible.forEach(({ origin, term }, index) => {
-    if (origin === 'Tu búsqueda' || origin === 'Año' || origin === 'Fecha') newest.set(normalizeLabel(term), index)
+    if (origin === 'Tu búsqueda' || origin === 'Año' || origin === 'Fecha' || origin === 'IA') newest.set(normalizeLabel(term), index)
   })
   return visible.sort((a, b) => (newest.get(normalizeLabel(b.term)) ?? -1) - (newest.get(normalizeLabel(a.term)) ?? -1))
 }
