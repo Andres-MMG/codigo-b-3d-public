@@ -40,8 +40,8 @@ function Navigation() {
       <Icon name={menu ? 'close' : 'menu'} />
     </button>
     <nav id="film-nav" aria-label="La letra 4.155" data-visible={menu} onClick={() => setMenu(false)}>
-      <a href="#inicio">Inicio</a><a href="#historia">La historia</a>
-      <a href="#investigacion">Investigación</a><a href="#archivo">Archivo</a>
+      <a href="#historia">La historia</a><a href="#investigacion">Investigación</a>
+      <a href="#origen">El origen</a><a href="#archivo">Archivo</a>
     </nav>
   </header>
 }
@@ -133,7 +133,7 @@ export default function Cover() {
         </div>
       </div>
     </section>
-    <Dossier show={show} />
+    <Dossier show={show} light={light && !clip} toggleLight={() => setLight(!light)} />
     {clip && <Screening clip={clip} dismiss={() => setClip(null)} />}
   </main>
 }
