@@ -6,30 +6,15 @@ import portal from './media/portal.webp'
 import watchers from './media/vigilantes.webp'
 import letter from './media/carta.webp'
 import SceneLight from './SceneLight'
+import { Icon } from './Icon'
 import './cover.css'
+import Dossier from './Dossier'
 
 const scenes = [
   { name: 'El umbral', art: portal, line: '¿Y si los Vigilantes fuéramos nosotros?' },
   { name: 'El juramento', art: watchers, line: 'Doscientos Vigilantes. Un solo juramento.' },
   { name: 'La carta', art: letter, line: 'Una vocal cambió el destinatario de la carta.' },
 ]
-
-const icons = {
-  next: 'M4 12h16m-7-7 7 7-7 7',
-  enter: 'M5 19 19 5M5 5h14v14',
-  down: 'M4 8l8 8 8-8',
-  play: 'M6 4v16l14-8Z',
-  close: 'M5 5l14 14M5 19 19 5',
-  menu: 'M2 7h20M2 16h20',
-  download: 'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',
-}
-
-export function Icon({ name }: { name: keyof typeof icons }) {
-  return <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor"
-    strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill={name === 'play' ? 'currentColor' : 'none'}>
-    <path d={icons[name]} />
-  </svg>
-}
 
 function Brand() {
   return <a className="film-brand" href="#inicio" aria-label="Código B · Inicio">
@@ -127,18 +112,18 @@ export default function Cover() {
       <div className="film-bottom">
         <audio ref={music} preload="none" src={pulse} loop onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
         <div className="film-switches">
-        <button className="film-sound" aria-pressed={playing} onClick={sound}>
-          <span aria-hidden="true"><i /><i /><i /><i /><i /></span>
-          {failed ? 'Reintentar sonido' : playing ? 'Silenciar' : 'Activar sonido'}
-        </button>
-        <button className="film-sound" aria-pressed={light} onClick={() => setLight(!light)}
-          aria-label={light ? 'Pausar luz' : 'Animar luz'} title={light ? 'Pausar luz' : 'Animar luz'}>
-          <svg width="20" height="20" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
-          </svg>
-          <b>{light ? 'Pausar luz' : 'Animar luz'}</b>
-        </button>
+          <button className="film-sound" aria-pressed={playing} onClick={sound}>
+            <span aria-hidden="true"><i /><i /><i /><i /><i /></span>
+            {failed ? 'Reintentar sonido' : playing ? 'Silenciar' : 'Activar sonido'}
+          </button>
+          <button className="film-sound" aria-pressed={light} onClick={() => setLight(!light)}
+            aria-label={light ? 'Pausar luz' : 'Animar luz'} title={light ? 'Pausar luz' : 'Animar luz'}>
+            <svg width="20" height="20" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
+            </svg>
+            <b>{light ? 'Pausar luz' : 'Animar luz'}</b>
+          </button>
         </div>
         <a className="film-scroll" href="#historia" aria-label="Bajar a la historia"><Icon name="down" /></a>
         <div className="film-scenes" role="group" aria-label="Escenas de portada">
@@ -148,6 +133,7 @@ export default function Cover() {
         </div>
       </div>
     </section>
+    <Dossier show={show} />
     {clip && <Screening clip={clip} dismiss={() => setClip(null)} />}
   </main>
 }

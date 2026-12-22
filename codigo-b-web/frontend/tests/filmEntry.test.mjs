@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { isCover } from '../src/film/entry.ts'
+import { cyclePalette } from '../src/film/light.ts'
 
 test('the home page and its chapter links start on the cover', () => {
   for (const hash of ['', '#inicio', '#historia', '#investigacion', '#archivo']) {
@@ -13,7 +14,6 @@ test('direct links to the app, searches and account never go through the film', 
     assert.equal(isCover(hash), false, hash)
   }
 })
-import { cyclePalette } from '../src/film/light.ts'
 
 test('a cyclic palette changes only selected intensities, not pixel positions', () => {
   const image = new Uint8ClampedArray([252, 185, 92, 255, 5, 10, 14, 255])

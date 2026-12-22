@@ -7,6 +7,24 @@ por letra.
 
 **[Abrir Código B 3D](https://codigob3d.mylai.cl/) · [Licencia MIT](LICENSE) · © 2026 MyL AI**
 
+### La letra 4.155
+
+La portada abre en `/`. **Entrar a la app** lleva a `/#app` y `/#els-3d` sigue
+abriendo directamente las matrices. El nombre Código B en la aplicación vuelve
+a la portada. Los enlaces de búsqueda compartida no requieren pasar por ella.
+
+Las tres escenas ilustran una ficción. La luz cambia mediante un ciclo local de
+64 tonos sobre posiciones fijas. Se puede pausar y respeta la preferencia de
+movimiento reducido al abrir la página. El audio y los videos son optativos.
+El archivo incluye el dossier inicial, el guion V2, las capturas y el registro
+de ocho consultas. Los datos del cruce y las posiciones se leen de ese registro,
+sin consultar el servidor ni distribuir el Pentateuco.
+
+Los recursos de portada están en `codigo-b-web/frontend/src/film/media`.
+La tipografía Cinzel se distribuye con su licencia SIL OFL. Para una publicación
+se debe prever la distribución de los medios: los archivos binarios no forman
+parte del flujo de promoción limitado a código fuente.
+
 Esta edición pública contiene el código fuente, no el texto bíblico de la
 instalación original ni las bases de datos de usuarios. Para probar una búsqueda
 sin instalar esos recursos, use la aplicación web.
