@@ -13,6 +13,13 @@ test('the story behind the project has its own link', () => {
   assert.equal(isCover('#origen'), true)
 })
 
+test('the archive opens only its three known web editions', () => {
+  for (const name of ['dossier', 'vigilantes', 'locucion']) {
+    assert.equal(isCover('#archivo/' + name), true, name)
+  }
+  assert.equal(isCover('#archivo/inexistente'), false)
+})
+
 test('direct links to the app, searches and account never go through the film', () => {
   for (const hash of ['#app', '#els-3d', '#compartir/' + 'a'.repeat(32), '#activar-estadisticas']) {
     assert.equal(isCover(hash), false, hash)
