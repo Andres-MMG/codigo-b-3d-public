@@ -7,7 +7,7 @@ const books = new Map([
   ['numbers', 'Números'], ['deuteronomy', 'Deuteronomio'],
 ])
 
-export function reading({ verse, position, letter }: PassageLetter) {
+export function describeVerse(verse: PassageLetter['verse']) {
   if (!verse) return null
   const { book, chapter, verse: number } = verse
   const name = books.get(book)
@@ -21,9 +21,16 @@ export function reading({ verse, position, letter }: PassageLetter) {
     summary: eden
       ? 'Dios expulsa al ser humano del jardín del Edén. Al este del jardín, los querubines y una espada de fuego guardan el camino al árbol de la vida.'
       : story,
-    // Only this letter of the verified corpus begins אדם in האדם (Gen 3:24).
-    adam: eden && position === 4155 && letter === 'א',
   }
+}
+
+export function reading({ verse, position, letter }: PassageLetter) {
+  const passage = describeVerse(verse)
+  if (!passage || !verse) return null
+  // Only this letter of the verified corpus begins אדם in האדם (Gen 3:24).
+  const adam = verse.book === 'genesis' && verse.chapter === 3 && verse.verse === 24
+    && position === 4155 && letter === 'א'
+  return { ...passage, adam }
 }
 
 export function focusLetter(letters: PassageLetter[]) {
@@ -38,7 +45,12 @@ export function stackReading(layers: StackLayer[], terms: StackTerm[], findings:
     for (const { sheet, cells } of paths) bySheet[sheet].push({ term, cells })
   }
   for (const { word, cells } of findings) {
-    for (const [sheet, row, col] of cells) bySheet[sheet].push({ term: word, cells: [row + ':' + col] })
+    const paths = new Map<number, string[]>()
+    for (const [sheet, row, col] of cells) {
+      if (!paths.has(sheet)) paths.set(sheet, [])
+      paths.get(sheet)!.push(row + ':' + col)
+    }
+    for (const [sheet, path] of paths) bySheet[sheet].push({ term: word, cells: path })
   }
   const sheet = selected ?? Math.max(0, bySheet.findIndex((marks, index) =>
     marks.some(mark => mark.cells.some(cell => layers[index].highlightPrimaryCells.includes(cell)))))
