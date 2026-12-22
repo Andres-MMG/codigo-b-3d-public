@@ -3,9 +3,12 @@ import type { SearchResult } from '../store'
 import { usePassage } from '../lib/usePassage'
 import { passageLetters, type PassageGrid, type PassageLetter, type PassageMark } from '../lib/passageLetters'
 import { focusLetter, reading } from '../lib/passageReading'
+import type { SheetBook } from '../lib/useSheetBook'
+import SheetExplorer from './SheetExplorer'
 import './passage.css'
 
 interface SheetProps {
+  catalogue: SheetBook
   result: SearchResult
   grid: PassageGrid
   sheet: number
@@ -20,7 +23,7 @@ export function StackPassage(props: SheetProps) {
   return <PassagePanel {...props} {...reader} />
 }
 
-export default function PassagePanel({ result, grid, sheet, marks, verses, failed, retry }: SheetProps & ReturnType<typeof usePassage>) {
+export default function PassagePanel({ result, grid, sheet, marks, verses, failed, retry, catalogue }: SheetProps & ReturnType<typeof usePassage>) {
   const letters = passageLetters(result, grid, marks, verses)
   const message = failed ? 'No se pudo consultar el lector.' : !verses ? 'Consultando el lector…'
     : !letters.length ? 'No se pudo verificar la posición de las letras.' : ''
@@ -28,11 +31,12 @@ export default function PassagePanel({ result, grid, sheet, marks, verses, faile
   const selectionKey = JSON.stringify(letters.map(({ position, terms }) => [position, terms]))
   return <section className="passage" aria-label="Contexto bíblico">
     {message ? <p role="status">Contexto bíblico · {message} {failed && <button className="btn-secondary" type="button" onClick={retry}>Reintentar</button>}</p>
-      : <Reading key={selectionKey} letters={letters} sheet={sheet} primary={result.pattern} />}
+      : <Reading key={selectionKey} letters={letters} sheet={sheet} primary={result.pattern} choose={catalogue.choose} />}
+    <SheetExplorer catalogue={catalogue} result={result} marks={marks} grid={grid} />
   </section>
 }
 
-function Reading({ letters, sheet, primary }: { letters: PassageLetter[]; sheet: number; primary: string }) {
+function Reading({ letters, sheet, primary, choose }: { letters: PassageLetter[]; sheet: number; primary: string; choose: SheetBook['choose'] }) {
   const [index, setIndex] = useState(() => letters.indexOf(focusLetter(letters)))
   const selected = letters[index]
   const passage = reading(selected)
@@ -63,7 +67,11 @@ function Reading({ letters, sheet, primary }: { letters: PassageLetter[]; sheet:
       <label>
         <span>Explorar letras · {crossings === 1 ? '1 cruce' : crossings + ' cruces'}</span>
         <select aria-label="Letra y pasaje" value={position}
-          onChange={event => setIndex(event.target.selectedIndex)}>
+          onChange={event => {
+            const next = event.target.selectedIndex
+            setIndex(next)
+            choose(letters[next].verse?.start ?? 0)
+          }}>
           {letters.map(item => <option key={item.position} value={item.position}>
             {number(item.position)} · {reading(item)?.label ?? 'Sin referencia exacta'}
             {item.terms.length ? ' × ' + item.terms.join(', ') : ''}
