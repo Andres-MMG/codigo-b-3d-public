@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type { Clip } from './Cover'
 import { Icon } from './Icon'
+import SceneLight from './SceneLight'
 import letter from './media/carta.webp'
 import watchers from './media/vigilantes.webp'
 import evidence from './media/Pruebas/Consultas.json'
 import positions from './media/Pruebas/Posiciones.tsv?url'
-import script from './media/Guion-v2.md?url'
-import voice from './media/Locucion-v2.txt?url'
+import { editions } from './entry'
 import shamar from './media/shamar.mp4'
 import './dossier.css'
 
@@ -106,10 +106,43 @@ function Captures() {
   </details>
 }
 
-export default function Dossier({ show }: { show: (clip: Clip) => void }) {
+function Origin() {
+  return <section id="origen" className="film-spread film-width film-origin">
+    <div>
+      <h2>Cómo nació<br />Código B 3D</h2>
+      <p>En marzo de 2020, <strong>Nacho Rojo</strong>, de Verdad Oculta, publicó un video en el que buscaba COVID19 con un programa de Windows llamado Código B. En el texto hebreo del Pentateuco aparecieron dos matrices. Al verlas me pregunté: ¿podría encontrar las mismas letras por mi cuenta?</p>
+      <p>Seis años después volví al programa original. Quería repetir la búsqueda en el navegador y ver las hojas juntas. Así nació la vista 3D. Al separar las hojas pude distinguir dos cosas que en una captura se confunden: estar cerca y compartir una letra.</p>
+      <p>Luego probé ALIEN y MARTE. En la letra 4.155 se cruzaron. Cambié MARTE por MARTA y la diagonal siguió ahí. Esa vocal me dio el nombre de la protagonista.</p>
+    </div>
+    <div>
+      <h3>Los videos de Nacho Rojo</h3>
+      <a className="film-file" href="https://www.youtube.com/watch?v=hmOXbWIXh0M" target="_blank" rel="noreferrer">
+        <span>Impactante descubrimiento en el código secreto de la Biblia<small>Verdad Oculta · 26 de marzo de 2020</small></span><Icon name="enter" />
+      </a>
+      <a className="film-file" href="https://www.youtube.com/watch?v=KldqSNRjyhM" target="_blank" rel="noreferrer">
+        <span>El «Código B» no te lo vas a creer<small>Verdad Oculta · 27 de marzo de 2020</small></span><Icon name="enter" />
+      </a>
+      <aside>
+        <small>Próximamente en YouTube</small>
+        <h3>El Código B, seis años después</h3>
+        <p>En mi video repito las búsquedas de Nacho y pruebo las mismas tres palabras con BITCOIN y PANDEMIA. ¿Cuántos cruces quedan cuando cambia la palabra principal?</p>
+      </aside>
+    </div>
+  </section>
+}
+
+type Props = { show: (clip: Clip) => void; light: boolean; toggleLight: () => void }
+
+export default function Dossier({ show, light, toggleLight }: Props) {
+  const motion = <button className="film-motion" aria-pressed={light} onClick={toggleLight}>
+    <span aria-hidden="true">{light ? 'Ⅱ' : '▶'}</span>{light ? 'Pausar movimiento' : 'Animar imágenes'}
+  </button>
   return <>
     <section id="historia" className="film-story film-width film-spread">
-      <img loading="lazy" width="1672" height="941" src={letter} alt="Ilustración de un sobre dirigido a Marta" />
+      <figure className="film-letter">
+        <SceneLight scene={2} art={letter} play={light} alt="Ilustración de un sobre dirigido a Marta" />
+        {motion}
+      </figure>
       <div>
         <h2>Un mensaje<br />para el pasado</h2>
         <p>En un futuro sin agua potable, Marta puede enviar un único archivo a sus antepasados. Elige los planos de una bomba de agua. Para construirla, tendrán que aprender a fundir hierro.</p>
@@ -141,8 +174,9 @@ export default function Dossier({ show }: { show: (clip: Clip) => void }) {
       <Captures />
       <small>Corpus de {number(evidence.letras)} letras. Las referencias bíblicas sirven para leer el contexto. Las coincidencias no demuestran predicciones ni mensajes intencionales.</small>
     </section>
-    <section className="film-watchers">
-      <img src={watchers} loading="lazy" width="1672" height="941" alt="Interpretación artística de los Vigilantes sobre la montaña" />
+    <section className="film-watchers" data-motion={light}>
+      <SceneLight scene={1} art={watchers} play={light} alt="Interpretación artística de los Vigilantes sobre la montaña" />
+      {motion}
       <div className="film-width"><div>
         <h2>El juramento de<br />los Vigilantes</h2>
         <p>En el relato de 1 Enoc, doscientos Vigilantes hacen un juramento. Al enseñar a fabricar armas, dejan un conocimiento que ya no pueden retirar. Piden a Enoc que escriba por ellos.</p>
@@ -152,6 +186,7 @@ export default function Dossier({ show }: { show: (clip: Clip) => void }) {
         </details>
       </div></div>
     </section>
+    <Origin />
     <section className="film-width film-spread film-files" id="archivo">
       <div>
         <h2>Archivo<br />de investigación</h2>
@@ -159,14 +194,21 @@ export default function Dossier({ show }: { show: (clip: Clip) => void }) {
         <div className="film-files-actions"><a href="#app" className="film-button">Entrar a la app <Icon name="next" /></a>
           <a href="#els-3d" className="film-link">Vista 3D <Icon name="enter" /></a></div>
       </div>
-      <div>{[
-        ['Guion de los Vigilantes', 'V2 · Markdown', script, 'Guion-v2.md'],
-        ['Locución completa', 'V2 · TXT', voice, 'Locucion-v2.txt'],
-        ['Registro de 207 posiciones', 'TSV', positions, 'Posiciones.tsv'],
-        ['Prueba de la búsqueda', 'MP4 · 00:47', shamar, 'Prueba-Shamar.mp4'],
-      ].map(([title, info, url, filename]) => <a className="film-file" key={url} href={url} download={filename}>
-        <span>{title}<small>{info}</small></span><Icon name="download" />
-      </a>)}</div>
+      <div>
+        {[
+          ['dossier', editions.dossier, '11 escenas, cuaderno de pruebas y fuentes'],
+          ['vigilantes', editions.vigilantes, 'Segunda versión con notas de rodaje'],
+          ['locucion', editions.locucion, 'El relato sin indicaciones de montaje'],
+        ].map(([id, title, info]) => <a className="film-file" key={id} href={'#archivo/' + id}>
+          <span>{title}<small>{info}</small></span><Icon name="next" />
+        </a>)}
+        <a className="film-file" href={positions} download="Posiciones.tsv">
+          <span>Registro de 207 posiciones<small>Descargar tabla · TSV</small></span><Icon name="download" />
+        </a>
+        <button className="film-file" onClick={() => show({ url: shamar, title: 'La búsqueda de שמר · Registro de pantalla' })}>
+          <span>Ver la prueba de búsqueda<small>Grabación de pantalla · 00:47</small></span><Icon name="play" />
+        </button>
+      </div>
     </section>
     <footer className="film-width film-footer">
       <span>Código B · MyL AI</span>

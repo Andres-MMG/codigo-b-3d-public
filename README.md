@@ -13,11 +13,25 @@ La portada abre en `/`. **Entrar a la app** lleva a `/#app` y `/#els-3d` sigue
 abriendo directamente las matrices. El nombre Código B en la aplicación vuelve
 a la portada. Los enlaces de búsqueda compartida no requieren pasar por ella.
 
-Las tres escenas ilustran una ficción. La luz cambia mediante un ciclo local de
-64 tonos sobre posiciones fijas. Se puede pausar y respeta la preferencia de
-movimiento reducido al abrir la página. El audio y los videos son optativos.
-El archivo incluye el dossier inicial, el guion V2, las capturas y el registro
-de ocho consultas. Los datos del cruce y las posiciones se leen de ese registro,
+Las tres escenas ilustran una ficción. La portada, la carta y los Vigilantes
+usan los mismos WebP y un ciclo local de 64 tonos. El control de movimiento
+pausa la luz y el acercamiento a la montaña. Al abrir la página se respeta
+la preferencia de movimiento reducido. El audio y los videos son optativos.
+
+En `/#origen` están los dos videos de Nacho Rojo (Verdad Oculta) y la
+presentación de *El Código B, seis años después*. El archivo abre lecturas
+HTML en lugar de descargar el PDF o los textos de producción:
+
+- `/#archivo/dossier`: las 11 escenas originales, sus fotogramas y las
+  tres secciones de pruebas y referencias.
+- `/#archivo/vigilantes`: el segundo guion, las notas de montaje y las
+  comprobaciones del episodio.
+- `/#archivo/locucion`: los mismos párrafos sin indicaciones de rodaje.
+
+Los textos y las capturas están en `src/film/media` dentro del frontend.
+Los apéndices se presentan en `Evidence.tsx`. Al actualizar el guion,
+compruebe la correspondencia con la locución en `tests/filmReader.test.mjs`.
+Los datos del cruce y las posiciones se leen del registro de ocho consultas
 sin consultar el servidor ni distribuir el Pentateuco.
 
 Los recursos de portada están en `codigo-b-web/frontend/src/film/media`.

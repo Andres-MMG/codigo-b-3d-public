@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
+import { editionFor } from './entry'
 import opening from './media/apertura.mp4'
 import subtitles from './media/apertura.vtt?url'
 import pulse from './media/pulso.mp3'
@@ -9,6 +10,8 @@ import SceneLight from './SceneLight'
 import { Icon } from './Icon'
 import './cover.css'
 import Dossier from './Dossier'
+
+const Reader = lazy(() => import('./Reader'))
 
 const scenes = [
   { name: 'El umbral', art: portal, line: '¿Y si los Vigilantes fuéramos nosotros?' },
@@ -40,8 +43,8 @@ function Navigation() {
       <Icon name={menu ? 'close' : 'menu'} />
     </button>
     <nav id="film-nav" aria-label="La letra 4.155" data-visible={menu} onClick={() => setMenu(false)}>
-      <a href="#inicio">Inicio</a><a href="#historia">La historia</a>
-      <a href="#investigacion">Investigación</a><a href="#archivo">Archivo</a>
+      <a href="#historia">La historia</a><a href="#investigacion">Investigación</a>
+      <a href="#origen">El origen</a><a href="#archivo">Archivo</a>
     </nav>
   </header>
 }
@@ -70,6 +73,16 @@ function Screening({ clip, dismiss }: { clip: Clip; dismiss: () => void }) {
 }
 
 export default function Cover() {
+  const [edition, setEdition] = useState(() => editionFor(location.hash))
+  useEffect(() => {
+    const navigate = () => setEdition(editionFor(location.hash))
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
+  return edition ? <Reader key={edition} edition={edition} /> : <Home />
+}
+
+function Home() {
   const [frame, setFrame] = useState(0)
   const [clip, setClip] = useState<Clip | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -79,7 +92,7 @@ export default function Cover() {
 
   useEffect(() => {
     // The browser may have tried to scroll before the cover module was loaded.
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   function show(movie: Clip) {
@@ -133,7 +146,7 @@ export default function Cover() {
         </div>
       </div>
     </section>
-    <Dossier show={show} />
+    <Dossier show={show} light={light && !clip} toggleLight={() => setLight(!light)} />
     {clip && <Screening clip={clip} dismiss={() => setClip(null)} />}
   </main>
 }
