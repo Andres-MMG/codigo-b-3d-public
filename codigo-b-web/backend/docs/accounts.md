@@ -23,3 +23,7 @@ See [retention and metrics](visits.md). IP Geolocation by [DB-IP](https://db-ip.
 - Same-origin JSON writes, custom header, owner checks and non-cacheable responses. Passwords use unique salts and bounded scrypt. Production sessions use a random Secure, HttpOnly, SameSite=Lax host cookie, stored server-side as a digest; seven-day validity and five concurrent sessions per account. Term version and acceptance time are recorded separately from browser preferences.
 - Do not log cookies, credentials, search bodies or shared-link API paths at the proxy. Never cache account or share responses. Review the controller, privacy contact, notices, rights, age and retention policy before rollout. Supply abuse-report and takedown procedures. The included copy is a draft.
 - Review [traffic controls](traffic.md). Before scaling to multiple workers, move the library to a transactional shared database and enforce shared quotas upstream. Capacity needs real infrastructure measurements. No production rollout is implied by these code changes.
+
+## Community ideas
+
+[Community ideas](community.md) are a separate, explicit opt-in feed. They do not publish private saved searches or unlisted links. Guest participation uses a short-lived opaque marker only after a write; see the community guide for the 90-day guest-retention rule, moderation and deletion behavior.

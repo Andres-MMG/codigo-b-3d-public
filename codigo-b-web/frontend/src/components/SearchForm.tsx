@@ -6,7 +6,7 @@ import { beginRun, createRun, finishRun, notifyHistoryChange, recordAttempt, sav
 import { INITIAL_FORM, resolveShortcut, type PrimarySearch, type SearchShortcut } from '../lib/searchExamples'
 
 export default function SearchForm({ quickSearch, repeat }: {
-  quickSearch?: Ref<PrimarySearch>; repeat?: Ref<(form: SearchFormData) => void>
+  quickSearch?: Ref<PrimarySearch>; repeat?: Ref<(form: SearchFormData, term?: string) => void>
 }) {
   const [formData, setFormData] = useState<SearchFormData>(INITIAL_FORM)
   const [submittedForm, setSubmittedForm] = useState<SearchFormData | null>(null)
@@ -31,7 +31,7 @@ export default function SearchForm({ quickSearch, repeat }: {
     setHistoryWarning(null)
     setFormData(previous => ({ ...previous, [field]: value }))
   }
-  const submit = async (formData: SearchFormData, suggestedTerm = '') => {
+  const submit = async (formData: SearchFormData, suggestedTerm = '', focusSheet = 1) => {
     requestController.current?.abort()
     setCancelled(false)
     setHistoryWarning(null)
@@ -67,9 +67,11 @@ export default function SearchForm({ quickSearch, repeat }: {
       }
       pendingForm.current = null
       setSearchResponse(response, suggestedTerm, formData)
+      const selectedResultIndex = response.results[focusSheet - 1] ? focusSheet - 1 : 0
+      if (selectedResultIndex) useStore.getState().selectResult(selectedResultIndex)
       setSubmittedForm(formData)
       const entry = createRun({
-        form: formData, response, selectedResultIndex: 0, savedAt: new Date().toISOString(),
+        form: formData, response, selectedResultIndex, savedAt: new Date().toISOString(),
       })
       try {
         if (runId) await finishRun(runId, { ...entry, id: runId })
@@ -98,16 +100,16 @@ export default function SearchForm({ quickSearch, repeat }: {
     }
   }
   // Both views submit through the same controller, version guard and journal.
-  useImperativeHandle(repeat, () => (form: SearchFormData) => {
+  useImperativeHandle(repeat, () => (form: SearchFormData, term = '') => {
     if (isLoading) return
     setFormData(form)
-    void submit(form)
+    void submit(form, term)
   })
   useImperativeHandle(quickSearch, () => (shortcut: SearchShortcut) => {
     const { form, associatedTerm } = resolveShortcut(shortcut)
     if (isLoading || !form.pattern) return
     setFormData(form)
-    void submit(form, associatedTerm)
+    void submit(form, associatedTerm, typeof shortcut !== 'string' && 'sheet' in shortcut ? shortcut.sheet : 1)
   })
   async function logAttempt(form: SearchFormData, state: 'cancelled' | 'failed', message?: string, runId?: string) {
     try {

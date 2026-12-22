@@ -22,7 +22,16 @@ export const bitcoinTerms = ['EEUU', 'COIN', 'MARKET']
 
 // These are search terms, never precomputed results. Extra terms come from
 // the local comparison report, not the video or a dictionary translation.
-export function references(primary: string): WordSource[] {
+export function references(primary: string, term = ''): WordSource[] {
+  const words = builtInReferences(primary)
+  const label = normalizeLabel(term)
+  if (label && !words.some(word => normalizeLabel(word.term) === label)) {
+    words.push({ term: term.trim(), origin: 'Tu búsqueda' })
+  }
+  return words
+}
+
+function builtInReferences(primary: string): WordSource[] {
   const name = normalizeLabel(primary)
   if (isVideoExample(primary)) return videoTerms.map(term => {
     if (term === '5780') return { term, origin: 'Año', meaning: 'Año hebreo · ' + probeFor(term).pattern }

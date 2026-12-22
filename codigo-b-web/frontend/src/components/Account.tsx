@@ -8,6 +8,7 @@ import { TermsButton } from './Consent'
 import VisitDashboard from './VisitDashboard'
 import './account.css'
 
+const ACCOUNT_SESSION_EVENT = 'codigo-b-account-session'
 type Repeat = (form: SearchFormData) => void
 const linkFor = (token: string) => location.origin + location.pathname + '#compartir/' + token
 const reason = (error: unknown) => error instanceof LibraryError ? error.message : 'No se pudo conectar. Inténtalo de nuevo.'
@@ -86,6 +87,7 @@ function Library({ repeat }: { repeat: Repeat }) {
       })
       setSession(current)
       setItems(await libraryRequest<SavedQuery[]>('account/searches', undefined, undefined, current.alias))
+      window.dispatchEvent(new Event(ACCOUNT_SESSION_EVENT))
     })
   }
 
@@ -93,6 +95,7 @@ function Library({ repeat }: { repeat: Repeat }) {
     void act(async () => {
       await libraryRequest(password ? 'account/delete' : 'account/logout', password ? { password } : {}, undefined, session?.alias)
       setItems([]); setSession({ alias: null }); setSignup(false)
+      window.dispatchEvent(new Event(ACCOUNT_SESSION_EVENT))
       setMessage(password ? 'Cuenta y enlaces eliminados.' : 'Sesión cerrada.')
     })
   }
@@ -136,6 +139,7 @@ function Library({ repeat }: { repeat: Repeat }) {
           const code = new FormData(e.currentTarget).get('code')
           void act(async () => {
             setSession(await libraryRequest<Session>('account/activate', { code }, undefined, session.alias))
+            window.dispatchEvent(new Event(ACCOUNT_SESSION_EVENT))
             history.replaceState(null, '', location.pathname)
             setMessage('Panel privado activado.')
           })
