@@ -100,9 +100,9 @@ export default function SearchHistory() {
     }
   }
 
-  return <section className="search-history no-print" aria-label="Archivo de búsquedas">
+  return <section className="search-history no-print" aria-label="Historial local de búsquedas">
     <div><button type="button" className="history-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-      Historial de búsquedas · {entries.length} {expanded ? '−' : '+'}
+      Historial local · {entries.length} {expanded ? '−' : '+'}
     </button><span>Archivo local</span></div>
     {!expanded && entries[0] && <p>Última: <bdi>{entries[0].form.pattern}</bdi> · {summary(entries[0])}</p>}
     {notice && <p role="status">{notice}</p>}
