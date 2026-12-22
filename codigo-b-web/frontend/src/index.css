@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+.entry-loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: #f7deb0;
+  background: #050d14;
+  font: 1.5rem Georgia, serif;
+}
+
 @font-face {
   font-family: "CodigoBResource";
   src: url("/api/v1/resources/font/wehad") format("truetype");
