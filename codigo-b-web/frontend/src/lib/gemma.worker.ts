@@ -1,4 +1,5 @@
-import { env, pipeline } from '@huggingface/transformers'
+import { env, LogitsProcessor, LogitsProcessorList, pipeline, type Tensor } from '@huggingface/transformers'
+import { rankSpanish } from './spanishWords'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
 
@@ -23,11 +24,20 @@ async function start() {
   self.onmessage = async ({ data }) => {
     try {
       const topic = data.replace(/(\p{L})(\d)/gu, '$1-$2')
-      const prompt = `<bos><start_of_turn>user\nGenerate 8 relevant hashtags for ${topic} in Spanish.<end_of_turn>\n<start_of_turn>model\n#${data.replace(/\s/g, '')} #`
-      const [answer] = await generate(prompt, {
-        return_full_text: false, max_new_tokens: 24, do_sample: false, repetition_penalty: 1.15, no_repeat_ngram_size: 3,
-      })
-      self.postMessage({ result: answer.generated_text.replace(/[\p{L}\p{N}_]+$/u, '') })
+      const prompt = `<bos><start_of_turn>user\nList keywords closely related to ${topic}.<end_of_turn>\n<start_of_turn>model\nRelated keywords:`
+      const processors = new LogitsProcessorList()
+      let words: string[] = []
+      // Score the Spanish vocabulary in one generation step instead of translating free text.
+      class SpanishKeywords extends LogitsProcessor {
+        _call(_input: bigint[][], logits: Tensor) {
+          words = rankSpanish(logits.data as Float32Array, token =>
+            generate.tokenizer.encode(token, { add_special_tokens: false }), data)
+          return logits
+        }
+      }
+      processors.push(new SpanishKeywords())
+      await generate(prompt, { max_new_tokens: 1, do_sample: false, logits_processor: processors })
+      self.postMessage({ result: words.join(',') })
     } catch { self.postMessage({ error: true }) }
   }
   self.postMessage({ ready: true })
