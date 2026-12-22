@@ -199,7 +199,7 @@ body:has(.film-screen[open]) { overflow: hidden; }
   .film-scenes b { display: none; }
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
-  .film-hero { min-height: max(730px,100svh); }
+  .film-hero { min-height: 100svh; }
   .film-art { height: 62%; object-position: 85% 50%; }
   .film-hero::after { background: linear-gradient(#02080fbb,transparent 18%,transparent 42%,#050d14bd 53%,var(--night) 62%); }
   .film-header { height: 74px; gap: 8px; }
@@ -208,7 +208,7 @@ body:has(.film-screen[open]) { overflow: hidden; }
   .film-enter { padding: 0 11px; min-height: 39px; gap: 6px; font-size: .64rem; letter-spacing: .08em; }
   .film-enter svg { width: 15px; }
   .film-toggle { width: 28px; }
-  .film-lead { width: 100%; margin: max(31svh, 225px) auto 1.25rem; align-self: end; }
+  .film-lead { width: 100%; margin: 29svh auto 1.25rem; align-self: end; }
   .film-lead h1 { font-size: clamp(2.15rem,min(10.8vw,6svh),4.3rem); }
   .film-lead h1 strong { font-size: 2.12em; }
   .film-lead p { font-size: clamp(1.08rem,4.6vw,1.6rem); }
@@ -228,4 +228,28 @@ body:has(.film-screen[open]) { overflow: hidden; }
   .film-brand svg { width: 24px; }
   .film-enter { padding: 0 6px; font-size: .6rem; }
   .film-scenes span { display: none; }
+}
+@media (max-width: 700px) and (max-height: 785px) {
+  .film-header { height: 61px; }
+  .film-lead { margin: 20svh auto 1rem; }
+  .film-lead h1 { font-size: min(10vw,5.4svh); }
+  .film-art { height: 56%; }
+  .film-hero::after { background: linear-gradient(#02080fd9,transparent 23%,transparent 39%,var(--night) 56%); }
+  .film-ornament { margin: .6rem auto 1rem; }
+  .film-actions { margin-top: 1.2rem; }
+  .film-actions .film-link { display: none; }
+  .film-bottom { padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+}
+@media (max-height: 565px) and (min-aspect-ratio: 3/2) {
+  .film-hero { min-height: max(370px,100svh); }
+  .film-header { height: 60px; }
+  .film-art { height: 100%; object-position: 65% 46%; }
+  .film-hero::after { background: linear-gradient(90deg,#020911ac,transparent 70%); }
+  .film-lead { width: 48%; margin: .75rem 0; }
+  .film-lead h1 { font-size: min(4vw,9svh); }
+  .film-lead p { font-size: 1rem; }
+  .film-ornament, .film-actions .film-link { display: none; }
+  .film-actions { margin-top: .8rem; }
+  .film-button { min-height: 42px; }
+  .film-bottom { padding-bottom: 6px; }
 }
