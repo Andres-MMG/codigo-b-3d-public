@@ -23,37 +23,71 @@
 .sheet-life-launch { margin-left: 8px; }
 .sheet-pattern-clear { margin-left: 8px; color: #305a54; text-decoration: underline; }
 .sheet-pattern-limits { color: #41635e; font-size: 12px; line-height: 1.35; }
-.sheet-life { clear: both; margin-top: 10px; border-top: 1px solid #cce4df; padding-top: 9px; }
-.sheet-life-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.sheet-life h4 { margin: 0; font: 700 14px Georgia, serif; }
-.sheet-life-heading p, .sheet-life-heading output { color: #41635e; font-size: 12px; }
-.life-map { margin-top: 7px; max-height: 250px; overflow: auto; border: 1px solid #b8d8d3; border-radius: 4px; background: #e4f2ef; padding: 4px; }
-.life-grid { display: grid; gap: 1px; width: max-content; margin-inline: auto; }
-.life-grid span { width: 18px; height: 18px; background: var(--life-empty, #d0e5e1); }
-.life-grid span[data-initial] { background: #f5a3ca; }
-.life-grid span[data-alive] { background: #58b6a9; }
-.life-grid span[data-overlap] { background: #5b63b8; }
-.sheet-life-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; color: #41635e; font-size: 12px; }
-.sheet-life-legend i { width: 10px; height: 10px; background: #f5a3ca; }
-.sheet-life-legend i[data-kind="alive"] { background: #58b6a9; }
-.sheet-life-legend i[data-kind="overlap"] { background: #5b63b8; }
-.sheet-life-status { color: #305a54; font-size: 12px; }
-.sheet-life-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.sheet-life-reset { color: #305a54; text-decoration: underline; }
+.life-slot:empty { display: none; }
+@media screen {
+  .life-slot:not(:empty) + .sheet-board { display: none; }
+  .v-stage:has(> .sheet-life) > :is(canvas, .v-overlay) { visibility: hidden; }
+}
+.sheet-life {
+  --life-empty: #edf6f3;
+  --life-line: #aacbc3;
+  display: grid;
+  gap: 9px;
+  padding: 8px;
+  color: #173f3a;
+  font-size: 13px;
+  border: 1px solid #cedbd6;
+  border-radius: 6px;
+}
+.sheet-life-heading, .sheet-life-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sheet-life-heading { justify-content: space-between; font-variant-numeric: tabular-nums; }
+.sheet-life h4 { margin: 0; font: 700 16px Georgia, serif; }
+.life-map { width: 100%; display: block; color: #ae2366; }
+.sheet-life-actions button { font-size: 13px; padding: 7px 10px; }
+.sheet-life-actions .sheet-life-back { margin-left: auto; text-decoration: underline; }
 .v-mode .sheet-patterns { --pattern-accent: #6addff; border-color: #31556c; background: #10273a; color: #e4f6ff; }
 .v-mode .sheet-patterns h3 { color: #e4f6ff; }
 .v-mode .sheet-patterns header p, .v-mode .sheet-pattern-limits { color: #b5dbe9; }
 .v-mode .sheet-pattern-report { border-color: #31556c; }
 .v-mode .sheet-pattern-clear { color: #b5dbe9; }
-.v-mode .sheet-life { border-color: #31556c; }
-.v-mode .sheet-life-heading p, .v-mode .sheet-life-heading output, .v-mode .sheet-life-legend, .v-mode .sheet-life-status, .v-mode .sheet-life-reset { color: #b5dbe9; }
-.v-mode .life-map { border-color: #31556c; background: #0d2230; }
-.v-mode .life-grid { --life-empty: #1b4154; }
+/* Match the flat camera's 90% fit, keeping controls outside the sheet. */
+.v-stage > .sheet-life {
+  --life-empty: #0d263c;
+  --life-line: #35627a;
+  position: absolute;
+  inset: 0;
+  grid-template-rows: 28px minmax(0, 1fr) 33px;
+  gap: 0;
+  border: none;
+  padding: 0;
+  color: #d9f2ff;
+}
+.v-stage .sheet-life-heading, .v-stage .sheet-life-actions { padding: 0 12px; }
+.v-stage .life-map { width: 90%; height: 90%; place-self: center; color: #ffadd6; }
+.v-stage .sheet-life-actions { align-self: end; padding-bottom: 7px; }
+.v-stage .sheet-life-actions button { padding: 6px 9px; }
+.v-stage .sheet-life-actions .btn-primary { background: #93e5ed; color: #062233; border-color: #93e5ed; }
+@media (max-width: 740px) {
+  .stack .v-stage:has(> .sheet-life) { height: auto; padding: 0; }
+  .v-stage > .sheet-life {
+    position: relative;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .v-stage:has(> .sheet-life) > canvas { display: none !important; }
+  .v-stage .life-map { width: 96%; height: auto; }
+}
 @media (max-width: 540px) {
   .mirror-map { float: none; margin: 4px auto; }
   .sheet-patterns header { align-items: stretch; flex-direction: column; }
   .sheet-patterns header button { align-self: flex-start; }
   .sheet-pattern-clear { margin-left: 0; }
   .sheet-life-launch { margin-left: 0; }
-  .sheet-life-heading { align-items: flex-start; flex-direction: column; }
+  .sheet-life .sheet-life-actions button { padding: 7px 5px; font-size: 12px; }
 }

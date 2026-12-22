@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useContext, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { LifeStage } from '../lib/lifeStage'
 import { findSheetPattern, type SheetPattern, type SheetPatternResult } from '../lib/sheetPatterns'
 import SheetLife from './SheetLife'
 import './sheetPatterns.css'
@@ -31,12 +33,19 @@ function MirrorMap({ rows, pattern }: { rows: string[]; pattern: SheetPattern })
 export default function SheetPatterns({ rows, primary, flipped, onHighlight }: SheetPatternsProps) {
   const [result, setResult] = useState<SheetPatternResult | null>(null)
   const [marked, setMarked] = useState(false)
-  const [lifeSeed, setLifeSeed] = useState<SheetPattern | null>(null)
+  const stage = useContext(LifeStage)
+  const launch = useRef<HTMLButtonElement>(null)
+  const [playing, setPlaying] = useState(false)
+
+  function closeLife() {
+    setPlaying(false)
+    launch.current?.focus({ preventScroll: true })
+  }
 
   function analyze() {
     onHighlight([])
     setMarked(false)
-    setLifeSeed(null)
+    setPlaying(false)
     setResult(findSheetPattern(rows, primary, flipped))
   }
 
@@ -50,7 +59,7 @@ export default function SheetPatterns({ rows, primary, flipped, onHighlight }: S
   function clear() {
     onHighlight([])
     setMarked(false)
-    setLifeSeed(null)
+    setPlaying(false)
     setResult(null)
   }
 
@@ -77,10 +86,13 @@ export default function SheetPatterns({ rows, primary, flipped, onHighlight }: S
         <button type="button" className="btn-secondary" aria-pressed={marked} onClick={toggleCells}>
           {marked ? 'Quitar marcas geométricas' : 'Marcar pares en la hoja'}
         </button>
-        <button type="button" className="btn-secondary sheet-life-launch" onClick={() => setLifeSeed(result.best)}>
+        <button ref={launch} type="button" className="btn-secondary sheet-life-launch" disabled={!stage}
+          aria-pressed={playing} onClick={() => setPlaying(!playing)}>
           Juego de la vida
         </button>
-        {lifeSeed && <SheetLife rows={rows} seedCells={lifeSeed.cells} />}
+        {playing && stage && createPortal(
+          <SheetLife rows={rows} seedCells={result.best.cells} onExit={closeLife} />, stage,
+        )}
       </> : <p role="status">No hubo pares exactos fuera de la línea principal en las áreas comparadas.</p>}
       <p className="sheet-pattern-limits"><strong>Límites:</strong> se excluye la línea principal y se conservan sus posiciones en 99 controles deterministas. Las letras finales hebreas se comparan con su forma regular. El resultado no demuestra intención, significado ni una imagen.</p>
       <button type="button" className="sheet-pattern-clear" onClick={clear}>Limpiar análisis</button>
