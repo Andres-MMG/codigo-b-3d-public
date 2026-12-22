@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { SheetContext } from '../lib/sheetContext'
 import { stackColor } from '../lib/volumeProjection'
+import type { Lighting } from '../lib/sheetBook'
 
 function cellFill(colors: string[]) {
     if (colors.length < 2) return { backgroundColor: colors[0] }
@@ -10,13 +11,14 @@ function cellFill(colors: string[]) {
 }
 
 interface MatrixViewProps {
+    light?: Lighting
     rows: string[]
     highlightPrimaryCells: string[]
     highlightSecondaryCells: string[]
     skip: number
 }
 
-const MatrixView: React.FC<MatrixViewProps> = ({ rows, highlightPrimaryCells, highlightSecondaryCells, skip }) => {
+const MatrixView: React.FC<MatrixViewProps> = ({ rows, highlightPrimaryCells, highlightSecondaryCells, skip, light }) => {
     const scrollArea = useRef<HTMLDivElement>(null)
     const [zoom, setZoom] = useState(false)
     const { cells: paths, entries, primary: term, focused } = useContext(SheetContext)
@@ -28,12 +30,13 @@ const MatrixView: React.FC<MatrixViewProps> = ({ rows, highlightPrimaryCells, hi
         const container = scrollArea.current
         const cells = container?.querySelectorAll<HTMLElement>('[data-primary="true"]')
         const marked = container?.querySelectorAll<HTMLElement>('[data-secondary="true"]')
-        const primaryCell = container?.querySelector<HTMLElement>('[data-primary][data-secondary]')
+        const primaryCell = container?.querySelector<HTMLElement>('[data-verse], [data-pattern]')
+            ?? container?.querySelector<HTMLElement>('[data-primary][data-secondary]')
             ?? marked?.[Math.floor(marked.length / 2)] ?? cells?.[Math.floor(cells.length / 2)]
         if (!container || !primaryCell) return
         container.scrollTop = Math.max(0, primaryCell.offsetTop - (container.clientHeight - primaryCell.offsetHeight) / 2)
         container.scrollLeft = Math.max(0, primaryCell.offsetLeft - (container.clientWidth - primaryCell.offsetWidth) / 2)
-    }, [highlightPrimaryCells, highlightSecondaryCells, rows, zoom])
+    }, [highlightPrimaryCells, highlightSecondaryCells, rows, zoom, light])
 
     if (!rows.length) return null
 
@@ -59,6 +62,8 @@ const MatrixView: React.FC<MatrixViewProps> = ({ rows, highlightPrimaryCells, hi
                                         style={colors.length ? cellFill(colors) : undefined}
                                         dir="ltr"
                                         data-cell={cellKey}
+                                        data-verse={light?.verse.has(cellKey) || undefined}
+                                        data-pattern={light?.pattern.has(cellKey) || undefined}
                                         title={[cellKey, ...names].join(' · ')}
                                         data-overlap={colors.length > 1 || undefined}
                                         data-inspected={inspected && marks.includes(inspected) ? 'true' : undefined}

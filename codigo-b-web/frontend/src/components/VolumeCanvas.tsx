@@ -10,6 +10,7 @@ import {
   toCanvasPoint,
 } from '../lib/volumeProjection'
 import type { Camera, VolumeLayer, VolumePoint, VolumeScene } from '../lib/volumeProjection'
+import type { Lighting } from '../lib/sheetBook'
 
 interface VolumeCanvasProps {
   scene: VolumeScene
@@ -19,6 +20,7 @@ interface VolumeCanvasProps {
   stack?: boolean
   /** Zero-based sheet whose border should be called out without hiding the rest. */
   activeSheet?: number
+  light?: Lighting
 }
 
 interface CanvasSize {
@@ -169,7 +171,52 @@ const isStraightPath = (points: VolumePoint[]): boolean => {
   })
 }
 
-const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = false, activeSheet }) => {
+// Highlight only the cells in the selected layer, not the line between consecutive rows.
+function drawLighting(
+  context: CanvasRenderingContext2D,
+  layer: VolumeLayer,
+  project: (point: { x: number; y: number; z: number }) => { x: number; y: number },
+  light: Lighting,
+  paths: VolumeScene['paths'],
+) {
+  const marked = new Set(paths.flatMap(path => path.points.filter(p => p.z === light.sheet).map(p => p.y + ':' + p.x)))
+  context.save()
+  for (const key of new Set([...light.verse, ...light.pattern])) {
+    const [row, column] = key.split(':').map(Number)
+    const at = (dx: number, dy: number) => project({ x: layer.x + column + dx, y: layer.y + row + dy, z: layer.z })
+    const corners = [at(0, 0), at(1, 0), at(1, 1), at(0, 1)]
+    drawPolygon(context, corners)
+    const pattern = light.pattern.has(key)
+    const color = pattern ? '#ff94cb' : '#70eeff'
+    if (!marked.has(key)) {
+      context.fillStyle = pattern ? '#711e4b' : '#07546e'
+      context.fill()
+      const center = at(0.5, 0.5)
+      const size = clamp(Math.abs(corners[0].y - corners[3].y) * 0.8, 9, 36)
+      context.textBaseline = 'middle'
+      context.textAlign = 'center'
+      context.font = 'bold ' + size + 'px Georgia, serif'
+      context.fillStyle = '#ffffff'
+      context.fillText(layer.rows[row][column], center.x, center.y)
+    }
+    context.strokeStyle = color
+    context.lineWidth = 1.4
+    context.stroke()
+    if (light.verse.has(key) && (pattern || marked.has(key))) {
+      const left = at(0.12, 0.88)
+      const right = at(0.88, 0.88)
+      context.beginPath()
+      context.moveTo(left.x, left.y)
+      context.lineTo(right.x, right.y)
+      context.lineWidth = 2.5
+      context.strokeStyle = '#70eeff'
+      context.stroke()
+    }
+  }
+  context.restore()
+}
+
+const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = false, activeSheet, light }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null)
 
@@ -242,7 +289,11 @@ const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = 
         if (stack && shared) drawSharedIndicator(context, point, project)
       })
     })
-  }, [activeSheet, camera, scene, stack])
+    if (light && (light.verse.size || light.pattern.size)) {
+      const index = scene.layers.findIndex(layer => layer.z === light.sheet)
+      if (index >= 0) drawLighting(context, local.layers[index], project, light, scene.paths)
+    }
+  }, [activeSheet, camera, scene, stack, light])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -304,6 +355,9 @@ const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = 
   return (
     <canvas
       ref={canvasRef}
+      data-lit-sheet={light && light.sheet + 1}
+      data-verse-cells={light?.verse.size}
+      data-pattern-cells={light?.pattern.size}
       role="img"
       aria-label="Secuencias hebreas 3D. Arrastre o use las flechas para rotar y la rueda para acercar."
       tabIndex={0}

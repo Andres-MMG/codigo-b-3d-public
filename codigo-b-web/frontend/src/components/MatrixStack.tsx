@@ -22,6 +22,9 @@ import { locateWord } from '../lib/useReferenceWords'
 import { dateMatches } from '../lib/dateMatches'
 import { convertDate, yearLetters } from '../lib/hebrewDate'
 import { normalizeLabel } from '../lib/discovery'
+import { stackReading } from '../lib/passageReading'
+import { StackPassage } from './PassagePanel'
+import { useSheetBook } from '../lib/useSheetBook'
 
 const frontView: Camera = { ...STACK_CAMERA, yaw: 0, pitch: 0, orthographic: true }
 const ink = (term: number) => ({ '--word': stackColor(term) } as CSSProperties)
@@ -244,6 +247,9 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
   const [limit, setLimit] = useState(40)
   const only = detail ? sheet : null
   const marked = [...marks.keys()]
+  const passage = useMemo(() => stackReading(layers, overlays, [...marks.keys()], sheet),
+    [layers, overlays, marks, sheet])
+  const catalogue = useSheetBook(response.results[passage.sheet], layers[passage.sheet], passage.sheet)
   const lastVisible = (only === null ? marked : marked.filter(item => item.cells.some(([z]) => z === only))).at(-1)
   const chosen = hover ?? lastVisible
   const active = sheet === null ? undefined : layers[sheet]
@@ -298,9 +304,11 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
         Ver fechas
       </button>
     </div>
+    <StackPassage catalogue={catalogue} key={passage.sheet} result={response.results[passage.sheet]}
+      grid={layers[passage.sheet]} sheet={passage.sheet} marks={passage.marks} />
     <div className="v-board" onKeyDown={e => { if (e.key === 'Escape') resetFocus() }}>
       <div className="v-stage" data-isolated={only !== null}>
-        <VolumeCanvas stack activeSheet={sheet ?? undefined} scene={scene} camera={detail ? flat : camera}
+        <VolumeCanvas stack light={catalogue.light} activeSheet={sheet ?? undefined} scene={scene} camera={detail ? flat : camera}
           onCamera={detail ? setFlat : setCamera} />
         <div className="v-overlay">
           <span>{sheet === null ? layers.length + ' matrices · Orden de búsqueda' :

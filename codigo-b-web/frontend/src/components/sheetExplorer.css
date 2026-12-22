@@ -1,0 +1,50 @@
+.folio {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--subtle);
+}
+.folio-bar, .folio-chapters article > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.folio-bar h4, .folio-chapters h5 { font: 600 18px/1.25 Georgia, serif; color: var(--title); margin: 0 5px 0 0; }
+.folio-bar :is(button, select), .folio-chapters button {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 4px 9px;
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 32px;
+  min-width: 32px;
+  max-width: 100%;
+}
+.folio-bar button:hover, .folio-bar button[aria-expanded=true],
+.folio-chapters button:is(:hover, [aria-pressed=true]) { color: var(--paper); background: var(--link); }
+.folio-chapters { max-height: min(40vh, 320px); overflow: auto; overscroll-behavior: contain; }
+.folio-chapters article { margin-top: 10px; border-top: 1px solid var(--edge); padding: 10px 6px 2px; }
+.folio-chapters article > div { gap: 5px; }
+.passage .folio-chapters p { margin: 4px 0 8px; color: var(--body); max-width: 96ch; }
+.folio-selection { border-inline-start: 4px solid #20b7cf; margin-top: 8px; padding: 4px 10px; background: #0eacbf11; }
+.folio-selection strong, .folio-selection b { color: var(--title); }
+.folio-selection a { color: var(--link); text-decoration: underline; }
+.folio-selection .folio-letters { font: 19px/1.45 Georgia, serif; color: var(--title); }
+.sheet-board .matrix-grid .matrix-cell:is([data-verse],[data-pattern]) { opacity: 1; font-weight: bold; }
+.sheet-board .matrix-grid .matrix-cell[data-verse] {
+  background-color: #a2f2ff;
+  box-shadow: inset 0 -3px #087e99;
+}
+.sheet-board .matrix-grid .matrix-cell[data-pattern] {
+  outline: 2px solid #b21868;
+  outline-offset: -2px;
+}
+@media print {
+  .folio-bar :is(button, select), .folio-chapters, .folio > :not(.folio-selection, .folio-bar) { display: none; }
+}
