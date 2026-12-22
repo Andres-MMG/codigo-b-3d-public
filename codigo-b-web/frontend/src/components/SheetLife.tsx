@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { advanceLife, createLifeSimulation, type LifeSimulation, type LifeStopReason } from '../lib/sheetLife'
 
 interface SheetLifeProps {
   rows: string[]
   seedCells: string[]
+  onExit: () => void
 }
 
 interface LifeState {
@@ -11,58 +12,50 @@ interface LifeState {
   stopReason: LifeStopReason
 }
 
-function readCoordinate(cell: string): [number, number] | null {
-  const [row, column] = cell.split(':').map(Number)
-  return Number.isInteger(row) && Number.isInteger(column) ? [row, column] : null
-}
-
 function stopMessage(reason: LifeStopReason): string | null {
-  if (reason === 'empty') return 'La población quedó vacía.'
-  if (reason === 'repeat') return 'La simulación volvió a un estado anterior.'
-  if (reason === 'limit') return 'La simulación alcanzó su límite de generaciones.'
+  if (reason === 'empty') return 'Sin células vivas'
+  if (reason === 'repeat') return 'Patrón repetido'
+  if (reason === 'limit') return 'Límite de generaciones'
   return null
 }
 
-function LifeMap({ rows, originalCells, cells }: { rows: string[]; originalCells: string[]; cells: string[] }) {
-  const original = new Set(originalCells)
-  const alive = new Set(cells)
-  const coordinates = [...new Set([...original, ...alive])].map(readCoordinate).filter(pair => pair !== null)
-  if (!coordinates.length) return null
-  const rowsWithCells = coordinates.map(([row]) => row)
-  const columnsWithCells = coordinates.map(([, column]) => column)
-  const top = Math.max(0, Math.min(...rowsWithCells) - 1)
-  const bottom = Math.min(rows.length - 1, Math.max(...rowsWithCells) + 1)
-  const left = Math.max(0, Math.min(...columnsWithCells) - 1)
-  const right = Math.min(rows[0].length - 1, Math.max(...columnsWithCells) + 1)
-
-  return <div className="life-map" role="img" aria-label="Celdas iniciales y generación actual del Juego de la vida">
-    <div className="life-grid" style={{ gridTemplateColumns: `repeat(${right - left + 1}, 1fr)` }}>
-      {Array.from({ length: bottom - top + 1 }, (_, rowOffset) => {
-        const row = top + rowOffset
-        return Array.from({ length: right - left + 1 }, (_, columnOffset) => {
-          const column = left + columnOffset
-          const cell = `${row}:${column}`
-          const initial = original.has(cell)
-          const current = alive.has(cell)
-          return <span
-            key={cell}
-            title={cell}
-            data-initial={initial || undefined}
-            data-alive={current || undefined}
-            data-overlap={initial && current || undefined}
-          />
-        })
-      })}
-    </div>
-  </div>
+function LifeMap({ simulation }: { simulation: LifeSimulation }) {
+  const grid = useId()
+  const { rowLengths, cells } = simulation
+  const width = Math.max(...rowLengths)
+  const height = rowLengths.length
+  // One SVG unit is one displayed cell. Never fit the viewport to the live cells.
+  return <svg className="life-map" role="img" viewBox={`0 0 ${width} ${height}`}
+    aria-label={`Juego de la vida: hoja completa de ${height} filas y ${width} columnas`}>
+    <defs>
+      <pattern id={grid} width="1" height="1" patternUnits="userSpaceOnUse">
+        <rect width="1" height="1" fill="var(--life-empty)" />
+        <path d="M0 1V0H1" fill="none" stroke="var(--life-line)" strokeWidth=".08" />
+      </pattern>
+    </defs>
+    {rowLengths.map((length, row) => (
+      <rect key={row} y={row} width={length} height="1" fill={`url(#${grid})`} />
+    ))}
+    {cells.map(cell => {
+      const [row, column] = cell.split(':').map(Number)
+      return <rect key={cell} data-alive="true" data-cell={cell} x={column} y={row}
+        width="1" height="1" rx=".1" fill="currentColor"><title>{cell}</title></rect>
+    })}
+  </svg>
 }
 
-export default function SheetLife({ rows, seedCells }: SheetLifeProps) {
+export default function SheetLife({ rows, seedCells, onExit }: SheetLifeProps) {
+  const stage = useRef<HTMLElement>(null)
   const [life, setLife] = useState<LifeState>(() => ({
     simulation: createLifeSimulation(rows, seedCells),
     stopReason: null,
   }))
   const [running, setRunning] = useState(false)
+
+  useEffect(() => {
+    stage.current?.focus({ preventScroll: true })
+    stage.current?.scrollIntoView({ block: 'center' })
+  }, [])
 
   const step = useCallback(() => {
     setLife(current => {
@@ -94,23 +87,20 @@ export default function SheetLife({ rows, seedCells }: SheetLifeProps) {
   const activeCells = life.simulation.cells.length
   const emptySeed = !seedCells.length
 
-  return <section className="sheet-life" aria-label="Juego de la vida">
+  return <section ref={stage} className="sheet-life no-print" aria-label="Juego de la vida" tabIndex={-1}
+    onKeyDown={event => { if (event.key === 'Escape') onExit() }}>
     <div className="sheet-life-heading">
-      <div>
-        <h4>Juego de la vida</h4>
-        <p>B3/S23 · sin envolver el borde de la hoja.</p>
-      </div>
+      {message ? <strong role="status">{message}</strong> : <h4>Juego de la vida</h4>}
       <output aria-live="polite">Generación {life.simulation.generation} · {activeCells} vivas</output>
     </div>
-    <LifeMap rows={rows} originalCells={seedCells} cells={life.simulation.cells} />
-    <p className="sheet-life-legend"><i data-kind="initial" /> Semilla del espejo <i data-kind="alive" /> Estado derivado <i data-kind="overlap" /> Coinciden</p>
-    {message && <p role="status" className="sheet-life-status">{message}</p>}
+    <LifeMap simulation={life.simulation} />
     <div className="sheet-life-actions">
-      <button type="button" className="btn-secondary" onClick={() => setRunning(value => !value)} disabled={emptySeed || !!life.stopReason}>
+      <button type="button" className="btn-primary" onClick={() => setRunning(value => !value)} disabled={emptySeed || !!life.stopReason}>
         {running ? 'Pausar' : 'Ejecutar'}
       </button>
       <button type="button" className="btn-secondary" onClick={step} disabled={emptySeed || !!life.stopReason}>Avanzar</button>
-      <button type="button" className="sheet-life-reset" onClick={reset}>Reiniciar</button>
+      <button type="button" className="btn-secondary" onClick={reset}>Reiniciar</button>
+      <button type="button" className="sheet-life-back" onClick={onExit}>Volver a la hoja</button>
     </div>
   </section>
 }

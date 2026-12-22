@@ -6,6 +6,7 @@ import MatrixView from './MatrixView'
 import PassagePanel from './PassagePanel'
 import { usePassage } from '../lib/usePassage'
 import { useSheetBook } from '../lib/useSheetBook'
+import { LifeStage } from '../lib/lifeStage'
 
 const books: Record<string, string> = {
   genesis: 'Génesis', exodus: 'Éxodo', leviticus: 'Levítico', numbers: 'Números', deuteronomy: 'Deuteronomio',
@@ -30,6 +31,7 @@ export default function StudyTools({ result, matrix, meta, association, onLine }
   const [error, setError] = useState('')
   const reader = usePassage(result.letterPositions)
   const catalogue = useSheetBook(result, matrix, sheet)
+  const [lifeStage, setLifeStage] = useState<HTMLDivElement | null>(null)
   const { verses, failed: readerError } = reader
   const active = useRef<AbortController | null>(null)
   useEffect(() => () => active.current?.abort(), [result])
@@ -79,10 +81,13 @@ export default function StudyTools({ result, matrix, meta, association, onLine }
   const named = new Set(marks.flatMap(mark => mark.cells))
   const other = highlighted.filter(cell => !named.has(cell))
   return <div className="study">
+    <div className="life-slot no-print" ref={setLifeStage} />
     <MatrixView light={catalogue.light} rows={matrix.rows} highlightPrimaryCells={matrix.highlightPrimaryCells}
       highlightSecondaryCells={highlighted} skip={matrix.skip} />
-    <PassagePanel catalogue={catalogue} result={result} grid={matrix} sheet={sheet} {...reader}
-      marks={secondary && other.length ? [...marks, { term: secondary.pattern, cells: other }] : marks} />
+    <LifeStage.Provider value={lifeStage}>
+      <PassagePanel catalogue={catalogue} result={result} grid={matrix} sheet={sheet} {...reader}
+        marks={secondary && other.length ? [...marks, { term: secondary.pattern, cells: other }] : marks} />
+    </LifeStage.Provider>
     <div className="study-tools no-print">
       {!association && <form onSubmit={search}>
         <input aria-label="Término secundario" placeholder="Buscar en esta matriz" dir="auto"

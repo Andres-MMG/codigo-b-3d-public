@@ -26,6 +26,7 @@ import { stackReading } from '../lib/passageReading'
 import { StackPassage } from './PassagePanel'
 import GeometryLab from './GeometryLab'
 import { useSheetBook } from '../lib/useSheetBook'
+import { LifeStage } from '../lib/lifeStage'
 
 const frontView: Camera = { ...STACK_CAMERA, yaw: 0, pitch: 0, orthographic: true }
 const ink = (term: number) => ({ '--word': stackColor(term) } as CSSProperties)
@@ -235,6 +236,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
   const terms = overlays.filter(term => term.paths.length)
   const pinColors = useMemo(() => new Map(overlays.map((item, i) => [normalizeLabel(item.term), stackColor(i + 1)])), [overlays])
   const [sheet, setSheet] = useState<number | null>(null)
+  const [lifeStage, setLifeStage] = useState<HTMLDivElement | null>(null)
   const [detail, setDetail] = useState(false)
   const [camera, setCamera] = useState(STACK_CAMERA)
   const [flat, setFlat] = useState(frontView)
@@ -309,10 +311,12 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
       </button>
     </div>
     {geometry && <GeometryLab layers={layers} terms={overlays} marks={marks} primary={main.pattern} />}
-    <StackPassage catalogue={catalogue} key={passage.sheet} result={response.results[passage.sheet]}
-      grid={layers[passage.sheet]} sheet={passage.sheet} marks={passage.marks} />
+    <LifeStage.Provider value={lifeStage}>
+      <StackPassage catalogue={catalogue} key={passage.sheet} result={response.results[passage.sheet]}
+        grid={layers[passage.sheet]} sheet={passage.sheet} marks={passage.marks} />
+    </LifeStage.Provider>
     <div className="v-board" onKeyDown={e => { if (e.key === 'Escape') resetFocus() }}>
-      <div className="v-stage" data-isolated={only !== null}>
+      <div ref={setLifeStage} className="v-stage" data-isolated={only !== null}>
         <VolumeCanvas stack light={catalogue.light} activeSheet={sheet ?? undefined} scene={scene} camera={detail ? flat : camera}
           onCamera={detail ? setFlat : setCamera} />
         <div className="v-overlay">
