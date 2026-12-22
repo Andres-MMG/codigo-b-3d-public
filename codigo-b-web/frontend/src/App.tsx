@@ -4,6 +4,7 @@ import StatisticsPanel from './components/StatisticsPanel'
 import ResourceViewer from './components/ResourceViewer'
 import SearchHistory from './components/SearchHistory'
 import Account from './components/Account'
+import LocalSuggestions from './components/LocalSuggestions'
 import Consent from './components/Consent'
 import type { SearchFormData } from './store'
 import VolumeLab from './components/VolumeLab'
@@ -34,6 +35,7 @@ function App() {
                     history.replaceState(null, '', location.pathname + location.search + (id === 'volume' ? '#els-3d' : ''))
                 }}>{label}</button>
             ))}
+            <LocalSuggestions />
             <Account repeat={form => {
               setPage('search')
               history.replaceState(null, '', location.pathname + location.search)
