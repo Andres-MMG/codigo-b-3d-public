@@ -91,7 +91,7 @@
 .film-origin aside p { margin-bottom: 0; }
 .film-files-actions { display: flex; align-items: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
 .film-files-actions .film-button svg { color: inherit; }
-.film-file { padding-block: 1.1rem; border-top: 1px solid var(--rule); font-size: 1.07rem; }
+.film-file { width: 100%; text-align: left; padding-block: 1.1rem; border-top: 1px solid var(--rule); font-size: 1.07rem; }
 .film-file small { margin: .2em 0 0; }
 .film-file:last-child { border-bottom: 1px solid var(--rule); }
 .film-footer { border-top: 1px solid var(--rule); padding: 2rem 0; color: var(--mist); font-size: .87rem; }
