@@ -66,6 +66,11 @@ class AssociationRequest(StudyTerm):
     includeAdjacent: bool = False
 
 
+class SheetReferences(BaseModel):
+    window: MatrixRequest
+    terms: list[StudyTerm] = Field(min_length=1, max_length=25)
+
+
 class VerseRequest(BaseModel):
     positions: list[int] = Field(min_length=1, max_length=25)
 

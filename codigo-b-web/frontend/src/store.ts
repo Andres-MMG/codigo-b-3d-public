@@ -95,6 +95,7 @@ interface AppState {
   suggestedTerm: string
   wordPins: WordPin[]
   referenceNotice: string
+  verifiedSheets: number[]
   addPins: (pins: WordPin[], recheck?: boolean) => void
   togglePin: (id: string) => void
   setSearchResponse: (response: SearchResponse | null, suggestedTerm?: string, form?: SearchFormData) => void
@@ -125,6 +126,7 @@ export const useStore = create<AppState>((set) => ({
   suggestedTerm: '',
   wordPins: [],
   referenceNotice: '',
+  verifiedSheets: [],
   addPins: (pins, recheck) => set(state => ({ wordPins: mergePins(state.wordPins, pins, recheck) })),
   togglePin: id => set(state => ({
     wordPins: state.wordPins.map(pin => pin.id === id ? { ...pin, checked: !pin.checked } : pin),
@@ -133,6 +135,7 @@ export const useStore = create<AppState>((set) => ({
     submittedQuery: response && form ? form : null,
     wordPins: [],
     referenceNotice: '',
+    verifiedSheets: [],
     responseVersion: state.responseVersion + 1,
     searchResponse: response,
     suggestedTerm,
@@ -159,6 +162,7 @@ export const useStore = create<AppState>((set) => ({
       submittedQuery: entry.form,
       wordPins: association ? savedPins(association) : [],
       referenceNotice: '',
+      verifiedSheets: [],
       suggestedTerm: '',
       ...replaceResults(entry.response.results),
       searchMeta: entry.response.meta,

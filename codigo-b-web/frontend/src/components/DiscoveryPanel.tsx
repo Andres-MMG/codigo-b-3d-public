@@ -7,6 +7,7 @@ import { useReadings } from '../lib/useReadings'
 import { notifyHistoryChange, readScans, saveScan } from '../lib/journal'
 import './discovery.css'
 import WordMatches from './WordMatches'
+import { isVideoExample } from '../lib/searchExamples'
 
 interface Props {
   response: SearchResponse
@@ -189,7 +190,8 @@ export default function DiscoveryPanel({ response, page, onPick }: Props) {
         {findings.length ? ' Selecciona una fila para añadirla a la hoja.' : ''}</p>
     </>}
     <div className="word-list" key={[filter, source, page, mode, minimum, scope, onlyCrossing, translated].join(':')}>
-      {(filter || scope === 'all') && <WordMatches response={response} sheet={scope === 'page' ? page : null} filter={filter} />}
+      {(filter || scope === 'all' || isVideoExample(response.results[0].pattern)) &&
+        <WordMatches response={response} sheet={scope === 'page' ? page : null} filter={filter} />}
       {findings.slice(0, limit).map(({ item, page: at }) =>
         <button type="button" className="word-row" key={[at,item.word,item.language,item.label,...item.cells].join('-')} onClick={() => onPick(item, at)}>
           <bdi lang="he" dir="rtl">{item.word}</bdi>

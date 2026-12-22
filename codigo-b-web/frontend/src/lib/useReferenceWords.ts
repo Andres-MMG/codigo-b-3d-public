@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { useStore, type SearchResponse } from '../store'
 import { pathsFor, references, type WordSource } from './wordPins'
-import { queryStudy, scanAssociations } from './study'
+import { queryStudy, scanAssociations, type Secondary } from './study'
+import { isVideoExample, probeFor } from './searchExamples'
 import { bindsToPrimary } from './matrixStack'
 
 export async function locateWord(response: SearchResponse, sheet: number | null, word: WordSource, signal: AbortSignal) {
@@ -14,9 +15,40 @@ export async function locateWord(response: SearchResponse, sheet: number | null,
   return { pins: pathsFor(word, items), matches: { ...matches, indices: [...items.keys()], items }, unavailable: matches.unavailable }
 }
 
-// One owner for both views. Never auto-scan thousands of returned matrices.
+async function loadExample(response: SearchResponse, words: WordSource[], page: number,
+  signal: AbortSignal, current: () => boolean) {
+  const terms = words.map(word => probeFor(word.term))
+  const indices = response.results.length > 2 ? [page] : response.results.map((_, i) => i)
+  let incomplete = false
+  for (const index of indices) {
+    if (!current()) return
+    if (useStore.getState().verifiedSheets.includes(index)) continue
+    const { startPosition: position, skip: distance, letterPositions } = response.results[index]
+    try {
+      const hits = await queryStudy<(Secondary | null)[]>('associations/sheet', {
+        window: { position, distance, length: letterPositions.length }, terms,
+      }, signal)
+      if (!current()) return
+      if (hits.length !== terms.length || hits.includes(null)) {
+        incomplete = true
+        continue
+      }
+      const pins = hits.flatMap((hit, i) => hit ? pathsFor(words[i], new Map([[index, hit]])) : [])
+      useStore.getState().addPins(pins)
+      useStore.setState(state => ({ verifiedSheets: [...state.verifiedSheets, index] }))
+    } catch {
+      incomplete = true
+    }
+  }
+  if (current()) useStore.setState({
+    referenceNotice: incomplete ? 'Hay hojas sin comprobar. No se cuentan como ausencias.' : '',
+  })
+}
+
+// ResultsList stays mounted in 3D. One owner for both views.
 export function useReferenceWords(response: SearchResponse, page: number) {
-  const sheet = response.results.length > 64 ? page : null
+  const video = isVideoExample(response.results[0].pattern)
+  const sheet = response.results.length > (video ? 2 : 64) ? page : null
   const responseVersion = useStore(state => state.responseVersion)
   useEffect(() => {
     const words = references(response.results[0].pattern)
@@ -25,6 +57,7 @@ export function useReferenceWords(response: SearchResponse, page: number) {
     const expected = { searchResponse: response, responseVersion }
     const current = () => bindsToPrimary(useStore.getState(), expected, controller.signal)
     async function load() {
+      if (video) return loadExample(response, words, sheet ?? 0, controller.signal, current)
       let incomplete = false
       for (const word of words) {
         if (!current()) return
@@ -44,5 +77,5 @@ export function useReferenceWords(response: SearchResponse, page: number) {
     }
     const timer = window.setTimeout(load, 0)
     return () => { window.clearTimeout(timer); controller.abort() }
-  }, [response, responseVersion, sheet])
+  }, [response, responseVersion, sheet, video])
 }

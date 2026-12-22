@@ -39,7 +39,7 @@ export async function scanAssociations(
 }
 
 export async function queryStudy<T>(
-  path: 'verses' | 'secondary' | 'associations' | 'discover' | 'suggestions', body: object, signal: AbortSignal,
+  path: 'verses' | 'secondary' | 'associations' | 'associations/sheet' | 'discover' | 'suggestions', body: object, signal: AbortSignal,
 ): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_BASE_URL ?? ''}/api/v1/search/${path}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,

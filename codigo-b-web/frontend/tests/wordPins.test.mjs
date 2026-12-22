@@ -1,14 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { references, pathsFor, mergePins, visiblePins, stackTerms, selectedCells } from '../src/lib/wordPins.ts'
+import * as examples from '../src/lib/searchExamples.ts'
 
 test('manual input and shortcuts use the same documented references, without inventing video claims', () => {
-  assert.deepEqual(references('covid19'), [{ term: 'CRIMEN', origin: 'Video' }])
+  assert.deepEqual(references('covid19')[0], { term: 'CRIMEN', origin: 'Video' })
   for (const [primary, word] of [
     ['יצחקרבין', 'רוצחאשרירצח'], ['הנשיאקנדי', 'דאלאס'], ['פרלהרבור', 'הוואי'],
     ['היטלר', 'נאצי'], ['לינקולן', 'נשיא'], ['BITCOIN', 'EEUU'],
   ]) assert.ok(references(primary).some(r => r.term === word))
   assert.deepEqual(references('unrelated'), [])
+})
+
+test('COVID19 uses all 25 probes once, including the Hebrew year and the Spanish Ñ', () => {
+  const sources = references(' covid19 ')
+  const expected = 'CRIMEN 5780 EEUU IRAN CHINA ESPAÑA ITALIA RUSIA OMS PUTIN YUAN EURO DOLAR ELITE PLAN HAMBRE ARMA NUEVO WAR DIE GUERRA MUERTE CURA ALIEN ALIENIGENA'.split(' ')
+  assert.deepEqual(sources.map(word => word.term), expected)
+  assert.deepEqual(sources.map(word => examples.probeFor(word.term).pattern),
+    expected.map(term => term === '5780' ? 'תשפ' : term))
+  assert.equal(examples.probeFor('5780').language, 'hebrew')
+  assert.equal(examples.probeFor('ESPAÑA').language, 'latin')
+  assert.deepEqual(sources.filter(w => w.origin === 'Video').map(w => w.term), ['CRIMEN'])
 })
 
 const line = ['25:34', '24:35', '23:36', '22:37']

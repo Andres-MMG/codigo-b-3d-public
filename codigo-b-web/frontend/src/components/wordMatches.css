@@ -27,6 +27,12 @@
   accent-color: var(--accent); flex: none; width: 1rem; height: 1rem; padding: 0; cursor: pointer;
 }
 .stack .word-matches > header > button { font-size: .75rem; padding: 3px 6px; }
+.example-report { padding: .55rem .65rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.example-report summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.example-report summary small { display: block; font-weight: 400; }
+.example-report > div { margin-top: .7rem; }
+.example-report > div > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .4rem; padding: .12rem 0; }
+.example-report > div > div span { font-size: .77rem; }
 .stack .word-matches > label {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr) auto;

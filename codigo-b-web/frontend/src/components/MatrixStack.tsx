@@ -316,7 +316,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
           <div className="stack-main"><bdi>{main.pattern}</bdi><bdi dir="rtl">{response.meta.input.logicalDisplay ?? response.meta.input.displayPattern}</bdi></div>
           <p>{data.aligned ? 'Alineación letra por letra · ' + layers.length + ' hojas' :
             'Geometrías distintas · Se conserva el trazado de cada hoja'}</p>
-          {terms.length > 0 && <div className="stack-hits" role="status">
+          {terms.length > 0 && <div className="stack-hits" role="status" style={{ maxHeight: '15vh', overflowY: 'auto' }}>
             {overlays.map(({ term, paths }, i) => paths.length > 0 && <span key={term} style={{ color: stackColor(i + 1) }}>
               <bdi>{term}</bdi> {new Set(paths.map(p => p.sheet)).size}/{layers.length}</span>)}
             {active && <p>{terms.filter(t => t.paths.some(path => path.sheet === sheet)).length} de {terms.length} en esta hoja · {

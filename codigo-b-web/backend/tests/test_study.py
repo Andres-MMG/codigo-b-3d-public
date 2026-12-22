@@ -5,6 +5,21 @@ from app.main import app
 
 
 class MatrixStudyTests(TestCase):
+    def test_reference_batch_preserves_individual_results_and_bounds_work(self):
+        window = {"position": 134885, "distance": 5058, "length": 7}
+        terms = [{"pattern": word, "language": "latin"} for word in ("CRIMEN", "YUAN", "ESPAÑA")]
+        terms.append({"pattern": "תשפ", "language": "hebrew"})
+        url = "/api/v1/search/associations"
+        expected = [self.client.post(url, json={**t, "windows": [window], "includeAdjacent": True}).json()[0]
+                    for t in terms]
+        batch = self.client.post(url + "/sheet", json={"window": window, "terms": terms})
+        self.assertEqual(batch.status_code, 200)
+        self.assertEqual(batch.json(), expected)
+        self.assertEqual([len(hit["paths"]) for hit in batch.json()], [1, 2, 0, 1])
+        for rejected in ([], terms[:1] * 26):
+            response = self.client.post(url + "/sheet", json={"window": window, "terms": rejected})
+            self.assertEqual(response.status_code, 422)
+
     def setUp(self):
         self.client = TestClient(app)
         self.window = {"position": 1, "distance": 1, "length": 6}

@@ -4,6 +4,29 @@ Search the verified local Pentateuch using equidistant letter sequences (ELS).
 The web application reads local files, not the desktop process. It does not
 require the original EXE to be running. No remote service or database is used.
 
+## COVID19 reference set
+
+The shortcut and a manual COVID19 search check the same 25 secondary terms.
+The reference report in the word list groups them by topic and shows the
+matching sheets, not just the currently checked paths. A missing or failed
+sheet is not evidence that a term is absent. The video reference is CRIMEN;
+the other terms are comparison queries, not claims about the video. The
+Hebrew year 5780 is searched as תשפ, without the millennium or punctuation.
+
+`POST /api/v1/search/associations/sheet` accepts one matrix `window` and
+1–25 `terms` (each a study term with pattern and language). Results follow
+input order: the first desktop association plus distinct adjacent paths,
+or null for an unavailable matrix. This uses the same corpus and engine as
+individual searches; it does not call an AI provider. The standard example
+checks two sheets in two requests. Its matches are not evidence of causation.
+
+## Optional local suggestions
+
+“Sugerir con IA” loads [Gemma 3 270M](https://huggingface.co/onnx-community/gemma-3-270m-it-ONNX) only on request, under the [Gemma terms](https://ai.google.dev/gemma/terms).
+The browser may cache the 323 MB Q4 weights and runtime. Prompts stay in a worker; closing or cancelling terminates it.
+Loading is limited to four minutes, generation to two minutes and 15 suggestions. No automatic retry or remote inference.
+Suggestions are not matches. Manually pasting a term into the regular search sends it to the application server.
+
 ## Public resources
 
 The release image sets `CODIGO_B_RESOURCE_MODE=web`. It serves six web help topics
