@@ -3,6 +3,7 @@ import ResultsList from './components/ResultsList'
 import StatisticsPanel from './components/StatisticsPanel'
 import ResourceViewer from './components/ResourceViewer'
 import SearchHistory from './components/SearchHistory'
+import CommunityHistory from './components/CommunityHistory'
 import Account from './components/Account'
 import LocalSuggestions from './components/LocalSuggestions'
 import Consent from './components/Consent'
@@ -18,7 +19,7 @@ function App() {
   const [page, setPage] = useState<Page>(() => location.hash === '#els-3d' ? 'volume' : 'search')
   const [lab, setLab] = useState(false)
   const quickSearch = useRef<PrimarySearch>(null)
-  const repeat = useRef<(form: SearchFormData) => void>(null)
+  const repeat = useRef<(form: SearchFormData, term?: string) => void>(null)
   const search: PrimarySearch = shortcut => quickSearch.current?.(shortcut)
   return (
     <main className={page === 'volume' ? 'archive v-mode' : 'archive'}>
@@ -46,7 +47,11 @@ function App() {
         <Consent />
         <section id="panel-search" aria-label="Buscar" hidden={page !== 'search'}>
           <aside id="new-search"><SearchForm quickSearch={quickSearch} repeat={repeat} /><StatisticsPanel /></aside>
-          <div className="workspace"><SearchHistory /><ResultsList search={search} /></div>
+          <div className="workspace">
+            <CommunityHistory repeat={(form, term) => repeat.current?.(form, term)} />
+            <SearchHistory />
+            <ResultsList search={search} />
+          </div>
         </section>
         <div id="panel-volume" hidden={page !== 'volume'}>
           {page === 'volume' && (lab
