@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore, type SearchResponse, type SearchResult, type MatrixResponse } from '../store'
 import { readMatrix } from '../lib/api'
+import { rememberMatrix } from '../lib/suggestionBatch'
 import { isCurrentMatrix, logicalInputDisplay } from '../lib/primarySearchPresentation'
 import { clampResultIndex, moveResultIndex } from '../lib/resultNavigation'
 import type { Associations, Secondary } from '../lib/study'
@@ -41,7 +42,9 @@ function SelectedMatrix({ result, response, association, onLine }: {
       )
     }
     readMatrix(result, controller.signal).then(value => {
-      if (current()) setLoaded(value)
+      if (!current()) return
+      if (value.matrix) rememberMatrix(result, value.matrix)
+      setLoaded(value)
     }).catch(error => {
       if (current()) setError(error instanceof Error ? error.message : 'Matriz no disponible.')
     })
