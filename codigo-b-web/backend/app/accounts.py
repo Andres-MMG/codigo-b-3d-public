@@ -22,6 +22,7 @@ from .country import country_for
 from .owner import OWNER_SCHEMA, activate, is_owner
 from .visits import VisitStore
 from .services.transliteration import prepare_primary_input
+from .community import COMMUNITY_SCHEMA, attach_community
 
 TTL = 7 * 86400
 HASH_SLOTS = BoundedSemaphore(2)
@@ -44,6 +45,7 @@ CREATE TABLE IF NOT EXISTS saved (
     query TEXT NOT NULL, created INTEGER NOT NULL, share TEXT UNIQUE
 );
 CREATE INDEX IF NOT EXISTS by_library ON saved(owner,created);
+""" + COMMUNITY_SCHEMA + """
 """
 
 
@@ -323,6 +325,8 @@ def account_router(path: Path | None, origin: str) -> APIRouter:
                 raise _missing()
             return {"query": json.loads(row["query"])}
 
+    attach_community(router, database, current, is_owner, SavedQuery, prepare_primary_input,
+                     "__Host-cb-community-guest" if secure else "cb-local-community-guest", secure)
     return router
 
 
