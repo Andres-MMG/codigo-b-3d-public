@@ -1,0 +1,25 @@
+.sheet-audio {
+  border-block: 1px solid var(--edge);
+  padding-block: 8px;
+  margin-top: 8px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.sheet-audio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; max-height: 116px; overflow: auto; }
+.sheet-audio-actions strong { color: var(--title); margin-right: 6px; font-size: 14px; }
+.sheet-audio button {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--link);
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sheet-audio button:hover:not(:disabled), .sheet-audio button:focus-visible, .sheet-audio button.sheet-audio-stop {
+  background: var(--link); color: var(--paper);
+}
+.sheet-audio button:disabled { cursor: not-allowed; opacity: .48; }
+.sheet-audio button.sheet-audio-genesis { border-color: var(--gold); color: var(--title); }
+.sheet-audio p a { color: var(--link); text-decoration: underline; }
