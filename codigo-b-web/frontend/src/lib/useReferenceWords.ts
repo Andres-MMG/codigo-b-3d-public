@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useStore, type SearchResponse } from '../store'
 import { pathsFor, references, type WordSource } from './wordPins'
 import { queryStudy, scanAssociations, type Secondary } from './study'
-import { isVideoExample, probeFor } from './searchExamples'
+import { isVideoExample, probeFor, videoTerms } from './searchExamples'
 import { bindsToPrimary } from './matrixStack'
 
 export async function locateWord(response: SearchResponse, sheet: number | null, word: WordSource, signal: AbortSignal) {
@@ -50,15 +50,18 @@ export function useReferenceWords(response: SearchResponse, page: number) {
   const video = isVideoExample(response.results[0].pattern)
   const sheet = response.results.length > (video ? 2 : 64) ? page : null
   const responseVersion = useStore(state => state.responseVersion)
+  const suggestedTerm = useStore(state => state.suggestedTerm)
   useEffect(() => {
-    const words = references(response.results[0].pattern)
+    const words = references(response.results[0].pattern, suggestedTerm)
     if (!words.length) return
     const controller = new AbortController()
     const expected = { searchResponse: response, responseVersion }
     const current = () => bindsToPrimary(useStore.getState(), expected, controller.signal)
     async function load() {
-      if (video) return loadExample(response, words, sheet ?? 0, controller.signal, current)
-      let incomplete = false
+      // The video fills the 25-term API batch. A community addition uses a separate request.
+      if (video) await loadExample(response, words.splice(0, videoTerms.length), sheet ?? 0, controller.signal, current)
+      if (!words.length || !current()) return
+      let incomplete = video && !!useStore.getState().referenceNotice
       for (const word of words) {
         if (!current()) return
         try {
@@ -77,5 +80,5 @@ export function useReferenceWords(response: SearchResponse, page: number) {
     }
     const timer = window.setTimeout(load, 0)
     return () => { window.clearTimeout(timer); controller.abort() }
-  }, [response, responseVersion, sheet, video])
+  }, [response, responseVersion, sheet, video, suggestedTerm])
 }

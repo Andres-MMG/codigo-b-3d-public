@@ -15,7 +15,8 @@ type Props = {
 export default function AssociationForm({ response, restored, matches, onChange, onCompleted }: Props) {
   const suggestedTerm = useStore(state => state.suggestedTerm)
   const [term, setTerm] = useState(restored?.term ?? suggestedTerm)
-  const [language, setLanguage] = useState(restored?.language ?? response.meta.input.language)
+  const [language, setLanguage] = useState(restored?.language ?? (suggestedTerm
+    ? (/[א-ת]/u.test(suggestedTerm) ? 'hebrew' : 'latin') : response.meta.input.language))
   const [progress, setProgress] = useState<number | null>(null)
   const [error, setError] = useState('')
   const [cancelled, setCancelled] = useState(false)
