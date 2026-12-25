@@ -1,0 +1,86 @@
+.lib {
+  --muted: #48645e;
+  --rust: #884321;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lib-heading, .lib-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 26px;
+}
+.lib small, .lib legend {
+  color: var(--accent);
+  font: 700 12px/1.4 "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.archive .lib h2 { font: 500 clamp(30px, 4vw, 44px)/1.2 Georgia, serif; letter-spacing: -1px; margin: 3px 0 0; }
+.lib p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.lib-heading p { max-width: 53ch; }
+.lib form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: start;
+  margin: 22px 0;
+  padding: clamp(16px, 2.3vw, 32px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+  background: #fffefa;
+}
+.lib fieldset { min-width: 0; padding: 0; border: 0; }
+.lib legend { margin-bottom: 14px; }
+.lib-tabs { display: flex; margin-bottom: 10px; gap: 5px; }
+.archive .lib-tabs button { background: #eaf0ec; color: var(--ink); cursor: pointer; font-weight: 600; }
+.archive .lib-tabs button[aria-pressed=true] { background: var(--ink); color: white; }
+.lib-books, .lib-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lib-books { margin: 18px 0; }
+.lib-book { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 5px; background: white; padding: 0 11px; }
+.lib-book.checked { border-color: var(--accent); background: #edf6f0; }
+.lib label { font-size: 14px; font-weight: 600; }
+.lib-book label, .lib-options label:has([type=checkbox]) { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.lib-book label { flex: 1; padding: 13px 0; }
+.lib-book small { display: block; color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 3px; }
+.lib [type=checkbox] { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; }
+.lib-book a, .archive .lib-book button { font-size: 12px; text-decoration: underline; padding: 9px 0; color: var(--accent); cursor: pointer; }
+.lib-control { background: #fdf5e9; border-left: 3px solid var(--rust); padding: 12px 15px; }
+.lib h4 { font: bold 20px/1.35 Georgia, serif; }
+.lib-control h4, .lib-control small { color: var(--rust); }
+.lib-control .lib-book { margin: 10px 0; }
+.lib-control .lib-book.checked { border-color: var(--rust); background: #fffbf4; }
+.lib-control input { accent-color: var(--rust); }
+.lib-file { display: block; border-top: 1px solid var(--line); margin-top: 15px; padding-top: 13px; }
+.lib-file input { display: block; width: 100%; font: inherit; font-weight: 400; margin: 8px 0; }
+.lib-file ::file-selector-button { background: #edf2ed; color: var(--ink); padding: 7px 10px; border: 1px solid #91aaa1; border-radius: 4px; cursor: pointer; }
+.lib-options { min-width: 0; }
+.lib-options fieldset { display: grid; gap: 12px; }
+.lib-options input:not([type=checkbox]), .lib select {
+  display: block; width: 100%; font-weight: 400; margin-top: 5px; padding: 9px 12px;
+  border: 1px solid #95aba3; border-radius: 5px; background: white; color: var(--ink); font-size: 16px;
+}
+.lib-options input[type=text] { font: 24px/1.25 Georgia, serif; }
+.archive .lib-options > button { width: 100%; padding: 14px; margin: 16px 0 8px; font-size: 16px; }
+.lib [role=alert] { color: #962c1a; font-weight: 600; }
+.lib-output { scroll-margin-top: 20px; }
+.lib-report h3 { font: 28px/1.4 Georgia, serif; margin-bottom: 6px; }
+.lib-report article { padding: 17px; background: white; border-top: 1px solid var(--line); }
+.lib-report article.lib-control { background: #fdf5e9; }
+.lib-report > p { margin: 10px 0 16px; }
+.lib-row > div { flex: 1 1 180px; }
+.lib-row span, .lib-report details { font-size: 14px; color: var(--muted); }
+.lib-row dl { display: grid; flex: 2 1 500px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.lib-row dt { color: var(--muted); font-size: 13px; }
+.lib-row dd { font: 24px Georgia, serif; }
+.lib-report summary { padding: 8px 0 0; font-weight: 600; color: var(--accent); }
+.lib-report details p { margin-top: 10px; }
+.lib-report ol { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lib-report li { padding: 3px 7px; font-family: monospace; background: #edf2ee; }
+@media (max-width: 1050px) { .lib-books { grid-template-columns: 1fr; } }
+@media (max-width: 765px) {
+  .lib form { grid-template-columns: minmax(0, 1fr); }
+  .lib-row dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

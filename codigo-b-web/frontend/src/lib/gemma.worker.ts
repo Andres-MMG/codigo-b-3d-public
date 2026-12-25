@@ -1,17 +1,19 @@
 import { env, LogitsProcessor, LogitsProcessorList, pipeline, type Tensor } from '@huggingface/transformers'
 import { rankSpanish } from './spanishWords'
+import { gemmaAssets } from './gemmaAssets'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
 
 async function start() {
   env.allowLocalModels = false
   env.useBrowserCache = true
+  env.remotePathTemplate = gemmaAssets.remotePathTemplate
   Object.assign(env.backends.onnx.wasm!, {
     numThreads: 1, wasmPaths: { wasm: new URL(wasm, location.href).href, mjs: new URL(mjs, location.href).href },
   })
   let percent = 0
-  const generate = await pipeline('text-generation', 'onnx-community/gemma-3-270m-it-ONNX', {
-    revision: '2dbbfdb1b59bd034eb959428c6a7da9dd7ea27f0', device: 'wasm', dtype: 'q4',
+  const generate = await pipeline('text-generation', gemmaAssets.model, {
+    revision: gemmaAssets.revision, device: 'wasm', dtype: 'q4',
     progress_callback: event => {
       if (event.status === 'progress' && event.file.endsWith('onnx_data') && event.progress >= percent + 1) {
         percent = Math.floor(event.progress)

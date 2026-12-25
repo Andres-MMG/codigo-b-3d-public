@@ -90,8 +90,8 @@ function Network({ cloud, routes }: { cloud: Cloud; routes: boolean }) {
         </div>
         <GeometryScene {...{ live, edges, neighbours, select, focus, fold, voxels }} points={cloud.points} selected={index}
           openPath={shapes[shape]?.kind === 'Espiral'} />
-        <p>Arrastre para girar · Toque un punto para identificarlo · <span className="geo-pink">Rosa: 2 o más vecinos físicos</span>.</p>
-        {point && <div className="geo-inspect">
+        <p>Arrastre para girar · Toque un punto para identificarlo · Use los controles de teclado de la red para girar, acercar y recorrer puntos · <span className="geo-pink">Rosa: 2 o más vecinos físicos</span>.</p>
+        {point && <div className="geo-inspect" role="status">
           <button type="button" aria-label="Punto anterior" onClick={() => select(live[(live.indexOf(index)+live.length-1)%live.length])}>‹</button>
           <bdi>{point.letter}</bdi>
           <button type="button" aria-label="Punto siguiente" onClick={() => select(live[(live.indexOf(index)+1)%live.length])}>›</button>
