@@ -1,0 +1,53 @@
+.skip-section {
+  position: fixed;
+  z-index: 100;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.65rem 1rem;
+  background: #fff;
+  color: #183635;
+  border-radius: 0.4rem;
+  transform: translateY(-150%);
+}
+.skip-section:focus { transform: none; }
+.archive .skip-section:focus-visible,
+.archive [id^="panel-"]:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.first-steps { border-bottom: 1px solid #d6dcd7; padding-bottom: 1.25rem; }
+.first-steps h2 { font-size: 1.5rem; font-weight: 600; }
+.first-steps ol { list-style: decimal; margin: 0.8rem 0; padding-inline-start: 1.5rem; }
+.first-steps li + li { margin-top: 0.45rem; }
+.first-steps li::marker { color: #14635c; font-weight: bold; }
+.lexicon-filter { display: grid; gap: 0.5rem; font-size: 0.93rem; }
+.lexicon-filter input { min-width: 0; padding: 0.7rem; border-radius: 0.5rem; border: 1px solid #809a96; font: inherit; }
+.lexicon-filter p:empty { margin: 0; }
+.reference-view { overflow-wrap: anywhere; }
+.reference-view select { max-width: 100%; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .archive .reference-view { padding: 1rem; }
+  .archive .masthead button, .archive .community-actions button, .account-dialog button { min-height: 44px; }
+  .reference-view select, .lexicon-filter input { font-size: 1rem; }
+}
+@media print {
+  .skip-section,
+  #panel-search .no-print,
+  #panel-search .sheet-main nav,
+  #panel-search .matrix-keyboard-help,
+  #panel-search .matrix-cell-status,
+  #panel-search .passage label,
+  #panel-search .passage a,
+  #panel-search button,
+  #panel-search select,
+  #panel-search input,
+  #panel-search details:not([open]) { display: none; }
+
+  #panel-search .workspace, #panel-search .matrix-session { display: block; }
+  #panel-search .sheet-board { break-inside: avoid; }
+  #panel-search .sheet-board .matrix-window { overflow: visible; max-height: none; }
+  #panel-search .sheet-board .matrix-grid .matrix-row,
+  #panel-search .sheet-board .matrix-grid .matrix-cell { height: 4.1mm; font-size: 10pt; }
+  #panel-search .sheet-board .matrix-grid .matrix-cell { width: 4mm; flex-basis: 4mm; }
+  #panel-search .study > .no-print + p,
+  #panel-search .study-tools > form.no-print + p { display: none; }
+  #panel-search .sheet-key { margin-top: 3mm; }
+  #panel-search .key-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5mm; max-height: none; overflow: visible; }
+  #panel-search .key-paths label { padding-block: 1mm; line-height: 1.2; overflow-wrap: anywhere; }
+}

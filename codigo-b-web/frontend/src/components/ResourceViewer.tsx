@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { readResource, type ResourceCatalog, type ResourceDocument, type TextRun } from '../lib/resources'
+import { filterEntries } from '../lib/firstUse'
 
 type FontStatus = 'loading' | 'ready' | 'unavailable'
 
@@ -41,16 +42,22 @@ export default function ResourceViewer({ kind }: { kind: 'lexicon' | 'help' }) {
   const [selected, setSelected] = useState(kind === 'lexicon' ? 'lexicon-a' : 'help-00')
   const [resource, setResource] = useState<ResourceDocument | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [catalogError, setCatalogError] = useState('')
+  const [retry, setRetry] = useState(0)
+  const [filter, setFilter] = useState('')
   const [loading, setLoading] = useState(true)
   const fontStatus = useResourceFont()
   const web = (resource?.edition ?? catalog?.edition) === 'web'
   useEffect(() => {
     const controller = new AbortController()
-    readResource<ResourceCatalog>('', controller.signal).then(setCatalog).catch(error => {
-      if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'No se pudo leer el catálogo.')
+    setCatalogError('')
+    readResource<ResourceCatalog>('', controller.signal).then(data => {
+      if (!controller.signal.aborted) setCatalog(data)
+    }).catch(error => {
+      if (!controller.signal.aborted) setCatalogError(error instanceof Error ? error.message : 'No se pudo leer el catálogo.')
     })
     return () => controller.abort()
-  }, [])
+  }, [retry])
   useEffect(() => {
     const controller = new AbortController()
     setLoading(true)
@@ -62,10 +69,22 @@ export default function ResourceViewer({ kind }: { kind: 'lexicon' | 'help' }) {
       if (!controller.signal.aborted) { setError(error instanceof Error ? error.message : 'Recurso no disponible.'); setLoading(false) }
     })
     return () => controller.abort()
-  }, [selected])
+  }, [selected, retry])
+
+  const entries = filterEntries(resource?.paragraphs ?? [], filter)
 
   return (
-    <section className="bg-white border border-gray-200 rounded-lg p-6 space-y-4">
+    <section className="reference-view bg-white border border-gray-200 rounded-lg p-6 space-y-4">
+      {kind === 'help' && <div className="first-steps">
+        <h2>Primeros pasos en Código B Web</h2>
+        <ol>
+          <li>En <strong>Explorar</strong>, prueba el ejemplo BITCOIN. No necesitas una cuenta.</li>
+          <li>Abre una matriz y recorre sus letras. El salto indica cuántas posiciones separan cada letra de la siguiente.</li>
+          <li>En <strong>Vista 3D</strong>, cambia de hoja para comparar matrices de la búsqueda.</li>
+          <li>En <strong>Biblioteca</strong>, compara textos del mismo alfabeto. En latino, Moby-Dick aparece aparte como control.</li>
+        </ol>
+        <p>Encontrar coincidencias no demuestra una predicción. Prueba también otros textos y mezclas.</p>
+      </div>}
       <h2 className="text-2xl font-semibold">{kind === 'lexicon' ? 'Léxico español/hebreo' :
         web ? 'Ayuda de Código B Web' : catalog ? 'Ayuda del programa original' : 'Ayuda'}</h2>
       {web ? <p className="text-sm text-slate-600">
@@ -80,15 +99,18 @@ export default function ResourceViewer({ kind }: { kind: 'lexicon' | 'help' }) {
         <label htmlFor={`${kind}-selector`} className="block text-sm font-medium mb-2">
           {kind === 'lexicon' ? 'Inicial del léxico' : 'Tema de ayuda'}
         </label>
-        <select id={`${kind}-selector`} value={selected} onChange={event => setSelected(event.target.value)}
+        <select id={`${kind}-selector`} value={selected} onChange={event => { setSelected(event.target.value); setFilter('') }}
           className="w-full p-3 border border-gray-300 rounded-lg" disabled={!catalog}>
           {catalog ? catalog[kind].map(item => <option key={item.id} value={item.id}>
             {item.title}{item.noEntries ? web ? ' — sin entradas en la web' : ' — sin entradas en el original' : ''}
-          </option>) : <option value={selected}>Cargando catálogo…</option>}
+          </option>) : <option value={selected}>{catalogError ? 'Catálogo no disponible' : 'Cargando catálogo…'}</option>}
         </select>
       </div>
       {loading && <p role="status">Cargando contenido…</p>}
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {(catalogError || error) && <div role="alert" className="text-red-700">
+        <p>{catalogError || error}</p>
+        <button type="button" className="btn-secondary" onClick={() => setRetry(n => n + 1)}>Reintentar</button>
+      </div>}
       {resource && <>
         {!web && <p className="text-xs text-slate-600">
           Tipografía hebrea original; solo visualización.
@@ -98,9 +120,16 @@ export default function ResourceViewer({ kind }: { kind: 'lexicon' | 'help' }) {
           {resource.noEntries ? '' : resource.paragraphs.length + ' entradas · '}
           {fontStatus === 'unavailable' ? 'Tipografía del sistema' : <a href="/dejavu-license.txt" target="_blank" rel="noreferrer" className="underline">DejaVu Sans · licencia</a>}
         </p>}
-        <div className="resource-document rounded border border-slate-200 p-4"
+        {kind === 'lexicon' && !resource.noEntries && <div className="lexicon-filter">
+          <label htmlFor="lexicon-filter">Buscar en español dentro de esta inicial</label>
+          <input id="lexicon-filter" type="search" value={filter} onChange={event => setFilter(event.target.value)} />
+          <p role="status">{filter.trim() && (entries.length
+            ? 'Coincidencias: ' + entries.length
+            : 'Sin coincidencias. Prueba otra palabra o cambia la inicial.')}</p>
+        </div>}
+        <div hidden={!entries.length && !!filter.trim()} className="resource-document rounded border border-slate-200 p-4"
           data-web={web ? kind : undefined} aria-label={(web ? 'Contenido web: ' : 'Contenido original: ') + resource.title}>
-          {resource.paragraphs.map((paragraph, index) => <p key={index} className="resource-paragraph">
+          {entries.map((paragraph, index) => <p key={index} className="resource-paragraph">
             {paragraph.runs.length === 0 ? '\u00a0' : paragraph.runs.map((run, runIndex) => <ResourceRun key={runIndex} run={run} fontStatus={fontStatus} />)}
           </p>)}
         </div>
