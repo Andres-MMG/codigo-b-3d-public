@@ -6,6 +6,16 @@
 !codigo-b-web/frontend/tsconfig*.json
 !codigo-b-web/frontend/src/**
 !codigo-b-web/frontend/tests/*.test.mjs
+!codigo-b-web/frontend/public/library/catalog.json
+!codigo-b-web/frontend/public/library/dhammapada.txt
+!codigo-b-web/frontend/public/library/gita.txt
+!codigo-b-web/frontend/public/library/isaiah.txt
+!codigo-b-web/frontend/public/library/joshua.txt
+!codigo-b-web/frontend/public/library/judges.txt
+!codigo-b-web/frontend/public/library/moby-dick.txt
+!codigo-b-web/frontend/public/library/proverbs.txt
+!codigo-b-web/frontend/public/library/psalms.txt
+!codigo-b-web/frontend/public/library/torah-wlc.txt
 !codigo-b-web/backend/requirements.txt
 !codigo-b-web/backend/app/**/*.py
 !codigo-b-web/backend/app/services/resource_manifest.json
