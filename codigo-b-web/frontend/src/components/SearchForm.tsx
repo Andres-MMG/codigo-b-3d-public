@@ -4,6 +4,8 @@ import { searchEls } from '../lib/api'
 import { searchWorkspaceStatus } from '../lib/workspace'
 import { beginRun, createRun, finishRun, notifyHistoryChange, recordAttempt, saveEntry } from '../lib/journal'
 import { INITIAL_FORM, resolveShortcut, type PrimarySearch, type SearchShortcut } from '../lib/searchExamples'
+import { searchAccessIssue, type SearchAccessIssue } from '../lib/searchAccess'
+import './searchAccess.css'
 
 export default function SearchForm({ quickSearch, repeat }: {
   quickSearch?: Ref<PrimarySearch>; repeat?: Ref<(form: SearchFormData, term?: string) => void>
@@ -12,15 +14,20 @@ export default function SearchForm({ quickSearch, repeat }: {
   const [submittedForm, setSubmittedForm] = useState<SearchFormData | null>(null)
   const [cancelled, setCancelled] = useState(false)
   const [historyWarning, setHistoryWarning] = useState<string | null>(null)
+  const [formIssue, setFormIssue] = useState<SearchAccessIssue | null>(null)
   const requestController = useRef<AbortController | null>(null)
   const pendingForm = useRef<SearchFormData | null>(null)
-  const { isLoading, setSearchResponse, setIsLoading, setError, restoredForm, consumeRestoredForm, activateHistory } = useStore()
+  const formIssueRef = useRef<HTMLDivElement>(null)
+  const patternRef = useRef<HTMLInputElement>(null)
+  const { isLoading, error, setSearchResponse, setIsLoading, setError, restoredForm, consumeRestoredForm, activateHistory } = useStore()
   const status = searchWorkspaceStatus(formData, submittedForm, isLoading, cancelled)
   useEffect(() => () => requestController.current?.abort(), [])
+  useEffect(() => { if (formIssue || error) formIssueRef.current?.focus() }, [formIssue, error])
   useEffect(() => {
     if (!restoredForm) return
     requestController.current?.abort()
     setHistoryWarning(null)
+    setFormIssue(null)
     setFormData(restoredForm)
     setSubmittedForm(restoredForm)
     setCancelled(false)
@@ -29,20 +36,21 @@ export default function SearchForm({ quickSearch, repeat }: {
   const handleChange = <K extends keyof SearchFormData>(field: K, value: SearchFormData[K]) => {
     setCancelled(false)
     setHistoryWarning(null)
+    setFormIssue(null)
+    setError(null)
     setFormData(previous => ({ ...previous, [field]: value }))
   }
   const submit = async (formData: SearchFormData, suggestedTerm = '', focusSheet = 1) => {
+    const accessIssue = searchAccessIssue(formData)
+    if (accessIssue) {
+      setFormIssue(accessIssue)
+      setError(accessIssue.message)
+      return
+    }
     requestController.current?.abort()
     setCancelled(false)
     setHistoryWarning(null)
-    setSearchResponse(null)
-    setSubmittedForm(null)
-    if (formData.maxSkip < formData.minSkip) {
-      const message = 'El salto máximo debe ser mayor o igual al salto mínimo.'
-      setError(message)
-      void logAttempt(formData, 'failed', message)
-      return
-    }
+    setFormIssue(null)
     const controller = new AbortController()
     const version = useStore.getState().responseVersion
     const stale = () => controller.signal.aborted || useStore.getState().responseVersion !== version
@@ -125,18 +133,27 @@ export default function SearchForm({ quickSearch, repeat }: {
     setCancelled(true)
     requestController.current?.abort()
   }
+  const startExample = () => {
+    const { form, associatedTerm } = resolveShortcut('BITCOIN')
+    setFormData(form)
+    void submit(form, associatedTerm)
+  }
 
   return (
     <div className="search-panel">
       <h2>Búsqueda principal</h2>
-      <p className="mb-4 text-sm text-slate-600">De 3 a 25 letras procesadas. Hebreo sin marcas o transcripción latina.</p>
+      <p className="search-orientation">De 3 a 25 letras procesadas. Un salto de 1 busca letras contiguas; valores mayores aumentan la separación. Latino es una transcripción, no una traducción.</p>
+      <button type="button" className="search-example" onClick={startExample} disabled={isLoading}>
+          Probar ejemplo: BITCOIN · Latino
+      </button>
       <form onSubmit={event => { event.preventDefault(); void submit(formData) }} className="space-y-4" aria-busy={isLoading}>
         <div>
           <label htmlFor="pattern" className="block text-sm font-medium mb-2">Término a buscar</label>
-          <input id="pattern" type="text" value={formData.pattern} maxLength={100}
+          <input ref={patternRef} id="pattern" type="text" value={formData.pattern} maxLength={100}
             onChange={event => handleChange('pattern', event.target.value)}
             className="w-full p-3 border border-gray-300 rounded-lg"
-            placeholder="Ejemplo hebreo: בראשית" required dir="auto" />
+            placeholder="Ejemplo hebreo: בראשית" required dir="auto" aria-invalid={formIssue?.kind === 'alphabet'}
+            aria-describedby={formIssue?.kind === 'alphabet' ? 'search-access-issue' : undefined} />
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
@@ -197,13 +214,20 @@ export default function SearchForm({ quickSearch, repeat }: {
           {status === 'completed' && 'Resultados de la consulta visible.'}
           {status === 'ready' && 'Todo el Pentateuco · Hasta 10.000 registros.'}
         </p>
+        {(formIssue || error) && <div ref={formIssueRef} id="search-access-issue" className="search-access-issue" role="alert" tabIndex={-1}>
+          <p>{formIssue?.message ?? error}</p>
+          {formIssue?.switchTo && <button type="button" className="btn-secondary"
+            onClick={() => { handleChange('language', formIssue.switchTo!); patternRef.current?.focus() }}>
+            Cambiar a {formIssue.switchTo === 'latin' ? 'Latino' : 'Hebreo'}
+          </button>}
+        </div>}
         {historyWarning && <p role="status" className="text-sm text-amber-900">{historyWarning}</p>}
         <div className="flex gap-4 pt-4">
           <button type="submit" disabled={isLoading} className="btn-primary flex-1 disabled:opacity-50">
             {isLoading ? 'Buscando…' : 'Buscar'}
           </button>
           <button type="button" disabled={isLoading} className="btn-secondary disabled:opacity-50"
-            onClick={() => { setFormData(INITIAL_FORM); setCancelled(false); setHistoryWarning(null); setSubmittedForm(null); setSearchResponse(null); setError(null) }}>
+            onClick={() => { setFormData(INITIAL_FORM); setCancelled(false); setHistoryWarning(null); setFormIssue(null); setSubmittedForm(null); setSearchResponse(null); setError(null) }}>
             Limpiar
           </button>
           {isLoading && <button type="button" className="btn-secondary" onClick={cancelSearch}>Cancelar</button>}

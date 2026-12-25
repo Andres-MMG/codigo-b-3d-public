@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore, type SearchResponse, type SearchResult, type MatrixResponse } from '../store'
 import { readMatrix } from '../lib/api'
 import { rememberMatrix } from '../lib/suggestionBatch'
@@ -57,15 +57,15 @@ function SelectedMatrix({ result, response, association, onLine }: {
 }
 
 export default function ResultsList({ search }: { search: PrimarySearch }) {
-  const { searchResponse, responseVersion, isLoading, error } = useStore()
-  if (isLoading) return <div className="blank-state" role="status"><progress aria-label="Búsqueda en curso" /> Buscando secuencias…</div>
-  if (error) return <div className="py-8 text-center text-red-700 bg-red-50 rounded-lg" role="alert">{error}</div>
+  const { searchResponse, responseVersion, isLoading } = useStore()
+  if (isLoading && !searchResponse) return <div className="blank-state" role="status"><progress aria-label="Búsqueda en curso" /> Buscando secuencias…</div>
   if (!searchResponse) return <SearchExamples search={search} />
   const { results, meta } = searchResponse
   if (!results.length) return <p role="status">{meta.partial
     ? 'No se encontraron coincidencias en la parte examinada; la búsqueda no se completó.'
     : 'No se encontraron coincidencias en el rango solicitado.'}</p>
-  return <ResultSession key={responseVersion} searchResponse={searchResponse} />
+  return <>{isLoading && <p role="status">Buscando una nueva consulta; los resultados anteriores siguen disponibles.</p>}
+    <ResultSession key={responseVersion} searchResponse={searchResponse} /></>
 }
 
 function ResultSession({ searchResponse }: { searchResponse: SearchResponse }) {
@@ -77,6 +77,7 @@ function ResultSession({ searchResponse }: { searchResponse: SearchResponse }) {
   const [focused, inspect] = useState('')
   const pins = useStore(state => state.wordPins)
   const [associationVersion, setAssociationVersion] = useState(0)
+  const resultNavigation = useRef<HTMLElement>(null)
   const { results, meta } = searchResponse
   const filtered = matches?.indices.length ? matches.indices : null
   const count = filtered?.length ?? results.length
@@ -89,6 +90,7 @@ function ResultSession({ searchResponse }: { searchResponse: SearchResponse }) {
     const panel = document.getElementById('panel-search')
     if (panel && !panel.hidden && panel.getBoundingClientRect().top < 0) panel.scrollIntoView()
   }, [])
+  useEffect(() => { resultNavigation.current?.focus() }, [])
   const selectResult = (at: number) => selectPrimary(filtered?.[at] ?? at)
   const moveSelectedResult = (delta: -1 | 1) => selectResult(moveResultIndex(index, count, delta))
   useEffect(() => {
@@ -173,7 +175,7 @@ function ResultSession({ searchResponse }: { searchResponse: SearchResponse }) {
             <button className="sheet-new no-print" type="button"
               onClick={() => document.querySelector<HTMLInputElement>('#new-search input')?.focus()}>Nueva búsqueda</button>
           </header>
-          <nav className="flex flex-wrap items-center gap-3" aria-label="Navegación de resultados devueltos" tabIndex={0} onKeyDown={handleNavigationKeys}>
+          <nav ref={resultNavigation} className="flex flex-wrap items-center gap-3" aria-label="Navegación de resultados devueltos" tabIndex={0} onKeyDown={handleNavigationKeys}>
             <button type="button" className="btn-secondary" disabled={index === 0} onClick={() => selectResult(0)}>Primero</button>
             <button type="button" className="btn-secondary" disabled={index === 0} onClick={() => moveSelectedResult(-1)}>Anterior</button>
             <span role="status" aria-live="polite">Resultado {index + 1} de {count} {filtered ? `asociados · página principal ${sourceIndex + 1}` : 'devueltos'}</span>

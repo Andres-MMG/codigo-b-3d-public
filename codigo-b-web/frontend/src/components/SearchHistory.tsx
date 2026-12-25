@@ -119,9 +119,9 @@ export default function SearchHistory() {
       </select>
       <button type="button" className="btn-secondary" onClick={backup} disabled={!entries.length}>Respaldar</button>
       <button type="button" className="btn-secondary" onClick={() => fileInput.current?.click()}>Restaurar</button>
-      <input ref={fileInput} className="sr-only" type="file" accept="application/json,.json" onChange={event => void restoreBackup(event.target.files?.[0])} />
+      <input ref={fileInput} hidden type="file" accept="application/json,.json" onChange={event => void restoreBackup(event.target.files?.[0])} />
     </div>
-    <p>{visible.length} {visible.length === 1 ? 'registro' : 'registros'} · Los respaldos incluyen los hallazgos y las subbúsquedas.</p>
+    <p>{visible.length} {visible.length === 1 ? 'registro' : 'registros'} · Al restaurar se añaden registros sin borrar los actuales. Repetir un respaldo puede duplicarlos.</p>
     <ul>
       {visible.slice(0, limit).map(entry => <li key={entry.id}>
         <div><strong><bdi>{entry.form.pattern}</bdi></strong>
