@@ -48,9 +48,34 @@ function Library({ repeat }: { repeat: Repeat }) {
   const [items, setItems] = useState<SavedQuery[]>([])
   const [signup, setSignup] = useState(false)
   const [confirm, setConfirm] = useState('')
+  const panel = useRef<HTMLDivElement>(null)
+  const returnTo = useRef('')
+  const aliasInput = useRef<HTMLInputElement>(null)
+  const identity = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (session?.alias) identity.current?.focus()
+    else aliasInput.current?.focus()
+  }, [session, signup])
+
+  function cancelConfirmation() {
+    returnTo.current = confirm
+    setConfirm('')
+  }
+  useEffect(() => {
+    if (confirm || !returnTo.current) return
+    const buttons = panel.current?.querySelectorAll<HTMLButtonElement>('[data-confirm]')
+    buttons?.forEach(button => {
+      if (button.dataset.confirm === returnTo.current) button.focus()
+    })
+    returnTo.current = ''
+  }, [confirm])
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const feedback = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (!busy && (message || error) && document.activeElement === document.body) feedback.current?.focus()
+  }, [busy, message, error])
 
   useEffect(() => {
     const ctrl = new AbortController()
@@ -110,14 +135,18 @@ function Library({ repeat }: { repeat: Repeat }) {
     })
   }
 
-  return <>
-    {error && <p role="alert">{error}</p>}
-    {message && <p role="status">{message}</p>}
+  return <div ref={panel} onKeyDown={event => {
+    if (event.key === 'Escape' && confirm) {
+      event.preventDefault()
+      if (!busy) cancelConfirmation()
+    }
+  }}>
+    {(error || message) && <p ref={feedback} tabIndex={-1} role={error ? 'alert' : 'status'}>{error || message}</p>}
     {!session ? !error && <p role="status">Consultando la cuenta…</p> :
       session.enabled === false ? <p>El registro aún no está habilitado. Puedes seguir explorando sin cuenta.</p> :
       !session.alias ? <form onSubmit={authenticate} key={String(signup)}>
         <p>{form ? 'Inicia sesión para guardar la búsqueda actual.' : 'Guarda tus consultas en privado. Tú decides cuáles compartir.'}</p>
-        <label>Alias<input required name="alias" autoComplete="username" maxLength={30} pattern="[a-zA-Z][a-zA-Z0-9_\-]{2,29}" /></label>
+        <label>Alias<input ref={aliasInput} required name="alias" autoComplete="username" maxLength={30} pattern="[a-zA-Z][a-zA-Z0-9_\-]{2,29}" /></label>
         <small>De 3 a 30 caracteres. Empieza con una letra y usa letras sin acento, números, guion o guion bajo.</small>
         <label>Contraseña<input required name="password" type="password" minLength={15} maxLength={128}
           autoComplete={signup ? 'new-password' : 'current-password'} /></label>
@@ -132,7 +161,7 @@ function Library({ repeat }: { repeat: Repeat }) {
             {signup ? 'Ya tengo cuenta' : 'Crear cuenta'}</button>
         </div>
       </form> : <>
-        <div className="account-row"><strong>@{session.alias}</strong><button disabled={busy} onClick={() => signOut()}>Cerrar sesión</button></div>
+        <div className="account-row"><strong tabIndex={-1} ref={identity}>@{session.alias}</strong><button disabled={busy} onClick={() => signOut()}>Cerrar sesión</button></div>
         {session.owner && <VisitDashboard alias={session.alias} />}
         {!session.owner && location.hash === '#activar-estadisticas' && <form onSubmit={e => {
           e.preventDefault()
@@ -158,40 +187,41 @@ function Library({ repeat }: { repeat: Repeat }) {
           })}>Guardar en mi cuenta</button>
         </div>}
         <h3>Mis búsquedas · {items.length}/50</h3>
-        {!items.length && <p>Realiza una búsqueda y vuelve aquí para guardarla.</p>}
+        {!items.length && <p>{form ? 'Aún no has guardado ninguna búsqueda.' : 'Realiza una búsqueda y vuelve aquí para guardarla.'}</p>}
         {items.map(item => <article className="saved-query" key={item.id}>
           <div className="account-row"><Summary query={item.query} /><small>{item.share ? 'Con enlace' : 'Privada'}</small></div>
           {item.share && <div className="account-row">
             <input readOnly value={linkFor(item.share)} aria-label="Enlace público" onFocus={e => e.currentTarget.select()} />
-            <button disabled={busy} onClick={() => navigator.clipboard?.writeText(linkFor(item.share!))
+            <button disabled={busy} onClick={() => !navigator.clipboard ? setError('Selecciona el enlace para copiarlo.') : navigator.clipboard.writeText(linkFor(item.share!))
               .then(() => setMessage('Enlace copiado.')).catch(() => setError('Selecciona el enlace para copiarlo.'))}>Copiar</button>
           </div>}
           {confirm === 'publish-' + item.id ? <>
-            <p>Cualquier persona con el enlace podrá ver y repetir el término y los parámetros de arriba, sin tu alias. No publiques datos personales. Retirar el enlace no elimina las copias.</p>
+            <p id="publish-warning">Cualquier persona con el enlace podrá ver y repetir el término y los parámetros de arriba, sin tu alias. No publiques datos personales. Retirar el enlace no elimina las copias.</p>
             <div className="account-actions">
               <button disabled={busy} className="account-main" onClick={() => change(item, 'publish')}>Confirmar publicación</button>
-              <button onClick={() => setConfirm('')}>Cancelar</button>
+              <button autoFocus aria-describedby="publish-warning" disabled={busy} onClick={cancelConfirmation}>Cancelar</button>
             </div>
-          </> : confirm === 'remove-' + item.id ? <div className="account-actions">
+          </> : confirm === 'remove-' + item.id ? <div className="account-actions" key="confirm-removal">
+            <p id="remove-warning">Se eliminarán esta búsqueda y su enlace, si lo tiene. No se puede deshacer.</p>
             <button className="account-danger" disabled={busy} onClick={() => change(item, 'delete')}>Eliminar búsqueda y enlace</button>
-            <button onClick={() => setConfirm('')}>Cancelar</button>
+            <button autoFocus aria-describedby="remove-warning" disabled={busy} onClick={cancelConfirmation}>Cancelar</button>
           </div> : <div className="account-actions">
             <button disabled={busy} onClick={() => repeat(item.query)}>Repetir búsqueda</button>
             {item.share ? <button disabled={busy} onClick={() => change(item, 'withdraw')}>Retirar enlace</button> :
-              <button disabled={busy} onClick={() => setConfirm('publish-' + item.id)}>Publicar</button>}
-            <button disabled={busy} onClick={() => setConfirm('remove-' + item.id)}>Eliminar</button>
+              <button data-confirm={'publish-' + item.id} disabled={busy} onClick={() => setConfirm('publish-' + item.id)}>Publicar</button>}
+            <button data-confirm={'remove-' + item.id} disabled={busy} onClick={() => setConfirm('remove-' + item.id)}>Eliminar</button>
           </div>}
         </article>)}
         <small>El historial de este navegador es independiente de la cuenta. En equipos compartidos usa solo cookies necesarias.</small>
-        {confirm !== 'account' ? <button disabled={busy} className="account-danger" onClick={() => setConfirm('account')}>Eliminar mi cuenta</button> :
+        {confirm !== 'account' ? <button data-confirm="account" disabled={busy} className="account-danger" onClick={() => setConfirm('account')}>Eliminar mi cuenta</button> :
           <form onSubmit={e => { e.preventDefault(); signOut(new FormData(e.currentTarget).get('password')) }}>
-            <p>Se eliminarán la cuenta, las consultas guardadas y sus enlaces. No se puede deshacer.</p>
-            <label>Contraseña actual<input name="password" required type="password" autoComplete="current-password" /></label>
+            <p id="delete-warning">Se eliminarán la cuenta, las consultas guardadas y sus enlaces. No se puede deshacer.</p>
+            <label>Contraseña actual<input autoFocus aria-describedby="delete-warning" name="password" required type="password" autoComplete="current-password" /></label>
             <div className="account-actions"><button className="account-danger" disabled={busy}>Confirmar eliminación</button>
-              <button type="button" onClick={() => setConfirm('')}>Cancelar</button></div>
+              <button type="button" disabled={busy} onClick={cancelConfirmation}>Cancelar</button></div>
           </form>}
       </>}
-  </>
+  </div>
 }
 
 export default function Account({ repeat }: { repeat: Repeat }) {

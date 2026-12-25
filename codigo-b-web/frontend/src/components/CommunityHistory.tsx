@@ -41,6 +41,38 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
   const [compose, setCompose] = useState<Compose | null>(null)
   const [confirmed, setConfirmed] = useState(false)
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
+  const feedback = useRef<HTMLParagraphElement>(null)
+  const restoreAfterAction = useRef(false)
+  useEffect(() => {
+    if (busy || !restoreAfterAction.current) return
+    restoreAfterAction.current = false
+    if (document.activeElement === document.body) feedback.current?.focus()
+  }, [busy, message, error])
+  const pattern = useRef<HTMLInputElement>(null)
+  const draftTrigger = useRef<HTMLElement | null>(null)
+  const actionTrigger = useRef<HTMLElement | null>(null)
+
+  function startDraft(draft: Compose) {
+    draftTrigger.current = document.activeElement as HTMLElement
+    setCompose(draft)
+    setConfirmed(false)
+    pattern.current?.focus()
+  }
+
+  function cancelDraft() {
+    setCompose(null)
+    draftTrigger.current?.focus()
+  }
+
+  function ask(action: Confirmation) {
+    actionTrigger.current = document.activeElement as HTMLElement
+    setConfirmation(action)
+  }
+
+  function cancelAction() {
+    setConfirmation(null)
+    actionTrigger.current?.focus()
+  }
   const sequence = useRef(0)
   const controller = useRef<AbortController | null>(null)
 
@@ -81,6 +113,7 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
 
   async function act(id: string, operation: () => Promise<unknown>, success: string) {
     if (busy) return
+    restoreAfterAction.current = true
     setBusy(id); setError(''); setMessage('')
     try {
       await operation()
@@ -95,6 +128,7 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
   }
 
   function updateCompose<K extends keyof SearchFormData>(key: K, value: SearchFormData[K]) {
+    setConfirmed(false)
     setCompose(current => current ? { ...current, query: { ...current.query, [key]: value } } : current)
   }
 
@@ -112,17 +146,20 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
       <button type="button" className="btn-secondary" disabled={loading || !!busy} onClick={() => void refresh()}>Actualizar</button>
     </div>
     <p className="community-intro">Primero las ideas ancladas, luego las más votadas. Solo se publica lo que confirmas, sin mostrar tu alias.</p>
-    {error && <p role="alert">{error}</p>}
-    {message && <p role="status">{message}</p>}
+    {(error || message) && <p ref={feedback} tabIndex={-1} role={error ? 'alert' : 'status'}>{error || message}</p>}
     <div className="community-actions">
-      {currentQuery && <button type="button" className="btn-secondary" disabled={!!busy} onClick={() => { setCompose(draftFor(currentQuery, null, suggestedTerm)); setConfirmed(false) }}>Aportar esta búsqueda</button>}
-      <button type="button" className="btn-secondary" disabled={!!busy} onClick={() => { setCompose(draftFor(null)); setConfirmed(false) }}>Nueva idea</button>
+      {currentQuery && <button type="button" className="btn-secondary" disabled={!!busy} onClick={() => startDraft(draftFor(currentQuery, null, suggestedTerm))}>Aportar esta búsqueda</button>}
+      <button type="button" className="btn-secondary" disabled={!!busy} onClick={() => startDraft(draftFor(null))}>Nueva idea</button>
       <button type="button" className="community-toggle" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Cerrar lista' : `Ver ideas${items.length ? ` · ${items.length}` : ''}`}</button>
     </div>
-    {compose && <form className="community-compose" onSubmit={event => { event.preventDefault(); submitContribution() }}>
+    {compose && <form className="community-compose" onSubmit={event => { event.preventDefault(); submitContribution() }}
+      onKeyDown={event => { if (!busy && event.key === 'Escape') { event.preventDefault(); cancelDraft() } }}>
       <h3>{compose.parentId ? 'Aportar una variante' : 'Revisar aporte'}</h3>
-      <label>Término asociado<input dir="auto" placeholder="Opcional" value={compose.term} maxLength={80} onChange={event => setCompose(current => current ? { ...current, term: event.target.value } : current)} /></label>
-      <label>Patrón de búsqueda<input dir="auto" required minLength={3} maxLength={100} value={compose.query.pattern} onChange={event => updateCompose('pattern', event.target.value)} /></label>
+      <label>Patrón de búsqueda<input ref={pattern} autoFocus dir="auto" required minLength={3} maxLength={100} value={compose.query.pattern} onChange={event => updateCompose('pattern', event.target.value)} /></label>
+      <label>Término asociado<input dir="auto" placeholder="Opcional" value={compose.term} maxLength={80} onChange={event => {
+        setConfirmed(false)
+        setCompose({ ...compose, term: event.target.value })
+      }} /></label>
       <div className="community-fields">
         <label>Idioma<select value={compose.query.language} onChange={event => updateCompose('language', event.target.value as SearchFormData['language'])}><option value="hebrew">Hebreo</option><option value="latin">Latino</option></select></label>
         <label>Salto mínimo<input type="number" min="1" max="10000" value={compose.query.minSkip} onChange={event => updateCompose('minSkip', Number(event.target.value))} /></label>
@@ -131,17 +168,18 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
       <p>Vista previa: <bdi>{displayCommunityTerm(compose.term, compose.query.pattern)}</bdi> · {compose.query.language === 'hebrew' ? 'Hebreo' : 'Latino'} · saltos {compose.query.minSkip}–{compose.query.maxSkip}.</p>
       {!alias && <p>Sin cuenta, el aporte se retira al vencer la cookie de invitado (hasta 90 días). Si la borras antes, pierdes la opción de retirarlo desde este navegador.</p>}
       <label className="community-check"><input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} /> Confirmo que es una idea pública y no contiene información personal.</label>
-      <div className="community-actions"><button className="account-main" disabled={!confirmed || !!busy}>Confirmar aporte</button><button type="button" className="btn-secondary" disabled={!!busy} onClick={() => setCompose(null)}>Cancelar</button></div>
+      <div className="community-actions"><button className="account-main" disabled={!confirmed || !!busy}>Confirmar aporte</button><button type="button" className="btn-secondary" disabled={!!busy} onClick={cancelDraft}>Cancelar</button></div>
     </form>}
-    {confirmation && <div className="community-confirm" role="group" aria-label="Confirmar acción">
-      <p>{confirmation.kind === 'remove' ? 'Retirar este aporte lo quita de la lista pública. Esta acción no se puede deshacer.' : `${confirmation.item.pinned ? 'Desanclar' : 'Anclar'} cambia el orden visible de la comunidad.`}</p>
+    {confirmation && <div className="community-confirm" role="group" aria-label="Confirmar acción"
+      onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); cancelAction() } }}>
+      <p id="action-warning">{confirmation.kind === 'remove' ? 'Retirar este aporte lo quita de la lista pública. Esta acción no se puede deshacer.' : `${confirmation.item.pinned ? 'Desanclar' : 'Anclar'} cambia el orden visible de la comunidad.`}</p>
       <div className="community-actions"><button className={confirmation.kind === 'remove' ? 'account-danger' : 'account-main'} disabled={!!busy} onClick={() => {
         const current = confirmation
         setConfirmation(null)
         void act(`${current.kind}-${current.item.id}`, () => current.kind === 'remove'
           ? removeCommunity(current.item.id, alias)
           : setCommunityPin(current.item.id, !current.item.pinned, alias), current.kind === 'remove' ? 'Aporte retirado.' : current.item.pinned ? 'Aporte desanclado.' : 'Aporte anclado.')
-      }}>Confirmar</button><button type="button" className="btn-secondary" onClick={() => setConfirmation(null)}>Cancelar</button></div>
+      }}>Confirmar</button><button key={confirmation.kind + confirmation.item.id} type="button" className="btn-secondary" autoFocus aria-describedby="action-warning" onClick={cancelAction}>Cancelar</button></div>
     </div>}
     {(expanded || !!visible.length) && <div className="community-list" aria-busy={loading}>
       {loading && !items.length ? <p role="status">Cargando ideas…</p> : !items.length ? <p>Aún no hay aportes. Puedes proponer la primera idea sin crear una cuenta.</p> : <>
@@ -149,11 +187,11 @@ export default function CommunityHistory({ repeat }: { repeat: (form: SearchForm
           {(!i || visible[i - 1].pinned !== item.pinned) && <h3>{item.pinned ? 'Ancladas' : 'Más valoradas'}</h3>}
           <CommunityCard item={item} busy={busy || (searching ? 'searching' : '')} owner={owner}
             repeat={(query, term) => { setExpanded(false); setMessage(''); repeat(query, term) }}
-            openVariant={() => { setCompose(draftFor(item.query, item.id, item.term)); setConfirmed(false) }}
+            openVariant={() => startDraft(draftFor(item.query, item.id, item.term))}
             onLike={() => void act('like-' + item.id, () => setCommunityLike(item.id, !item.liked, alias),
               item.liked ? 'Me gusta retirado.' : 'Gracias por valorar este aporte.')}
-            onRemove={() => setConfirmation({ kind: 'remove', item })}
-            onPin={() => setConfirmation({ kind: 'pin', item })} />
+            onRemove={() => ask({ kind: 'remove', item })}
+            onPin={() => ask({ kind: 'pin', item })} />
         </div>)}
         {expanded && more && <button type="button" className="btn-secondary" disabled={loading || !!busy} onClick={() => void refresh(items.length, true)}>Ver más ideas</button>}
       </>}
