@@ -36,7 +36,7 @@ const num = (value: number) => value.toLocaleString('es-CL')
 type StackProps = { search: PrimarySearch; openLab: () => void }
 
 export default function MatrixStack({ search, openLab }: StackProps) {
-  const { searchResponse: response, responseVersion, isLoading, error } = useStore()
+  const { searchResponse: response, responseVersion, isLoading, error, setError } = useStore()
   const current = response?.results[0]?.pattern ?? ''
   const [primary, setPrimary] = useState(current || (response ? '' : 'BITCOIN'))
   const [notice, setNotice] = useState('')
@@ -44,27 +44,31 @@ export default function MatrixStack({ search, openLab }: StackProps) {
     <form className="stack-head" onSubmit={event => {
       event.preventDefault()
       const value = primary.trim()
-      if (value && current === value) setNotice('Ya se muestran las hojas de esta búsqueda.')
+      if (value && current === value) { setError(null); setNotice('Ya se muestran las hojas de esta búsqueda.') }
       else if (value) { setNotice(''); search(value) }
     }}>
       <h2>ELS-3D</h2>
       <input aria-label="Palabra principal" name="primary" value={primary}
         dir="auto" required maxLength={100} placeholder="Palabra principal"
-        onChange={event => { setPrimary(event.target.value); setNotice('') }} />
+        onChange={event => { setPrimary(event.target.value); setNotice(''); setError(null) }} />
       <button className="v-run" disabled={isLoading}>{isLoading ? 'Buscando…' : 'Buscar'}</button>
-      <span role="status">{notice || 'Nueva búsqueda: estándar · Ambos sentidos · 1–10.000'}</span>
+      <span>Nueva búsqueda: estándar · Ambos sentidos · 1–10.000</span>
       <button type="button" className="stack-lab" onClick={openLab}>Volumen experimental ↗</button>
     </form>
-    {!response && !isLoading && !error
-      ? <SearchExamples volume search={shortcut => {
+    {notice && <p role="status">{notice}</p>}
+    {error && <p className="stack-feedback" role="alert">{error}
+      {response?.results.length ? ' Se siguen mostrando las hojas de la búsqueda anterior.' : ''}</p>}
+    {!response && !isLoading
+      ? <><p className="stack-first-use" role="status">Para ver su primera matriz 3D, escriba una palabra y presione Buscar.</p>
+        <SearchExamples volume search={shortcut => {
           setPrimary(typeof shortcut === 'string' ? shortcut : shortcut.pattern)
           setNotice('')
           search(shortcut)
-        }} />
+        }} /></>
       : response?.results.length
       ? <StackLoader key={responseVersion} response={response} />
       : <div className="stack-intro" role="status">
-          <h3>{isLoading ? 'Buscando la palabra principal…' : error ?? (response
+          <h3>{isLoading ? 'Buscando la palabra principal…' : (response
             ? 'Sin hojas para esta búsqueda' : 'Una coincidencia, una hoja')}</h3>
           {!isLoading && <p>{response ? 'No se agregaron matrices.' : 'Busque una palabra o abra una consulta guardada en Explorar. Cada hoja conservará su matriz completa.'}</p>}
         </div>}
@@ -274,6 +278,11 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
   const partialList = findings.length < counts.within + counts.between
   const main = response.results[sheet ?? 0]
   function resetFocus() { setHover(undefined); setLimit(40) }
+  function focusViewer() {
+    const viewer = document.getElementById('primary-3d-viewer')
+    viewer?.scrollIntoView({ block: 'center' })
+    window.requestAnimationFrame(() => viewer?.focus({ preventScroll: true }))
+  }
   function toggle(item: StackFinding) {
     setMarks(current => toggleMark(current, item, colors.get(item)!))
     setHover(undefined)
@@ -302,6 +311,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
       </div>
       <button className="geo-launch" type="button" aria-expanded={geometry} aria-controls="geometry-lab"
         onClick={() => setGeometry(!geometry)}>Laboratorio 3D</button>
+      <button className="viewer-jump" type="button" aria-controls="primary-3d-viewer" onClick={focusViewer}>Ir a vista 3D</button>
       <button className="browse-dates" type="button" aria-pressed={browsing} aria-controls="stack-sidebar"
         onClick={() => { resetFocus(); setBetween(false); setBrowsing(!browsing) }}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -318,7 +328,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
     <div className="v-board" onKeyDown={e => { if (e.key === 'Escape') resetFocus() }}>
       <div ref={setLifeStage} className="v-stage" data-isolated={only !== null}>
         <VolumeCanvas stack light={catalogue.light} activeSheet={sheet ?? undefined} scene={scene} camera={detail ? flat : camera}
-          onCamera={detail ? setFlat : setCamera} />
+          id="primary-3d-viewer" resetCamera={detail ? frontView : STACK_CAMERA} onCamera={detail ? setFlat : setCamera} />
         <div className="v-overlay">
           <span>{sheet === null ? layers.length + ' matrices · Orden de búsqueda' :
             scope + ' de ' + layers.length + ' · Salto ' + num(main.skip) + ' · Posición ' + num(main.startPosition)}</span>
@@ -327,7 +337,7 @@ function StackViewer({ data, response }: { data: StackData; response: SearchResp
         </div>
         <div className="v-overlay v-bottom">
           <span>{chosen ? <><bdi>{chosen.word}</bdi> · {range(chosen)} · {chosen.crossings ? 'Cruza la principal' : 'Sin cruce con la principal'}</>
-            : <>Arrastre para girar · Rueda para acercar</>}</span>
+            : <>Arrastre para girar · Flechas para rotar · Más y menos para zoom</>}</span>
           <button onClick={() => detail ? setFlat(frontView) : setCamera(STACK_CAMERA)}>Centrar</button>
         </div>
       </div>
