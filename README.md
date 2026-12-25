@@ -43,6 +43,20 @@ Esta edición pública contiene el código fuente, no el texto bíblico de la
 instalación original ni las bases de datos de usuarios. Para probar una búsqueda
 sin instalar esos recursos, use la aplicación web.
 
+### Biblioteca comparativa
+
+La [biblioteca](codigo-b-web/docs/comparative-library.md) usa ediciones públicas
+normalizadas independientes del Pentateuco de la instalación. **Moby-Dick** es
+un control literario separado; no se mezcla con los textos de estudio. El
+catálogo indica la procedencia y la huella SHA-256 de cada edición.
+
+El [registro de ediciones](codigo-b-web/docs/library-editions.md) explica la
+preparación y la atribución. Los textos proceden del Open Scriptures Hebrew
+Bible Project (WLC) y de las ediciones de Edwin Arnold, F. Max Müller y
+Herman Melville indicadas allí. La licencia MIT del código no sustituye los
+términos de las fuentes. La portada, la película y su archivo se mantienen
+como punto de entrada al sitio.
+
 Una secuencia de letras equidistantes (ELS) se forma tomando una letra cada
 cierto número de posiciones. Si se comienza en la posición 10 y el salto es 4,
 se leen las posiciones 10, 14, 18 y así sucesivamente. El programa muestra

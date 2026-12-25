@@ -6,13 +6,15 @@ import { readMatrix } from '../lib/api'
 import { checkSheets, currentPicks, selectPaths, type Choice } from '../lib/suggestionBatch'
 import './localSuggestions.css'
 
-export default function LocalSuggestions() {
+type ViewMatrix = { onViewMatrix: () => void }
+
+export default function LocalSuggestions({ onViewMatrix }: ViewMatrix) {
   const version = useStore(state => state.responseVersion)
   const response = useStore(state => state.searchResponse)
-  return <Session key={version} response={response} version={version} />
+  return <Session key={version} response={response} version={version} onViewMatrix={onViewMatrix} />
 }
 
-function Session({ response, version }: { response: SearchResponse | null; version: number }) {
+function Session({ response, version, onViewMatrix }: ViewMatrix & { response: SearchResponse | null; version: number }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const cancel = useRef<() => void>(undefined)
   const [topic, setTopic] = useState(() => useStore.getState().submittedQuery?.pattern ?? '')
@@ -140,7 +142,10 @@ function Session({ response, version }: { response: SearchResponse | null; versi
           })}
         </div>
         <div className="account-actions">
-          <button className="account-main" onClick={() => dialog.current?.close()}>Ver matriz · {picked.size} {picked.size === 1 ? 'seleccionada' : 'seleccionadas'}</button>
+          <button className="account-main" onClick={() => {
+            dialog.current?.close()
+            onViewMatrix()
+          }}>Ver matriz · {picked.size} {picked.size === 1 ? 'seleccionada' : 'seleccionadas'}</button>
         </div>
       </> : <p>{choices.map(choice => choice.word).join(' · ')}</p>)}
     </dialog>, document.body)}
