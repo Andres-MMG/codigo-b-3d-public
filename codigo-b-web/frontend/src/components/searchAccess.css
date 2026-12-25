@@ -1,0 +1,47 @@
+.search-orientation {
+  margin: 0 0 0.75rem;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.search-example {
+  width: 100%;
+  margin: 0 0 1rem;
+  border: 1px solid #075985;
+  border-radius: 0.5rem;
+  background: #ecfeff;
+  color: #0c4a6e;
+  padding: 0.625rem 0.75rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.search-example:hover:not(:disabled) { background: #cffafe; }
+
+.search-access-issue {
+  border-radius: 0.5rem;
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 0.75rem;
+}
+
+.search-access-issue p { margin: 0 0 0.5rem; }
+
+.matrix-window:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 3px;
+}
+
+.matrix-window:focus .matrix-cell[data-active='true'] {
+  outline: 2px solid #0c4a6e;
+  outline-offset: -2px;
+}
+
+.matrix-keyboard-help,
+.matrix-cell-status { font-size: 0.75rem; color: #334155; }
+
+@media (max-width: 640px) {
+  .sheet-board[data-zoom='true'] .matrix-cell { width: 1.75rem; height: 1.75rem; flex-basis: 1.75rem; font-size: 1.125rem; }
+  .matrix-keyboard-help, .matrix-cell-status { flex-basis: 100%; }
+}
