@@ -1,0 +1,17 @@
+.stack-feedback, .stack-first-use { margin-block: 0.8rem; line-height: 1.5; }
+.stack-feedback { color: #ffd8bb; }
+.v-mode .geo-keyboard { padding: 0.6rem; font-size: 0.875rem; }
+.v-mode .geo-keyboard:focus-visible, .v-mode canvas:focus-visible { outline: 3px solid #ffbe63; outline-offset: -3px; }
+.geo-announce:not(:empty) { padding: 0 0.6rem 0.6rem; }
+.volume-access-help,
+.volume-access-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

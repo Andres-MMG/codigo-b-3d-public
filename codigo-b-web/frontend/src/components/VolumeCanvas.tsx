@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { FC, PointerEvent as ReactPointerEvent } from 'react'
 import {
   centerScene,
+  DEFAULT_CAMERA,
   fitProjection,
   layerDimensions,
   pathColor,
@@ -11,6 +12,8 @@ import {
 } from '../lib/volumeProjection'
 import type { Camera, VolumeLayer, VolumePoint, VolumeScene } from '../lib/volumeProjection'
 import type { Lighting } from '../lib/sheetBook'
+import { cameraForKey, cameraStatus } from '../lib/volumeAccess'
+import './volumeAccess.css'
 
 interface VolumeCanvasProps {
   scene: VolumeScene
@@ -21,6 +24,10 @@ interface VolumeCanvasProps {
   /** Zero-based sheet whose border should be called out without hiding the rest. */
   activeSheet?: number
   light?: Lighting
+  /** Stable target for a shortcut that brings the primary viewer into view. */
+  id?: string
+  /** Home restores the parent-owned camera appropriate to the current view. */
+  resetCamera?: Camera
 }
 
 interface CanvasSize {
@@ -216,9 +223,13 @@ function drawLighting(
   context.restore()
 }
 
-const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = false, activeSheet, light }) => {
+const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = false, activeSheet, light, id, resetCamera = DEFAULT_CAMERA }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null)
+  const accessId = useId()
+  const helpId = `${accessId}-help`
+  const statusId = `${accessId}-status`
+  const [announcement, setAnnouncement] = useState(() => cameraStatus(camera))
 
   const paint = useCallback((size: CanvasSize) => {
     const canvas = canvasRef.current
@@ -352,30 +363,34 @@ const VolumeCanvas: FC<VolumeCanvasProps> = ({ scene, camera, onCamera, stack = 
     return () => canvas?.removeEventListener('wheel', zoom)
   }, [camera, onCamera])
 
-  return (
+  return <>
     <canvas
       ref={canvasRef}
+      id={id}
       data-lit-sheet={light && light.sheet + 1}
       data-verse-cells={light?.verse.size}
       data-pattern-cells={light?.pattern.size}
       role="img"
-      aria-label="Secuencias hebreas 3D. Arrastre o use las flechas para rotar y la rueda para acercar."
+      aria-describedby={`${helpId} ${statusId}`}
+      aria-label="Secuencias hebreas 3D"
       tabIndex={0}
       onPointerDown={beginDrag}
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onKeyDown={event => {
-        const x = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft')
-        const y = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp')
-        if (!x && !y) return
+        const next = cameraForKey(camera, event.key, resetCamera)
+        if (!next) return
         event.preventDefault()
         event.stopPropagation()
-        onCamera({ ...camera, yaw: camera.yaw + x * 0.1, pitch: camera.pitch + y * 0.1 })
+        onCamera(next)
+        setAnnouncement(cameraStatus(next))
       }}
       style={{ display: 'block', width: '100%', height: '100%', touchAction: 'none', cursor: 'grab' }}
     />
-  )
+    <p id={helpId} className="volume-access-help">Flechas giran la vista. Más y menos cambian el zoom. Inicio restablece la cámara.</p>
+    <output id={statusId} className="volume-access-status" aria-live="polite">{announcement}</output>
+  </>
 }
 
 export default VolumeCanvas

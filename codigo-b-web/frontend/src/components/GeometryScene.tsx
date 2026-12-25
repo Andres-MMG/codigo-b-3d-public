@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { Edge, LabPoint } from '../lib/geometryLab'
 
 type Pixel = { u: number; v: number; depth: number; index: number }
@@ -49,6 +49,7 @@ type SceneProps = {
 export function GeometryScene({ points, live, edges, neighbours, selected, select, focus, voxels, fold, openPath }: SceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [camera, setCamera] = useState(initial)
+  const [announcement, setAnnouncement] = useState('Red lista para explorar con teclado.')
   const drag = useRef<{ x: number; y: number; camera: typeof initial } | null>(null)
   const view = useMemo(() => project(points, live, camera, fold), [points, live, camera, fold])
 
@@ -113,8 +114,37 @@ export function GeometryScene({ points, live, edges, neighbours, selected, selec
     return nearest
   }
 
+  function selectPoint(index: number) {
+    select(index)
+    const point = points[index]
+    setAnnouncement(`Punto ${point.letter}, hoja ${point.z + 1}, fila ${point.y}, columna ${point.x}.`)
+  }
+
+  function movePoint(direction: number) {
+    if (!live.length) return
+    const current = selected === undefined ? 0 : Math.max(0, live.indexOf(selected))
+    selectPoint(live[(current + direction + live.length) % live.length])
+  }
+
+  function keyboard(event: ReactKeyboardEvent<HTMLDivElement>) {
+    let next: typeof initial | undefined
+    if (event.key === 'ArrowLeft') next = { ...camera, yaw: camera.yaw - 0.12 }
+    if (event.key === 'ArrowRight') next = { ...camera, yaw: camera.yaw + 0.12 }
+    if (event.key === 'ArrowUp') next = { ...camera, tilt: camera.tilt - 0.12 }
+    if (event.key === 'ArrowDown') next = { ...camera, tilt: camera.tilt + 0.12 }
+    if (event.key === 'PageUp') next = { ...camera, zoom: Math.min(3, camera.zoom * 1.1) }
+    if (event.key === 'PageDown') next = { ...camera, zoom: Math.max(.5, camera.zoom * .9) }
+    if (event.key === 'Home') next = initial
+    if (event.key === '[') { event.preventDefault(); movePoint(-1); return }
+    if (event.key === ']') { event.preventDefault(); movePoint(1); return }
+    if (!next) return
+    event.preventDefault()
+    setCamera(next)
+    setAnnouncement(`Vista actualizada. Giro ${Math.round(next.yaw * 180 / Math.PI)} grados, inclinación ${Math.round(next.tilt * 180 / Math.PI)} grados, zoom ${Math.round(next.zoom * 100)} %.`)
+  }
+
   return <div className="geo-scene">
-    <canvas ref={canvas} width={2 * width} height={2 * height} role="img"
+    <canvas ref={canvas} width={2 * width} height={2 * height} role="img" tabIndex={-1}
       aria-label={'Red tridimensional de ' + live.length + ' puntos y ' + edges.length + ' enlaces'}
       onPointerDown={event => {
         event.currentTarget.setPointerCapture(event.pointerId)
@@ -132,14 +162,22 @@ export function GeometryScene({ points, live, edges, neighbours, selected, selec
         drag.current = null
         if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) return
         const pixel = closest(event.clientX, event.clientY, event.currentTarget.getBoundingClientRect())
-        if (pixel) select(pixel.index)
+        if (pixel) selectPoint(pixel.index)
       }}/>
     {!live.length && <p className="geo-empty">Sin puntos con esta regla. Pruebe «Sin poda» para ver la muestra inicial.</p>}
+    <div className="geo-keyboard" tabIndex={0} role="group" aria-label="Controles de teclado de la red tridimensional"
+      style={{ padding: '8px 10px', overflowWrap: 'anywhere' }}
+      aria-describedby="geo-keyboard-help" onKeyDown={keyboard}>
+      <span id="geo-keyboard-help">Teclado: flechas giran, Av Pág/Re Pág cambian zoom, [ y ] recorren puntos, Inicio centra.</span>
+    </div>
+    <p className="geo-announce" role="status">{announcement}</p>
     <div className="geo-camera">
       <button type="button" onClick={() => setCamera({ ...initial, yaw:0, tilt:0 })}>Frente</button>
       <button type="button" onClick={() => setCamera({ ...initial, yaw:Math.PI / 2, tilt:0 })}>Perfil</button>
       <button type="button" onClick={() => setCamera({ ...initial, yaw:0, tilt:Math.PI / 2 })}>Planta</button>
       <button type="button" onClick={() => setCamera(initial)}>Centrar</button>
+      <button type="button" disabled={!live.length} onClick={() => movePoint(-1)}>Punto anterior</button>
+      <button type="button" disabled={!live.length} onClick={() => movePoint(1)}>Punto siguiente</button>
       <input aria-label="Zoom de la red" type="range" step=".1" min=".5" max="3" value={camera.zoom}
         onChange={event => setCamera({ ...camera, zoom:Number(event.target.value) })} />
     </div>
